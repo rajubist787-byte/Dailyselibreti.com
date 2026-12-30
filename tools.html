@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b192c">
+<meta name="description" content="DAILY SELIBRETI — free online image, PDF, text, calculator and Nepal utility tools.">
+<title>DAILY SELIBRETI — Free Online Tools</title>
+<style>
+:root{
+  --bg:#f4f6fa;
+  --panel:#ffffff;
+  --ink:#0f172a;
+  --muted:#5b677b;
+  --line:#dfe5ef;
+  --navy:#0b192c;
+  --navy-2:#152946;
+  --accent:#1e4fd8;
+  --accent-2:#163db0;
+  --accent-soft:#eef3ff;
+  --red:#c81e1e;
+  --shadow:0 12px 30px rgba(11,25,44,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh}
+
+/* Header */
+.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(11,25,44,.04)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:850;font-size:20px;letter-spacing:-.5px;color:var(--navy)}
+.brandmark{width:38px;height:38px;border-radius:10px;background:var(--navy);border-bottom:3px solid var(--red);display:grid;place-items:center;color:#fff;font-weight:900;font-size:14px;box-shadow:0 6px 14px rgba(11,25,44,.16)}
+.brand span:last-child{color:var(--red)}
+.topright{display:flex;align-items:center;gap:10px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--muted);font-size:12.5px;font-weight:600;background:#f8fafc}
+
+/* Layout */
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);max-width:1500px;margin:auto}
+.sidebar{background:var(--navy);color:#cbd5e5;min-height:calc(100vh - 72px);padding:24px 15px;position:sticky;top:72px;height:calc(100vh - 72px);overflow:auto}
+.side-label{font-size:10px;letter-spacing:1.5px;color:#8a99b3;font-weight:800;padding:10px 12px}
+.navbtn{width:100%;display:flex;align-items:center;gap:12px;border:0;background:transparent;color:#cbd5e5;padding:11px 12px;border-radius:10px;text-align:left;margin:2px 0;font-size:14px;transition:.15s}
+.navbtn:hover,.navbtn.active{background:var(--navy-2);color:#fff}
+.navbtn.active{box-shadow:inset 3px 0 #60a5fa}
+.navico{width:20px;text-align:center}
+
+.main{padding:30px clamp(18px,4vw,52px) 60px;min-width:0}
+
+/* Hero */
+.hero{background:linear-gradient(115deg,#0b192c,#142c4f 62%,#1e3a6e);border-radius:20px;padding:34px 36px;color:#fff;position:relative;overflow:hidden;box-shadow:0 18px 38px rgba(11,25,44,.16)}
+.hero:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff1c;border-radius:50%;right:7%;top:-130px;box-shadow:0 0 0 35px #ffffff09,0 0 0 75px #ffffff06}
+.eyebrow{font-size:11.5px;text-transform:uppercase;letter-spacing:1.5px;color:#93c5fd;font-weight:800}
+.hero h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:9px 0 10px;letter-spacing:-1.2px;max-width:650px}
+.hero p{color:#dbeafe;margin:0 0 22px;max-width:590px}
+.searchwrap{max-width:620px;display:flex;background:#fff;border-radius:12px;padding:5px;position:relative;z-index:1;box-shadow:0 8px 24px rgba(7,16,32,.24)}
+.searchwrap input{border:0;outline:0;flex:1;padding:11px 13px;min-width:0;color:var(--ink)}
+.searchwrap button{border:0;border-radius:9px;background:var(--accent);color:#fff;padding:0 18px;font-weight:700}
+.searchwrap button:hover{background:var(--accent-2)}
+.stats{display:flex;gap:22px;margin-top:20px;color:#cbd5e1;font-size:12px}
+.stats b{color:#fff;font-size:14px;margin-right:4px}
+
+/* Section */
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 15px}
+.sectionhead h2{font-size:21px;letter-spacing:-.4px;margin:0;color:var(--navy)}
+.sectionhead p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.count{font-size:12px;color:var(--muted);font-weight:600}
+
+/* Professional Tool Boxes */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.toolcard{
+  background:linear-gradient(180deg,#ffffff 0%,#f9fbfe 100%);
+  border:1px solid var(--line);
+  border-top:3px solid var(--navy);
+  border-radius:14px;
+  padding:18px;
+  text-align:left;
+  transition:.2s ease;
+  min-height:148px;
+  box-shadow:0 3px 10px rgba(11,25,44,.04);
+  display:flex;
+  flex-direction:column;
+}
+.toolcard:hover{
+  transform:translateY(-3px);
+  border-color:#9bb6e8;
+  border-top-color:var(--accent);
+  box-shadow:var(--shadow);
+  background:#ffffff;
+}
+.tooltop{display:flex;align-items:center;justify-content:space-between}
+.toolicon{
+  width:40px;height:40px;border-radius:10px;
+  background:var(--navy);color:#fff;
+  display:grid;place-items:center;font-size:19px;
+  box-shadow:inset 0 -2px 0 rgba(255,255,255,.12);
+}
+.free{
+  font-size:10px;font-weight:800;letter-spacing:.6px;
+  color:var(--navy);background:#e6eef8;border:1px solid #cbd9ec;
+  padding:4px 8px;border-radius:6px;
+}
+.toolcard h3{font-size:14.5px;margin:13px 0 4px;color:var(--navy);font-weight:750}
+.toolcard p{font-size:12.2px;color:var(--muted);margin:0;line-height:1.48}
+.toolcard .openhint{margin-top:auto;padding-top:12px;color:var(--accent);font-size:11.5px;font-weight:750}
+
+.empty{padding:35px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:14px}
+.adslot{margin:25px 0;background:#fff;border:1px dashed #cbd4e3;border-radius:12px;padding:17px;text-align:center;color:#7b8799;font-size:11px;letter-spacing:1px}
+.footer{margin-top:45px;border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+
+/* Modal */
+.modalback{position:fixed;inset:0;background:rgba(11,25,44,.66);backdrop-filter:blur(4px);z-index:30;display:none;align-items:center;justify-content:center;padding:18px}
+.modalback.show{display:flex}
+.modal{width:min(680px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:18px;box-shadow:0 25px 80px rgba(7,16,32,.42);border-top:4px solid var(--navy)}
+.modalhead{padding:20px 23px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;z-index:2}
+.modalhead h2{margin:0;font-size:19px;color:var(--navy)}
+.close{border:0;background:#eef2f7;border-radius:9px;width:34px;height:34px;font-size:20px;color:#334155}
+.modalbody{padding:23px}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:12px;font-weight:750;color:#334155;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:11px 12px;outline:0;background:#fff;color:var(--ink)}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(30,79,216,.14)}
+.rowfields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.date-selects{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.date-selects select{border:1px solid #cbd5e1;border-radius:10px;padding:10px;background:#fff;color:var(--ink)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--navy);color:#fff;font-weight:750}
+.btn:hover{background:var(--accent)}
+.btn.secondary{background:#eef2f7;color:#1e293b}
+.btn.sm{padding:7px 11px;font-size:12px;border-radius:8px}
+.result{margin-top:17px;border:1px solid #cfe0f5;background:#f4f8fd;border-radius:12px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--navy)}
+.result:empty{display:none}
+.drop{border:1.5px dashed #9fb3cf;border-radius:13px;padding:25px;text-align:center;background:#f8fafc;color:#475569}
+.drop input{margin-top:12px;max-width:100%}
+.preview{max-width:100%;max-height:260px;display:block;margin:14px auto;border-radius:9px}
+.smallnote{font-size:11px;color:#64748b;margin-top:10px}
+.mobilemenu{display:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;z-index:60;display:none;box-shadow:0 8px 25px rgba(0,0,0,.22)}
+
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:210px minmax(0,1fr)}}
+@media(max-width:700px){
+  .topbar{height:62px;padding:0 15px}
+  .brand{font-size:17px}
+  .topright .pill{display:none}
+  .mobilemenu{display:block;border:0;background:#eef3ff;color:var(--navy);border-radius:9px;width:36px;height:36px;font-size:18px}
+  .layout{display:block}
+  .sidebar{display:none;position:fixed;z-index:20;top:62px;left:0;width:260px;height:calc(100vh - 62px);min-height:0;box-shadow:10px 0 30px rgba(0,0,0,.22)}
+  .sidebar.open{display:block}
+  .main{padding:18px 14px 40px}
+  .hero{padding:25px 20px;border-radius:17px}
+  .hero h1{font-size:30px}
+  .stats{gap:12px;flex-wrap:wrap}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .toolcard{padding:13px;min-height:145px}
+  .toolcard h3{font-size:13px}
+  .toolcard p{font-size:11px}
+  .toolicon{width:35px;height:35px}
+  .sectionhead{margin-top:24px}
+  .rowfields{grid-template-columns:1fr}
+  .footer{display:block}
+  .footer span{display:block;margin:5px 0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div style="display:flex;align-items:center;gap:12px">
+   <button class="mobilemenu" id="mobileMenu" aria-label="Open menu">☰</button>
+   <div class="brand"><div class="brandmark">DS</div><div>DAILY <span>SELIBRETI</span></div></div>
+ </div>
+ <div class="topright"><span class="pill">✦ 100% Free Tools</span><span class="pill">Runs in your browser</span></div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+ <div class="side-label">WORKSPACE</div>
+ <button class="navbtn active" data-cat="All"><span class="navico">⌂</span>All Tools</button>
+ <div class="side-label">CATEGORIES</div>
+ <div id="navcats"></div>
+ <div class="side-label" style="margin-top:22px">ABOUT</div>
+ <button class="navbtn" data-cat="About"><span class="navico">ⓘ</span>About DAILY SELIBRETI</button>
+</aside>
+<main class="main">
+<section class="hero">
+ <div class="eyebrow">DAILY SELIBRETI Toolkit</div>
+ <h1>Powerful tools. <span style="color:#93c5fd">Simple solutions.</span></h1>
+ <p>Compress images, manage PDFs, calculate, convert and create — all in one place, free to use.</p>
+ <div class="searchwrap"><input id="search" type="search" placeholder="Search 30 free tools..." aria-label="Search tools"><button id="searchBtn">Search</button></div>
+ <div class="stats"><span><b>30</b> Free tools</span><span><b>6</b> Categories</span><span><b>0</b> Sign-ups</span></div>
+</section>
+<div class="adslot">ADVERTISEMENT SPACE · 728 × 90</div>
+<div class="sectionhead"><div><h2 id="sectionTitle">Explore all tools</h2><p id="sectionDesc">Choose a tool to get started.</p></div><span class="count" id="toolCount">30 tools</span></div>
+<div class="grid" id="toolGrid"></div>
+<div class="footer"><span>© <span id="year"></span> DAILY SELIBRETI. All rights reserved.</span><span>dailyselibeti.com · Privacy-friendly browser processing</span></div>
+</main>
+</div>
+</div>
+<div class="modalback" id="modalback"><div class="modal"><div class="modalhead"><h2 id="modalTitle">Tool</h2><button class="close" id="closeModal" aria-label="Close">×</button></div><div class="modalbody" id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
+<script>
+const tools=[
+['Image Compressor','Image','🗜️','Reduce image file size while keeping good visual quality.'],
+['Image Resizer','Image','↔️','Resize photos to exact pixel dimensions.'],
+['Image Cropper','Image','✂️','Crop an image to your preferred dimensions.'],
+['JPG to PNG','Image','🖼️','Convert JPG photos into PNG images.'],
+['PNG to JPG','Image','🌄','Convert PNG images into JPG format.'],
+['Image to PDF','Image','📄','Turn an image into a downloadable PDF.'],
+['Background Remover','Image','✨','Create a transparent background using a simple color-key tool.'],
+['PDF Compressor','PDF','📉','Reduce PDF size by re-encoding its pages.'],
+['PDF Merger','PDF','🔗','Combine multiple PDF files into one.'],
+['PDF Splitter','PDF','✂️','Extract a page range into a new PDF.'],
+['PDF to JPG','PDF','🧾','Export PDF pages as JPG images.'],
+['JPG to PDF','PDF','📑','Create a PDF document from an image.'],
+['PDF to Word','PDF','📝','Extract PDF text and create an editable DOCX document.'],
+['Word Counter','Text','🔢','Count words, characters, sentences and paragraphs.'],
+['Character Counter','Text','🔤','Count characters with and without spaces.'],
+['Case Converter','Text','Aa','Convert text to upper, lower or title case.'],
+['Remove Extra Spaces','Text','␠','Clean repeated spaces and blank lines.'],
+['Text Repeater','Text','🔁','Repeat text a chosen number of times.'],
+['Duplicate Line Remover','Text','☷','Remove repeated lines from text.'],
+['Age Calculator','Calculator','🎂','Calculate age from date of birth.'],
+['Percentage Calculator','Calculator','％','Calculate percentages quickly.'],
+['Discount Calculator','Calculator','🏷️','Find sale price and amount saved.'],
+['EMI Calculator','Calculator','🏦','Estimate monthly loan instalments.'],
+['Unit Converter','Calculator','⇄','Convert common length, weight and temperature units.'],
+['QR Code Generator','QR & Generator','▦','Generate a QR code from text or a link.'],
+['Password Generator','QR & Generator','🔐','Generate a random strong password.'],
+['Barcode Generator','QR & Generator','▥','Create a CODE128 barcode.'],
+['BS to AD Converter','Nepal','🇳🇵','Convert Nepali Bikram Sambat date to Gregorian date.'],
+['AD to BS Converter','Nepal','📅','Convert Gregorian date to Bikram Sambat date.'],
+['Preeti to Unicode','Nepal','क','Convert common Preeti font text to Nepali Unicode.']
+];
+const cats=[['Image','🖼️'],['PDF','📄'],['Text','✍️'],['Calculator','🧮'],['QR & Generator','▦'],['Nepal','🇳🇵']];
+let currentCat='All',currentTool=null,selectedFiles=[];
+const $=s=>document.querySelector(s);
+function toast(msg){let t=$('#toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
+function renderNav(){ $('#navcats').innerHTML=cats.map(([c,i])=>`<button class="navbtn" data-cat="${c}"><span class="navico">${i}</span>${c} Tools</button>`).join('');document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>{currentCat=b.dataset.cat;document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.cat===currentCat));$('#sidebar').classList.remove('open');renderTools()})}
+function renderTools(){let q=$('#search').value.toLowerCase();let list=tools.filter(t=>(currentCat==='All'||t[1]===currentCat)&&(`${t[0]} ${t[3]} ${t[1]}`).toLowerCase().includes(q));$('#sectionTitle').textContent=currentCat==='All'?'Explore all tools':currentCat==='About'?'About DAILY SELIBRETI':currentCat+' Tools';$('#sectionDesc').textContent=currentCat==='All'?'Choose a tool to get started.':currentCat==='About'?'Simple, useful tools for everyone.':'Free tools in the '+currentCat+' category.';$('#toolCount').textContent=list.length+' tools';$('#toolGrid').innerHTML=list.map(t=>`<button class="toolcard" data-tool="${t[0]}"><div class="tooltop"><div class="toolicon">${t[2]}</div><span class="free">FREE</span></div><h3>${t[0]}</h3><p>${t[3]}</p><span class="openhint">Open tool →</span></button>`).join('')||'<div class="empty">No tools found. Try another search.</div>';document.querySelectorAll('.toolcard').forEach(b=>b.onclick=()=>openTool(b.dataset.tool))}
+function field(label,id,placeholder='',type='text',value=''){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}" value="${value}"></div>`}
+function area(label,id,placeholder='Enter text here...'){return `<div class="field"><label for="${id}">${label}</label><textarea id="${id}" placeholder="${placeholder}"></textarea></div>`}
+function upload(multiple=false,accept='*/*'){return `<div class="drop">Drop file${multiple?'s':''} here or choose ${multiple?'files':'a file'}<br><input id="files" type="file" ${multiple?'multiple':''} accept="${accept}"></div>`}
+function buttons(extra=''){return `<div class="actions"><button class="btn" id="runBtn">Run tool</button>${extra}</div><div class="result" id="result"></div>`}
+
+function quickDateUI(id,mode='AD'){
+  const isBS=mode==='BS';
+  const yStart=isBS?2000:1945,yEnd=isBS?2090:2026;
+  let yOpts='<option value="">Year</option>';
+  for(let y=yEnd;y>=yStart;y--)yOpts+=`<option value="${y}">${y}</option>`;
+  let mOpts='<option value="">Month</option>';
+  for(let m=1;m<=12;m++){const mm=String(m).padStart(2,'0');mOpts+=`<option value="${mm}">${mm}</option>`}
+  let dOpts='<option value="">Day</option>';
+  for(let d=1;d<=31;d++){const dd=String(d).padStart(2,'0');dOpts+=`<option value="${dd}">${dd}</option>`}
+  const chips=isBS
+    ? `<button type="button" class="btn secondary sm qchip" data-target="${id}" data-mode="BS" data-sub="0">Today BS</button><button type="button" class="btn secondary sm qchip" data-target="${id}" data-mode="BS" data-sub="18">-18y</button><button type="button" class="btn secondary sm qchip" data-target="${id}" data-mode="BS" data-sub="25">-25y</button>`
+    : `<button type="button" class="btn secondary sm qchip" data-target="${id}" data-mode="AD" data-sub="0">Today</button><button type="button" class="btn secondary sm qchip" data-target="${id}" data-mode="AD" data-sub="18">-18y</button><button type="button" class="btn secondary sm qchip" data-target="${id}" data-mode="AD" data-sub="25">-25y</button><button type="button" class="btn secondary sm qchip" data-target="${id}" data-mode="AD" data-sub="30">-30y</button>`;
+  return `<div class="field"><label for="${id}">Date (type directly: YYYY-MM-DD or DD/MM/YYYY)</label><input id="${id}" class="fast-date" type="text" inputmode="numeric" maxlength="10" placeholder="${isBS?'2055-04-15':'1998-07-21'}" autocomplete="off"></div><div class="date-selects"><select class="q-year" data-target="${id}">${yOpts}</select><select class="q-month" data-target="${id}">${mOpts}</select><select class="q-day" data-target="${id}">${dOpts}</select></div><div class="actions" style="margin-top:0;margin-bottom:14px">${chips}</div>`;
+}
+
+function parseFlexibleDate(raw){
+  const s=(raw||'').trim().replace(/[./]/g,'-');
+  let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/),y,mo,d;
+  if(m){[,y,mo,d]=m.map(Number)}
+  else if((m=s.match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/))){[,d,mo,y]=m.map(Number)}
+  else return null;
+  if(mo<1||mo>12||d<1||d>31)return null;
+  const dt=new Date(y,mo-1,d);
+  if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d)return null;
+  return dt;
+}
+
+function bindFastDateControls(){
+  document.querySelectorAll('.fast-date').forEach(inp=>{
+    inp.addEventListener('input',()=>{
+      let digits=inp.value.replace(/\D/g,'').slice(0,8);
+      if(digits.length>4&&digits.length<=6)digits=digits.slice(0,4)+'-'+digits.slice(4);
+      else if(digits.length>6)digits=digits.slice(0,4)+'-'+digits.slice(4,6)+'-'+digits.slice(6);
+      inp.value=digits;
+      const tid=inp.id,[y,m,d]=digits.split('-');
+      const sy=$(`.q-year[data-target="${tid}"]`),sm=$(`.q-month[data-target="${tid}"]`),sd=$(`.q-day[data-target="${tid}"]`);
+      if(sy&&y&&y.length===4)sy.value=y;
+      if(sm&&m&&m.length===2)sm.value=m;
+      if(sd&&d&&d.length===2)sd.value=d;
+    });
+  });
+  document.querySelectorAll('.q-year,.q-month,.q-day').forEach(sel=>{
+    sel.addEventListener('change',()=>{
+      const tid=sel.dataset.target,inp=$('#'+tid);
+      const y=$(`.q-year[data-target="${tid}"]`)?.value||'';
+      const m=$(`.q-month[data-target="${tid}"]`)?.value||'';
+      const d=$(`.q-day[data-target="${tid}"]`)?.value||'';
+      if(inp&&y&&m&&d)inp.value=`${y}-${m}-${d}`;
+    });
+  });
+  document.querySelectorAll('.qchip').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const inp=$('#'+btn.dataset.target);if(!inp)return;
+      const now=new Date(),sub=+(btn.dataset.sub||0);
+      const year=(btn.dataset.mode==='BS'?now.getFullYear()+57:now.getFullYear())-sub;
+      const m=String(now.getMonth()+1).padStart(2,'0'),d=String(now.getDate()).padStart(2,'0');
+      inp.value=`${year}-${m}-${d}`;
+      inp.dispatchEvent(new Event('input'));
+    });
+  });
+}
+
+function openTool(name){currentTool=name;$('#modalTitle').textContent=name;$('#modalBody').innerHTML=toolUI(name);$('#modalback').classList.add('show');bindFastDateControls();$('#runBtn')?.addEventListener('click',()=>runTool(name));$('#files')?.addEventListener('change',e=>{selectedFiles=[...e.target.files];if(name==='Image Cropper'||name==='Background Remover'||name==='Image Resizer'||name==='Image Compressor'||name==='JPG to PNG'||name==='PNG to JPG'||name==='Image to PDF'||name==='JPG to PDF')showImagePreview(selectedFiles[0])});}
+function toolUI(n){
+if(['Image Compressor','Image Resizer','Image Cropper','JPG to PNG','PNG to JPG','Image to PDF','Background Remover','JPG to PDF'].includes(n)){
+let opts='';if(n==='Image Compressor')opts=field('Quality (10–100)','quality','','number','75');
+if(n==='Image Resizer'||n==='Image Cropper')opts=`<div class="rowfields">${field('Width (px)','width','','number','800')}${field('Height (px)','height','','number','600')}</div>`;
+if(n==='Background Remover')opts=field('Background color to remove (hex)','bgcolor','#ffffff','text','#ffffff')+field('Tolerance (0–100)','tolerance','','number','35');
+return upload(false,'image/*')+opts+`<div id="imgpreview"></div>`+buttons();
+}
+if(['PDF Compressor','PDF Merger','PDF Splitter','PDF to JPG','PDF to Word'].includes(n)){
+let multiple=n==='PDF Merger';let opts=n==='PDF Splitter'?field('Pages (example: 1-3 or 2,4)','pages','1-3'):n==='PDF to JPG'?field('Scale','scale','1.5','number','1.5'):'';
+return upload(multiple,'.pdf')+opts+buttons()+'<p class="smallnote">PDF tools use PDF.js / pdf-lib libraries loaded from CDN. Files are processed in your browser.</p>';
+}
+if(n==='Word Counter'||n==='Character Counter')return area('Your text','text')+buttons();
+if(n==='Case Converter')return area('Your text','text')+`<div class="field"><label>Conversion</label><select id="case"><option value="upper">UPPERCASE</option><option value="lower">lowercase</option><option value="title">Title Case</option><option value="sentence">Sentence case</option></select></div>`+buttons();
+if(n==='Remove Extra Spaces'||n==='Duplicate Line Remover')return area('Your text','text')+buttons();
+if(n==='Text Repeater')return area('Text to repeat','text')+field('Repeat count','repeat','','number','5')+buttons();
+if(n==='Age Calculator')return quickDateUI('dob','AD')+buttons();
+if(n==='Percentage Calculator')return field('What is X% of Y? — X (%)','x','e.g. 15','number')+field('Y (number)','y','e.g. 200','number')+buttons();
+if(n==='Discount Calculator')return field('Original price','price','','number')+field('Discount (%)','discount','','number')+buttons();
+if(n==='EMI Calculator')return field('Loan amount','principal','','number')+field('Annual interest rate (%)','rate','','number')+field('Duration (months)','months','','number')+buttons();
+if(n==='Unit Converter')return `<div class="field"><label>Conversion type</label><select id="unit"><option value="km-mi">Kilometres → Miles</option><option value="mi-km">Miles → Kilometres</option><option value="kg-lb">Kilograms → Pounds</option><option value="lb-kg">Pounds → Kilograms</option><option value="c-f">Celsius → Fahrenheit</option><option value="f-c">Fahrenheit → Celsius</option><option value="cm-in">Centimetres → Inches</option><option value="in-cm">Inches → Centimetres</option></select></div>`+field('Value','value','','number')+buttons();
+if(n==='QR Code Generator')return field('Text or URL','qrtext','https://dailyselibeti.com')+`<div id="qrout" style="margin:16px 0"></div>`+buttons('<button class="btn secondary" id="downloadQR" type="button">Download QR</button>');
+if(n==='Password Generator')return field('Password length (8–64)','length','','number','16')+`<div class="field"><label><input type="checkbox" id="symbols" checked style="width:auto"> Include symbols</label></div>`+buttons('<button class="btn secondary" id="copyResult" type="button">Copy</button>');
+if(n==='Barcode Generator')return field('Barcode content','barcode','Enter numbers or text')+`<svg id="barcode" style="max-width:100%;margin:15px 0"></svg>`+buttons('<button class="btn secondary" id="downloadBarcode" type="button">Download SVG</button>');
+if(n==='BS to AD Converter'||n==='AD to BS Converter')return quickDateUI('date',n==='BS to AD Converter'?'BS':'AD')+buttons()+`<p class="smallnote">Date conversion requires a verified Bikram Sambat calendar dataset. This standalone version does not guess dates; use the official Nepali calendar reference until the dataset is added.</p>`;
+if(n==='Preeti to Unicode')return area('Preeti text (works best with common legacy mappings)','text')+buttons()+`<p class="smallnote">Preeti uses a legacy font encoding. Exact conversion requires a complete mapping table; this starter includes a small common-character mapping only.</p>`;
+return '';
+}
+function showImagePreview(f){if(!f)return;let u=URL.createObjectURL(f);$('#imgpreview').innerHTML=`<img class="preview" src="${u}" alt="Selected image"><div class="smallnote">${f.name} · ${(f.size/1024).toFixed(1)} KB</div>`}
+function result(s){let r=$('#result');if(r)r.textContent=s}
+function downloadBlob(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+function readFile(f){return new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsArrayBuffer(f)})}
+function loadImg(f){return new Promise((res,rej)=>{let im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=URL.createObjectURL(f)})}
+async function imageRun(n){let f=selectedFiles[0];if(!f)throw Error('Please choose an image first.');let im=await loadImg(f),c=document.createElement('canvas'),ctx=c.getContext('2d');let w=im.naturalWidth,h=im.naturalHeight;
+if(n==='Image Resizer'||n==='Image Cropper'){w=Math.max(1,+$('#width').value||w);h=Math.max(1,+$('#height').value||h)}
+if(n==='Image Cropper'){let sw=Math.min(im.width,w),sh=Math.min(im.height,h);c.width=w;c.height=h;ctx.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,0,0,w,h)}
+else{c.width=w;c.height=h;ctx.drawImage(im,0,0,w,h)}
+if(n==='Background Remover'){let hex=$('#bgcolor').value.replace('#','');let rgb=[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16));let tol=(+$('#tolerance').value||35)*2.55;let d=ctx.getImageData(0,0,w,h),p=d.data;for(let i=0;i<p.length;i+=4){let dist=Math.sqrt((p[i]-rgb[0])**2+(p[i+1]-rgb[1])**2+(p[i+2]-rgb[2])**2);if(dist<tol*1.73)p[i+3]=0}ctx.putImageData(d,0,0)}
+let type=n==='JPG to PNG'?'image/png':n==='PNG to JPG'?'image/jpeg':(f.type==='image/png'?'image/png':'image/jpeg');if(n==='Image to PDF'||n==='JPG to PDF'){let data=c.toDataURL('image/jpeg',.92).split(',')[1];let bin=atob(data),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);let pdf=await PDFLib.PDFDocument.create(),page=pdf.addPage([w,h]),jpg=await pdf.embedJpg(bytes);page.drawImage(jpg,{x:0,y:0,width:w,height:h});downloadBlob(new Blob([await pdf.save()],{type:'application/pdf'}),'dailyselibreti-image.pdf');result('Your PDF is ready.');return}
+let quality=n==='Image Compressor'?(+$('#quality').value||75)/100:.92;c.toBlob(b=>{if(!b){result('Could not create output.');return}downloadBlob(b,n.toLowerCase().replaceAll(' ','-')+(type==='image/png'?'.png':'.jpg'));result(`Done! Original: ${(f.size/1024).toFixed(1)} KB · Output: ${(b.size/1024).toFixed(1)} KB`)},type,quality)}
+async function pdfRun(n){if(!window.PDFLib||!window.pdfjsLib)throw Error('PDF library could not load. Check your internet connection and reload.');let fs=selectedFiles;if(!fs.length)throw Error('Please select PDF file(s).');if(n==='PDF Merger'){let out=await PDFLib.PDFDocument.create();for(let f of fs){let src=await PDFLib.PDFDocument.load(await readFile(f));let pages=await out.copyPages(src,src.getPageIndices());pages.forEach(p=>out.addPage(p))}downloadBlob(new Blob([await out.save()],{type:'application/pdf'}),'merged.pdf');result('Merged '+fs.length+' PDF files.');return}
+let f=fs[0],bytes=await readFile(f);
+if(n==='PDF Splitter'){let src=await PDFLib.PDFDocument.load(bytes),ids=$('#pages').value.split(',').flatMap(s=>{let a=s.trim().split('-').map(Number);return a.length===2?Array.from({length:Math.max(0,a[1]-a[0]+1)},(_,i)=>a[0]-1+i):[a[0]-1]}).filter(i=>i>=0&&i<src.getPageCount());if(!ids.length)throw Error('Enter valid page numbers.');let out=await PDFLib.PDFDocument.create();(await out.copyPages(src,ids)).forEach(p=>out.addPage(p));downloadBlob(new Blob([await out.save()],{type:'application/pdf'}),'split-pages.pdf');result('Extracted '+ids.length+' page(s).');return}
+let task=pdfjsLib.getDocument({data:bytes.slice(0)}),pdf=await task.promise;
+if(n==='PDF to JPG'){for(let i=1;i<=pdf.numPages;i++){let page=await pdf.getPage(i),vp=page.getViewport({scale:+$('#scale').value||1.5}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;c.toBlob(b=>downloadBlob(b,`page-${i}.jpg`),'image/jpeg',.9)}result('Exported '+pdf.numPages+' page(s) as JPG.');return}
+if(n==='PDF to Word'){let textOut='';for(let i=1;i<=pdf.numPages;i++){let page=await pdf.getPage(i),content=await page.getTextContent();textOut+=content.items.map(x=>x.str).join(' ')+'\\n\\n'}downloadBlob(new Blob([textOut],{type:'text/plain;charset=utf-8'}),'pdf-extracted-text.txt');result('Text extracted. Downloaded as TXT; original PDF layout and images are not converted into Word formatting.');return}
+if(n==='PDF Compressor'){let out=await PDFLib.PDFDocument.create();for(let i=1;i<=pdf.numPages;i++){let page=await pdf.getPage(i),vp=page.getViewport({scale:1}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;let blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.65)),ab=await blob.arrayBuffer(),jpg=await out.embedJpg(ab),p=out.addPage([vp.width,vp.height]);p.drawImage(jpg,{x:0,y:0,width:vp.width,height:vp.height})}downloadBlob(new Blob([await out.save()],{type:'application/pdf'}),'compressed.pdf');result('Rebuilt PDF as compressed page images. Text may no longer be selectable.');return}}
+function runTool(n){try{if(['Image Compressor','Image Resizer','Image Cropper','JPG to PNG','PNG to JPG','Image to PDF','Background Remover','JPG to PDF'].includes(n)){imageRun(n);return}if(['PDF Compressor','PDF Merger','PDF Splitter','PDF to JPG','PDF to Word'].includes(n)){pdfRun(n);return}
+let t=$('#text')?.value||'';
+switch(n){
+case'Word Counter':case'Character Counter':{let words=t.trim()?t.trim().split(/\s+/).length:0,chars=t.length,without=t.replace(/\s/g,'').length,sent=(t.match(/[.!?]+/g)||[]).length,paras=t.trim()?t.trim().split(/\n\s*\n/).length:0;result(`Words: ${words}\\nCharacters (with spaces): ${chars}\\nCharacters (without spaces): ${without}\\nSentences: ${sent}\\nParagraphs: ${paras}`);break}
+case'Case Converter':{let v=$('#case').value,o=v==='upper'?t.toUpperCase():v==='lower'?t.toLowerCase():v==='title'?t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()):t.charAt(0).toUpperCase()+t.slice(1).toLowerCase();result(o);break}
+case'Remove Extra Spaces':result(t.split('\n').map(x=>x.replace(/[ \t]+/g,' ').trim()).filter((x,i,a)=>x||a[i-1]).join('\n'));break;
+case'Text Repeater':{let k=Math.max(1,Math.min(1000,+$('#repeat').value||1));result(Array(k).fill(t).join('\n'));break}
+case'Duplicate Line Remover':result([...new Set(t.split('\n'))].join('\n'));break;
+case'Age Calculator':{let d=parseFlexibleDate($('#dob').value),now=new Date();if(!d||d>now)throw Error('Enter a valid date of birth (e.g. 1998-07-21).');let y=now.getFullYear()-d.getFullYear(),m=now.getMonth()-d.getMonth(),day=now.getDate()-d.getDate();if(day<0){m--;day+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}if(m<0){y--;m+=12}result(`${y} years, ${m} months, ${day} days`);break}
+case'Percentage Calculator':result(`${(+$('#x').value||0)%100===0?'':'Result: '}${(+$('#x').value||0)*(+$('#y').value||0)/100}`);break;
+case'Discount Calculator':{let p=+$('#price').value,d=+$('#discount').value;if(p<0||d<0||d>100)throw Error('Enter a valid price and discount (0–100%).');result(`You save: ${(p*d/100).toFixed(2)}\\nSale price: ${(p-p*d/100).toFixed(2)}`);break}
+case'EMI Calculator':{let p=+$('#principal').value,r=(+$('#rate').value||0)/1200,m=+$('#months').value;if(p<=0||m<=0)throw Error('Enter a valid loan amount and duration.');let emi=r===0?p/m:p*r*Math.pow(1+r,m)/(Math.pow(1+r,m)-1);result(`Monthly EMI: ${emi.toFixed(2)}\\nTotal payment: ${(emi*m).toFixed(2)}\\nTotal interest: ${(emi*m-p).toFixed(2)}`);break}
+case'Unit Converter':{let v=+$('#value').value,op=$('#unit').value,f={'km-mi':.621371,'mi-km':1.60934,'kg-lb':2.20462,'lb-kg':.453592,'cm-in':.393701,'in-cm':2.54};let out=op==='c-f'?v*9/5+32:op==='f-c'?(v-32)*5/9:v*f[op];result(`${out.toFixed(4)} ${op.split('-')[1]}`);break}
+case'QR Code Generator':{let el=$('#qrout');el.innerHTML='';new QRCode(el,{text:$('#qrtext').value||' ',width:220,height:220,correctLevel:QRCode.CorrectLevel.H});result('QR code generated. Use Download QR.');break}
+case'Password Generator':{let len=Math.max(8,Math.min(64,+$('#length').value||16)),chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'+($('#symbols').checked?'!@#$%^&*()-_=+[]{}?':'');let a=new Uint32Array(len);crypto.getRandomValues(a);let pass=[...a].map(x=>chars[x%chars.length]).join('');result(pass);break}
+case'Barcode Generator':{if(!$('#barcode').value)throw Error('Enter barcode content.');JsBarcode('#barcode',$('#barcode').value,{format:'CODE128',displayValue:true});result('Barcode generated.');break}
+case'BS to AD Converter':case'AD to BS Converter':throw Error('A verified Bikram Sambat calendar dataset is not bundled in this one-file version. No guessed conversion was made.');
+case'Preeti to Unicode':{let map={'s':'क','v':'ख','u':'ग','3':'घ','ª':'ङ','r':'च','5':'छ','h':'ज','´':'झ','~':'ञ','6':'ट','7':'ठ','8':'ड','9':'ढ','0':'ण','t':'त','y':'थ','b':'द','w':'ध','g':'न','k':'प','m':'फ','a':'ब','e':'भ','d':'म','o':'य','/':'र','n':'ल','j':'व','z':'श','i':'ष',';':'स','x':'ह'};result([...t].map(c=>map[c]||c).join('')+'\\n\\nNote: This is a limited basic mapping, not a complete Preeti font converter.');break}
+default:result('This tool is not available yet.')}
+}catch(e){result('Error: '+e.message)}}
+$('#search').addEventListener('input',renderTools);$('#searchBtn').onclick=renderTools;$('#closeModal').onclick=()=>$('#modalback').classList.remove('show');$('#modalback').addEventListener('click',e=>{if(e.target.id==='modalback')$('#modalback').classList.remove('show')});$('#mobileMenu').onclick=()=>$('#sidebar').classList.toggle('open');$('#year').textContent=new Date().getFullYear();
+document.addEventListener('click',e=>{if(e.target.id==='copyResult'){navigator.clipboard.writeText($('#result').textContent).then(()=>toast('Copied to clipboard'))}if(e.target.id==='downloadQR'){let img=$('#qrout img');if(img){let a=document.createElement('a');a.href=img.src;a.download='dailyselibreti-qr.png';a.click()}else toast('Generate a QR code first')}if(e.target.id==='downloadBarcode'){let svg=$('#barcode');let blob=new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'});downloadBlob(blob,'dailyselibreti-barcode.svg')}});
+renderNav();renderTools();
+</script>
+</body>
+</html>
