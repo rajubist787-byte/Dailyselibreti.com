@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">पढ्दै — डेलि सेलिब्रेटी</title>
+  <meta name="description" content="Read articles on DAILY SELIBETI (dailyselibeti.com)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Mukta:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-900: #072046;
+      --red: #cc0000;
+      --surface: #f8f9fa;
+      --border: #e2e8f0;
+      --text: #111827;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 130px; }
+    body { font-family: 'Mukta', 'Inter', system-ui, sans-serif; background: #fff; color: var(--text); line-height: 1.65; }
+    .serif { font-family: 'Playfair Display', 'Mukta', Georgia, serif; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: inherit; }
+    img { max-width: 100%; display: block; object-fit: cover; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+    .site-header { position: sticky; top: 0; z-index: 90; background: #fff; box-shadow: 0 4px 16px rgba(7,32,70,0.12); }
+    .topbar { background: var(--navy-900); color: #fff; font-size: 12px; }
+    .topbar-inner { min-height: 40px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .edition-label { font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #e2e8f0; }
+    .back-link { background: var(--red); color: #fff; padding: 5px 12px; border-radius: 5px; font-size: 12px; font-weight: 700; }
+
+    .masthead { padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .masthead-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon { width: 40px; height: 40px; background: var(--navy-900); color: #fff; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; border-bottom: 3px solid var(--red); }
+    .brand-title { font-size: 24px; font-weight: 800; color: var(--navy-900); line-height: 1; }
+    .brand-title span { color: var(--red); }
+
+    .lang-switch { display: inline-flex; gap: 6px; }
+    .lang-btn { border: 1px solid #cbd5e1; background: var(--surface); color: var(--navy-900); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+    .lang-btn.active { background: var(--navy-900); color: #fff; border-color: var(--navy-900); }
+
+    main { padding: 28px 0 48px; }
+    .article-wrap { max-width: 820px; margin: 0 auto; }
+    .badge { display: inline-block; background: var(--red); color: #fff; font-size: 11px; font-weight: 800; text-transform: uppercase; padding: 4px 10px; border-radius: 3px; }
+    .art-title { font-size: clamp(26px, 4.2vw, 40px); color: var(--navy-900); line-height: 1.2; margin: 12px 0; }
+    .art-summary { font-size: 19px; color: #334155; margin-bottom: 12px; font-weight: 600; text-align: justify; text-justify: inter-word; }
+    .art-meta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; font-size: 13.5px; color: var(--muted); padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+
+    .share-row {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      align-items: center;
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 100%;
+    }
+    .share-row::-webkit-scrollbar { display: none; }
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid #cbd5e1;
+      color: var(--navy-900);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .share-btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
+    .share-btn.fb { background: #1877f2; border-color: #1877f2; color: #fff; }
+    .share-btn.x { background: #000; border-color: #000; color: #fff; }
+    .share-btn svg { width: 13px; height: 13px; fill: currentColor; flex-shrink: 0; }
+
+    .art-img { width: 100%; max-height: 480px; border-radius: 10px; margin-bottom: 24px; }
+    .art-body p {
+      font-family: 'Mukta', 'Inter', system-ui, sans-serif;
+      font-size: 21px;
+      line-height: 1.85;
+      color: #1f2937;
+      margin-bottom: 20px;
+      text-align: justify;
+      text-justify: inter-word;
+      overflow-wrap: anywhere;
+    }
+
+    .empty-state {
+      text-align: center; padding: 48px 20px; border: 1px dashed #cbd5e1;
+      border-radius: 10px; background: var(--surface); color: var(--muted);
+    }
+    .empty-state h1 { font-size: 26px; color: var(--navy-900); margin-bottom: 8px; }
+    .empty-state .back-btn {
+      display: inline-block; margin-top: 16px; background: var(--red);
+      color: #fff; padding: 9px 16px; border-radius: 6px; font-size: 13.5px; font-weight: 700;
+    }
+
+    .related-sec { max-width: 820px; margin: 40px auto 0; padding-top: 24px; border-top: 2px solid var(--navy-900); }
+    .related-sec h2 { font-size: 22px; color: var(--navy-900); margin-bottom: 16px; }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .rel-card { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+    .rel-card img { width: 100%; height: 140px; }
+    .rel-card-body { padding: 12px; }
+    .rel-card-body h3 { font-size: 15.5px; color: var(--navy-900); margin-top: 6px; line-height: 1.35; }
+
+    footer { background: var(--navy-900); color: #cbd5e1; padding: 26px 0; text-align: center; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="site-header" id="site-header">
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <span class="edition-label" id="edition-label">डेलि सेलिब्रेटी संस्करण</span>
+        <a class="back-link" id="back-home-link" href="index.html">← गृहपृष्ठमा फर्कनुहोस्</a>
+      </div>
+    </div>
+    <header class="masthead">
+      <div class="container masthead-inner">
+        <a class="brand" href="index.html">
+          <div class="brand-icon serif">DS</div>
+          <div class="brand-title serif">डेलि <span>सेलिब्रेटी</span></div>
+        </a>
+        <div class="lang-switch" id="lang-switch">
+          <button type="button" class="lang-btn" data-lang="NP" onclick="switchReadingLang('NP')">NP</button>
+          <button type="button" class="lang-btn" data-lang="EN" onclick="switchReadingLang('EN')">EN</button>
+          <button type="button" class="lang-btn" data-lang="HI" onclick="switchReadingLang('HI')">HI</button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main class="container">
+    <article class="article-wrap" id="article-content"></article>
+    <section class="related-sec" id="related-sec" style="display:none;">
+      <h2 class="serif" id="related-heading">थप समाचार</h2>
+      <div class="related-grid" id="related-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>डेलि सेलिब्रेटी</strong> &bull; dailyselibreti.com &bull; bistharish8848@gmail.com
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getFirestore, doc, getDoc, collection, getDocs, query, orderBy, limit, updateDoc, increment
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import {
+      getDatabase, ref, get, runTransaction
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+    var PUBLIC_ORIGIN = 'https://dailyselibeti.com';
+    var CACHE_KEY_PREFIX = 'ds_articles_cache_v2';
+    var VIEWED_KEY = 'ds_viewed_articles_v1';
+
+    var firebaseConfig = {
+      apiKey: "AIzaSyD3U-mY25cI3ZSCL_M_BGYvh_ERi6zdu8Q",
+      authDomain: "dailyselibreti-news.firebaseapp.com",
+      projectId: "dailyselibreti-news",
+      storageBucket: "dailyselibreti-news.firebasestorage.app",
+      messagingSenderId: "130031094998",
+      appId: "1:130031094998:web:5c3908bee984bcac434d77"
+    };
+
+    var app = initializeApp(firebaseConfig);
+    var db = getFirestore(app);
+    var rtdb = getDatabase(app);
+
+    var INDEX_ARTICLES = [
+      { id: '1', category: 'World News', author: 'Elena Vance', date: '2026-12-29', views: 14820, image: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1200&q=80', i18n: { NP: { title: 'विश्व नेताहरूले स्वच्छ ऊर्जा सम्झौतामा हस्ताक्षर गरे', summary: '१४० भन्दा बढी देश नवीकरणीय ऊर्जामा प्रतिबद्ध।' }, EN: { title: 'Global Leaders Sign Clean Energy Accord', summary: '140+ nations commit to renewable power grids.' }, HI: { title: 'वैश्विक नेताओं ने स्वच्छ ऊर्जा समझौते पर हस्ताक्षर किए', summary: '140 से अधिक देश नवीकरणीय ऊर्जा के लिए प्रतिबद्ध।' } } },
+      { id: '2', category: 'Cricket', author: 'Aarav Sharma', date: '2026-12-29', views: 19450, image: 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=1000&q=80', i18n: { NP: { title: 'रोमाञ्चक क्रिकेट चेजले विश्वलाई चकित पार्‍यो', summary: 'अविजित शतकले नाटकीय जित दिलायो।' }, EN: { title: 'Classic Cricket Chase Stuns World', summary: 'Unbeaten century seals dramatic final-over win.' }, HI: { title: 'रोमांचक क्रिकेट चेज़ ने दुनिया को चौंकाया', summary: 'अविजित शतक ने नाटकीय जीत दिलाई।' } } },
+      { id: '3', category: 'Hollywood', author: 'Marcus Reid', date: '2026-12-28', views: 16210, image: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1000&q=80', i18n: { NP: { title: 'बक्स अफिसमा हिउँदे फिल्मको दबदबा', summary: 'बिदाका रिलिजहरूले ओपनिङ रेकर्ड तोडे।' }, EN: { title: 'Winter Blockbusters Dominate Box Office', summary: 'Holiday releases shatter opening weekend records.' }, HI: { title: 'बॉक्स ऑफिस पर विंटर ब्लॉकबस्टर्स का दबदबा', summary: 'हॉलिडे रिलीज़ ने ओपनिंग रिकॉर्ड तोड़े।' } } },
+      { id: '4', category: 'Technology', author: 'Priya Nair', date: '2026-12-28', views: 12340, image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80', i18n: { NP: { title: 'नयाँ एज चिप्सले ब्याट्री खपत घटायो', summary: 'कम ब्याट्रीमा छिटो मोबाइल एआई चल्ने।' }, EN: { title: 'Next-Gen Edge Chips Cut Power Use', summary: 'Mobile AI runs faster with half the battery draw.' }, HI: { title: 'नए एज चिप्स ने बैटरी खपत घटाई', summary: 'कम बैटरी में तेज़ मोबाइल एआई।' } } },
+      { id: '5', category: 'Bollywood', author: 'Rohan Verma', date: '2026-12-27', views: 17900, image: 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1000&q=80', i18n: { NP: { title: 'ऐतिहासिक ड्रामाको टिजर विश्वभर ट्रेन्डिङमा', summary: 'सेट र संगीतको दर्शकले खुलेर प्रशंसा गरे।' }, EN: { title: 'Epic Period Drama Teaser Trends Worldwide', summary: 'Fans praise sets, score, and scale of production.' }, HI: { title: 'ऐतिहासिक ड्रामा का टीज़र दुनिया भर में ट्रेंडिंग', summary: 'सेट और संगीत की दर्शकों ने जमकर तारीफ़ की।' } } },
+      { id: '6', category: 'Business', author: 'Suman Adhikari', date: '2026-12-27', views: 9840, image: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1000&q=80', i18n: { NP: { title: 'क्षेत्रीय व्यापार मार्गबाट निर्यात बढ्यो', summary: 'सीमापार लजिस्टिक्स र भुक्तानी सहज।' }, EN: { title: 'Regional Trade Corridors Expand Exports', summary: 'Cross-border logistics streamline digital payments.' }, HI: { title: 'क्षेत्रीय व्यापार गलियारों से निर्यात बढ़ा', summary: 'सीमा पार लॉजिस्टिक्स और भुगतान आसान।' } } },
+      { id: '7', category: 'Celebrity', author: 'Chloe Bennett', date: '2026-12-26', views: 15120, image: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1000&q=80', i18n: { NP: { title: 'अवार्ड सिजनको रेड कार्पेट फेसन', summary: 'नयाँ स्टाइल र लुकको चर्चा।' }, EN: { title: 'Award Season Fashion Highlights', summary: 'Minimalist tailoring leads red carpet arrivals.' }, HI: { title: 'अवार्ड सीज़न का रेड कार्पेट फ़ैशन', summary: 'नए स्टाइल और लुक की चर्चा।' } } },
+      { id: '8', category: 'Politics', author: 'Bibek Thapa', date: '2026-12-26', views: 11230, image: 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1000&q=80', i18n: { NP: { title: 'संसदमा डिजिटल सुशासन विधेयकबारे छलफल', summary: 'पारदर्शिता र नागरिक सेवामा जोड।' }, EN: { title: 'Parliament Reviews Digital Governance Bill', summary: 'Lawmakers debate transparency and citizen portals.' }, HI: { title: 'संसद में डिजिटल गवर्नेंस बिल पर चर्चा', summary: 'पारदर्शिता और नागरिक सेवाओं पर ज़ोर।' } } },
+      { id: '9', category: 'Lifestyle', author: 'Ananya Joshi', date: '2026-12-25', views: 8760, image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80', i18n: { NP: { title: '२०२७ का लागि शान्त यात्रा गन्तव्य', summary: 'स्थानीय संस्कृति र स्वास्थ्य पर्यटन।' }, EN: { title: 'Slow Travel Guides for 2027 Getaways', summary: 'Longer stays boost local culture and wellness.' }, HI: { title: '2027 के लिए स्लो ट्रैवल गाइड', summary: 'स्थानीय संस्कृति और वेलनेस पर ध्यान।' } } },
+      { id: '10', category: 'Viral News', author: 'Nischal KC', date: '2026-12-25', views: 21400, image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80', i18n: { NP: { title: 'सामुदायिक पुस्तकालय अभियान भाइरल', summary: 'पुराना बसलाई पढ्ने केन्द्र बनाइयो।' }, EN: { title: 'Community Library Project Goes Viral', summary: 'Volunteers turn old buses into reading hubs.' }, HI: { title: 'कम्युनिटी लाइब्रेरी प्रोजेक्ट वायरल', summary: 'पुरानी बसों को पढ़ने का केंद्र बनाया गया।' } } },
+      { id: '11', category: 'Sports', author: 'Kabir Gurung', date: '2026-12-24', views: 7950, image: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1000&q=80', i18n: { NP: { title: 'युवा एथलेटिक्स छनोटमा उत्साहजनक सहभागिता', summary: 'नयाँ धावकहरूको पहिचान।' }, EN: { title: 'Youth Athletics Trials Draw Record Turnout', summary: 'Track coaches spot promising sprinters.' }, HI: { title: 'यूथ एथलेटिक्स ट्रायल्स में रिकॉर्ड भीड़', summary: 'नए धावकों की पहचान।' } } }
+    ];
+
+    var UI_LABELS = {
+      NP: { edition: 'डेलि सेलिब्रेटी संस्करण', backHome: '← गृहपृष्ठमा फर्कनुहोस्', related: 'थप समाचार', by: 'लेखक', views: 'पटक पढिएको', share: 'सेयर', copy: 'लिङ्क कपी', copied: 'लिङ्क कपी भयो!', notFoundTitle: 'समाचार भेटिएन', notFoundDesc: 'कृपया index.html बाट कुनै समाचारमा क्लिक गर्नुहोस्।', cats: { 'World News': 'विश्व समाचार', 'Cricket': 'क्रिकेट', 'Hollywood': 'हलिउड', 'Technology': 'टेकनेट', 'Bollywood': 'बलिउड', 'Business': 'व्यापार', 'Celebrity': 'सेलिब्रेटी', 'Politics': 'राजनीति', 'Lifestyle': 'जीवनशैली', 'Viral News': 'भाइरल समाचार', 'Sports': 'खेलकुद' } },
+      EN: { edition: 'DAILY SELIBETI EDITION', backHome: '← Back to Home', related: 'More Stories', by: 'By', views: 'reads', share: 'Share', copy: 'Copy Link', copied: 'Link copied!', notFoundTitle: 'Article Not Found', notFoundDesc: 'Please open an article from index.html.', cats: {} },
+      HI: { edition: 'डेली सेलिब्रेटी संस्करण', backHome: '← होम पर जाएं', related: 'अन्य खबरें', by: 'लेखक', views: 'बार पढ़ा गया', share: 'शेयर', copy: 'लिंक कॉपी', copied: 'लिंक कॉपी हो गया!', notFoundTitle: 'समाचार नहीं मिला', notFoundDesc: 'कृपया index.html से किसी समाचार पर क्लिक करें।', cats: { 'World News': 'विश्व समाचार', 'Cricket': 'क्रिकेट', 'Hollywood': 'हॉलीवुड', 'Technology': 'टेकनेट', 'Bollywood': 'बॉलीवुड', 'Business': 'व्यापार', 'Celebrity': 'सेलिब्रेटी', 'Politics': 'राजनीति', 'Lifestyle': 'जीवनशैली', 'Viral News': 'वायरल न्यूज़', 'Sports': 'खेल' } }
+    };
+
+    var params = new URLSearchParams(window.location.search);
+    var id = params.get('id');
+    var lang = (params.get('lang') || localStorage.getItem('ds_lang') || 'NP').toUpperCase();
+    if (!UI_LABELS[lang]) lang = 'NP';
+
+    var currentArticle = null;
+    var relatedArticles = [];
+    var sourceStore = 'fallback';
+    var viewIncremented = false;
+
+    var ICONS = {
+      share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>',
+      copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>',
+      fb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.3v2.3H7.6v3.2h2.7V22h3.2z"/></svg>',
+      x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 3h3.1l-6.8 7.8L22.5 21h-6.3l-4.9-6.4L5.7 21H2.6l7.3-8.4L2 3h6.4l4.4 5.8L18.2 3zm-1.1 16.1h1.7L7.5 4.8H5.7l11.4 16.3z"/></svg>'
+    };
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, function(m) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+      });
+    }
+
+    function normalizeArticle(docId, raw) {
+      var d = raw || {};
+      var i18n = d.i18n || {};
+      var fallback = {
+        title: d.title || '',
+        summary: d.summary || '',
+        body: d.body || d.content || ''
+      };
+      return {
+        id: String(d.id || docId),
+        category: d.category || 'Home',
+        author: d.author || 'DAILY SELIBETI',
+        date: d.date || '',
+        views: Number(d.views || 0),
+        image: d.image || '',
+        i18n: {
+          NP: i18n.NP || fallback,
+          EN: i18n.EN || fallback,
+          HI: i18n.HI || fallback
+        }
+      };
+    }
+
+    function readCachedArticles(currentLang) {
+      var keys = [
+        CACHE_KEY_PREFIX + '_' + (currentLang || lang),
+        CACHE_KEY_PREFIX,
+        'ds_articles_cache_v1'
+      ];
+      for (var i = 0; i < keys.length; i++) {
+        try {
+          var raw = localStorage.getItem(keys[i]);
+          if (!raw) continue;
+          var parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.items) && parsed.items.length) return parsed.items;
+        } catch (e) {}
+      }
+      return [];
+    }
+
+    function hasViewedArticle(articleId) {
+      try {
+        var raw = sessionStorage.getItem(VIEWED_KEY);
+        var list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) && list.indexOf(String(articleId)) > -1;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function markViewedArticle(articleId) {
+      try {
+        var raw = sessionStorage.getItem(VIEWED_KEY);
+        var list = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(list)) list = [];
+        var key = String(articleId);
+        if (list.indexOf(key) === -1) {
+          list.push(key);
+          sessionStorage.setItem(VIEWED_KEY, JSON.stringify(list));
+        }
+      } catch (e) {}
+    }
+
+    async function incrementArticleViews(article) {
+      if (!article || !article.id || viewIncremented || hasViewedArticle(article.id)) return;
+      viewIncremented = true;
+      markViewedArticle(article.id);
+      article.views = Number(article.views || 0) + 1;
+      try {
+        if (sourceStore === 'firestore') {
+          await updateDoc(doc(db, 'articles', String(article.id)), { views: increment(1) });
+        } else if (sourceStore === 'rtdb') {
+          await runTransaction(ref(rtdb, 'articles/' + String(article.id) + '/views'), function(v) {
+            return Number(v || 0) + 1;
+          });
+        }
+      } catch (e) {}
+    }
+
+    function getArticleContent(article, currentLang) {
+      return (article.i18n && (article.i18n[currentLang] || article.i18n.NP || article.i18n.EN)) || {};
+    }
+
+    function getPostLink(articleId, currentLang) {
+      var targetId = articleId || id || '1';
+      var targetLang = (currentLang || lang || 'NP').toUpperCase();
+      var base = new URL(PUBLIC_ORIGIN);
+      var baseDir = base.pathname.endsWith('/') ? base.pathname : base.pathname + '/';
+      base.pathname = baseDir + 'reading.html';
+      base.search = '?id=' + encodeURIComponent(targetId) + '&lang=' + encodeURIComponent(targetLang);
+      return base.toString();
+    }
+
+    function switchReadingLang(nextLang) {
+      if (!UI_LABELS[nextLang]) return;
+      lang = nextLang;
+      localStorage.setItem('ds_lang', lang);
+      var url = new URL(window.location.href);
+      url.searchParams.set('lang', lang);
+      history.replaceState(null, '', url.toString());
+      renderReading();
+    }
+
+    function renderReading() {
+      var ui = UI_LABELS[lang];
+      document.documentElement.lang = lang === 'EN' ? 'en' : (lang === 'HI' ? 'hi' : 'ne');
+      document.getElementById('edition-label').textContent = ui.edition;
+      document.getElementById('back-home-link').textContent = ui.backHome;
+      document.getElementById('related-heading').textContent = ui.related;
+
+      document.querySelectorAll('#lang-switch .lang-btn').forEach(function(btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+
+      var article = currentArticle;
+
+      if (!article) {
+        document.getElementById('page-title').textContent = ui.notFoundTitle + ' — DAILY SELIBETI';
+        document.getElementById('related-sec').style.display = 'none';
+        document.getElementById('article-content').innerHTML =
+          '<div class="empty-state">' +
+            '<h1 class="serif">' + escapeHtml(ui.notFoundTitle) + '</h1>' +
+            '<p>' + escapeHtml(ui.notFoundDesc) + '</p>' +
+            '<a class="back-btn" href="index.html">' + escapeHtml(ui.backHome) + '</a>' +
+          '</div>';
+        return;
+      }
+
+      var content = getArticleContent(article, lang);
+      var catLabel = (ui.cats && ui.cats[article.category]) || article.category;
+      document.getElementById('page-title').textContent = (content.title || 'Article') + ' — DAILY SELIBETI';
+
+      var bodyText = content.body || content.summary || '';
+      var paragraphs = bodyText.split('\n\n').map(function(p){
+        return '<p>' + escapeHtml(p) + '</p>';
+      }).join('');
+
+      var postLink = getPostLink(article.id, lang);
+      var shareUrl = encodeURIComponent(postLink);
+      var shareText = encodeURIComponent(content.title || '');
+
+      document.getElementById('article-content').innerHTML =
+        '<span class="badge">' + escapeHtml(catLabel) + '</span>' +
+        '<h1 class="art-title serif">' + escapeHtml(content.title || '') + '</h1>' +
+        (content.summary ? '<p class="art-summary">' + escapeHtml(content.summary) + '</p>' : '') +
+        '<div class="art-meta">' +
+          '<span>' + escapeHtml(ui.by) + ' <strong>' + escapeHtml(article.author) + '</strong> &bull; ' + escapeHtml(article.date) + ' &bull; ' + Number(article.views || 0).toLocaleString() + ' ' + escapeHtml(ui.views) + '</span>' +
+          '<div class="share-row">' +
+            '<button class="share-btn primary" onclick="shareArticle()">' + ICONS.share + ' ' + escapeHtml(ui.share) + '</button>' +
+            '<button class="share-btn" onclick="copyLink()">' + ICONS.copy + ' ' + escapeHtml(ui.copy) + '</button>' +
+            '<a class="share-btn fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + shareUrl + '">' + ICONS.fb + ' Facebook</a>' +
+            '<a class="share-btn x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=' + shareUrl + '&text=' + shareText + '">' + ICONS.x + ' X</a>' +
+          '</div>' +
+        '</div>' +
+        (article.image ? '<img class="art-img" src="' + escapeHtml(article.image) + '" alt="" />' : '') +
+        '<div class="art-body">' + paragraphs + '</div>';
+
+      if (relatedArticles.length) {
+        document.getElementById('related-sec').style.display = 'block';
+        document.getElementById('related-grid').innerHTML = relatedArticles.map(function(r){
+          var rContent = getArticleContent(r, lang);
+          var rCat = (ui.cats && ui.cats[r.category]) || r.category;
+          return '<a class="rel-card" href="reading.html?id=' + encodeURIComponent(r.id) + '&lang=' + encodeURIComponent(lang) + '">' +
+            (r.image ? '<img src="' + escapeHtml(r.image) + '" alt="" />' : '') +
+            '<div class="rel-card-body"><span class="badge">' + escapeHtml(rCat) + '</span><h3 class="serif">' + escapeHtml(rContent.title || '') + '</h3></div>' +
+          '</a>';
+        }).join('');
+      } else {
+        document.getElementById('related-sec').style.display = 'none';
+      }
+    }
+
+    async function loadArticleFromFirebase() {
+      var cached = readCachedArticles(lang);
+      var pool = cached.length ? cached : INDEX_ARTICLES;
+      if (id) {
+        currentArticle = pool.find(function(x){ return String(x.id) === String(id); }) || null;
+        relatedArticles = pool.filter(function(x){ return String(x.id) !== String(id); }).slice(0, 3);
+        renderReading();
+      }
+
+      if (id) {
+        try {
+          var snap = await getDoc(doc(db, 'articles', String(id)));
+          if (snap.exists()) {
+            currentArticle = normalizeArticle(snap.id, snap.data());
+            sourceStore = 'firestore';
+          }
+        } catch (e) {}
+      }
+
+      try {
+        var relSnap = await getDocs(query(collection(db, 'articles'), orderBy('date', 'desc'), limit(6)));
+        var rows = [];
+        relSnap.forEach(function(d) {
+          var norm = normalizeArticle(d.id, d.data());
+          if (!currentArticle && id && String(norm.id) === String(id)) {
+            currentArticle = norm;
+            sourceStore = 'firestore';
+          }
+          if (!currentArticle || String(norm.id) !== String(currentArticle.id)) rows.push(norm);
+        });
+        if (rows.length) relatedArticles = rows.slice(0, 3);
+        if (currentArticle && sourceStore === 'firestore') {
+          await incrementArticleViews(currentArticle);
+          renderReading();
+          return;
+        }
+      } catch (e2) {}
+
+      try {
+        var rtdbSnap = await get(ref(rtdb, 'articles'));
+        var val = rtdbSnap.val();
+        var rtdbRows = [];
+        if (Array.isArray(val)) {
+          val.forEach(function(item, idx) { if (item) rtdbRows.push(normalizeArticle(String(idx), item)); });
+        } else if (val && typeof val === 'object') {
+          Object.keys(val).forEach(function(k) { rtdbRows.push(normalizeArticle(k, val[k])); });
+        }
+        if (rtdbRows.length) {
+          if (id) {
+            var found = rtdbRows.find(function(x){ return String(x.id) === String(id); });
+            if (found) {
+              currentArticle = found;
+              sourceStore = 'rtdb';
+              await incrementArticleViews(currentArticle);
+            }
+          }
+          relatedArticles = rtdbRows.filter(function(x){
+            return !currentArticle || String(x.id) !== String(currentArticle.id);
+          }).slice(0, 3);
+          renderReading();
+          return;
+        }
+      } catch (e3) {}
+
+      if (!currentArticle && id) {
+        currentArticle = INDEX_ARTICLES.find(function(x){ return String(x.id) === String(id); }) || null;
+      }
+      if (!relatedArticles.length) {
+        relatedArticles = INDEX_ARTICLES.filter(function(x){
+          return !currentArticle || String(x.id) !== String(currentArticle.id);
+        }).slice(0, 3);
+      }
+      renderReading();
+    }
+
+    function syncOffset() {
+      var h = document.getElementById('site-header').offsetHeight || 110;
+      document.documentElement.style.scrollPaddingTop = (h + 18) + 'px';
+    }
+    syncOffset();
+    window.addEventListener('resize', syncOffset);
+
+    function shareArticle() {
+      var postLink = getPostLink(id, lang);
+      if (navigator.share) {
+        navigator.share({ title: document.title, url: postLink }).catch(function(){});
+      } else {
+        copyLink();
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      alert(msg + '\n' + text);
+    }
+
+    function copyLink() {
+      var postLink = getPostLink(id, lang);
+      var msg = (UI_LABELS[lang] && UI_LABELS[lang].copied) || 'Link copied!';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(postLink).then(function() {
+          alert(msg + '\n' + postLink);
+        }).catch(function() {
+          fallbackCopy(postLink, msg);
+        });
+      } else {
+        fallbackCopy(postLink, msg);
+      }
+    }
+
+    window.switchReadingLang = switchReadingLang;
+    window.shareArticle = shareArticle;
+    window.copyLink = copyLink;
+
+    renderReading();
+    loadArticleFromFirebase();
+  </script>
+</body>
+</html>
