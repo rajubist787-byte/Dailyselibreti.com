@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GK कार्ड स्टुडियो (25 टेम्प्लेट) — DAILY SELIBRETI</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, Arial, sans-serif; }
+    body { background: #0d1117; color: #f8fafc; min-height: 100vh; padding-bottom: 76px; }
+
+    /* Header & Filters */
+    .top-header {
+      background: #161b22; border-bottom: 1px solid #262c36;
+      padding: 12px 14px; display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 20;
+    }
+    .top-header h1 { font-size: 14.5px; font-weight: 800; }
+    .reset-pill { background: transparent; border: 1px solid #facc15; color: #facc15; border-radius: 16px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+
+    .filters {
+      display: flex; gap: 8px; padding: 12px 14px; overflow-x: auto;
+      background: #0d1117; position: sticky; top: 49px; z-index: 19;
+    }
+    .filter-pill {
+      background: #1c2128; color: #cbd5e1; border: 1px solid #30363d;
+      border-radius: 20px; padding: 6px 14px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    }
+    .filter-pill.active { background: #e11d48; border-color: #e11d48; color: #fff; }
+
+    /* 2-Column Card Grid */
+    .card-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+      padding: 4px 12px 18px; max-width: 760px; margin: 0 auto;
+    }
+    .grid-card {
+      background: #161b22; border: 1px solid #262c36; border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column; cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    }
+    .thumb-wrap { aspect-ratio: 4 / 5; width: 100%; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+    .badge-a {
+      position: absolute; top: 8px; right: 8px; z-index: 5;
+      background: #dc2626; color: #fff; font-size: 10px; font-weight: 800;
+      width: 20px; height: 20px; border-radius: 4px; display: grid; place-items: center;
+    }
+    .thumb-photo { width: 100%; height: 25%; object-fit: cover; background: #1e293b; cursor: pointer; }
+    .thumb-q {
+      margin: 5px 6px 2px; padding: 5px 6px;
+      font-size: 11px; font-weight: 900; text-align: center; line-height: 1.18;
+      border-radius: 8px;
+    }
+    .thumb-social {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      width: 100%; margin: auto 0; padding: 2px 6px;
+    }
+    .thumb-social .s-dot {
+      width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center;
+      color: #fff;
+    }
+    .thumb-opts { padding: 3px 6px 6px; display: grid; gap: 3px; }
+    .thumb-opt {
+      font-size: 10px; font-weight: 800; padding: 3.5px 6px;
+      border-radius: 5px; border: 1.5px solid currentColor;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .grid-meta {
+      padding: 9px 10px; display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid #21262d; background: #161b22;
+    }
+    .grid-title { font-size: 12px; font-weight: 800; }
+    .grid-sub { font-size: 10px; color: #8b949e; margin-top: 2px; }
+    .pencil-btn {
+      width: 28px; height: 28px; border-radius: 50%; border: 1px solid #30363d;
+      background: #21262d; color: #fb7185; font-size: 13px; display: grid; place-items: center; cursor: pointer;
+    }
+
+    /* Social Icon Colors */
+    .s-wa { background: #25D366; }
+    .s-fb { background: #1877F2; }
+    .s-tt { background: #000000; border: 1px solid rgba(255,255,255,0.45); }
+    .s-yt { background: #FF0000; }
+
+    /* 25 Distinct Card Frame Styles */
+    .ts-1  { background: #ffffff; color: #0b192c; border: 4px solid #0b192c; border-radius: 12px; }
+    .ts-2  { background: #fdf6e9; color: #2b1d1d; border: 2px solid #8b1e2d; border-radius: 22px; }
+    .ts-3  { background: linear-gradient(155deg,#0f172a,#1e293b); color: #f8fafc; border: 2px solid #38bdf8; border-radius: 6px; }
+    .ts-4  { background: #090d16; color: #fef08a; border: 3px double #eab308; border-radius: 14px; }
+    .ts-5  { background: radial-gradient(#cbd5e1 1px,#ffffff 1px); background-size: 10px 10px; color: #0f172a; border: 2px solid #2563eb; border-radius: 16px; }
+    .ts-6  { background: #18181b; color: #fff; border-top: 7px solid #dc2626; border-radius: 8px; }
+    .ts-7  { background: linear-gradient(180deg,#064e3b,#022c22); color: #ecfdf5; border: 2px solid #34d399; border-radius: 20px; }
+    .ts-8  { background: linear-gradient(135deg,#eef2ff,#dbeafe); color: #1e1b4b; border: 2px solid #4338ca; border-radius: 10px; }
+    .ts-9  { background: linear-gradient(160deg,#7c2d12,#ea580c); color: #fff; border-radius: 24px; }
+    .ts-10 { background: #fafaf9; color: #1c1917; border: 2px dashed #1c1917; border-radius: 4px; }
+    .ts-11 { background: #070b14; color: #e0f2fe; border: 2px solid #22d3ee; box-shadow: inset 0 0 18px rgba(34,211,238,0.22); border-radius: 14px; }
+    .ts-12 { background: linear-gradient(180deg,#f0fdf4,#dcfce7); color: #14532d; border: 2px solid #16a34a; border-radius: 22px; }
+    .ts-13 { background: linear-gradient(180deg,#450a0a,#2a0404); color: #fef2f2; border: 2px solid #f87171; border-radius: 12px; }
+    .ts-14 { background: linear-gradient(165deg,#0284c7,#0369a1); color: #fff; border-radius: 18px; }
+    .ts-15 { background: #1c1917; color: #fef3c7; border: 3px solid #d97706; border-radius: 6px; }
+    .ts-16 { background: linear-gradient(145deg,#312e81,#6d28d9); color: #f5f3ff; border: 2px solid #c4b5fd; border-radius: 16px; }
+    .ts-17 { background: linear-gradient(160deg,#831843,#db2777); color: #fdf2f8; border: 2px solid #fbcfe8; border-radius: 22px; }
+    .ts-18 { background: #0f172a; color: #a7f3d0; border: 2px solid #10b981; border-radius: 8px; }
+    .ts-19 { background: linear-gradient(180deg,#fffbeb,#fef3c7); color: #451a03; border: 3px solid #b45309; border-radius: 12px; }
+    .ts-20 { background: linear-gradient(135deg,#111827,#374151); color: #f9fafb; border: 2px solid #f43f5e; border-radius: 18px; }
+    .ts-21 { background: linear-gradient(160deg,#134e4a,#0f766e); color: #f0fdfa; border: 2px solid #5eead4; border-radius: 14px; }
+    .ts-22 { background: #f8fafc; color: #0f172a; border: 3px solid #0284c7; border-radius: 20px; }
+    .ts-23 { background: linear-gradient(180deg,#1e1b4b,#090d16); color: #e0e7ff; border: 2px solid #818cf8; border-radius: 10px; }
+    .ts-24 { background: linear-gradient(150deg,#4c1d95,#9d174d); color: #fce7f3; border: 2px solid #f472b6; border-radius: 22px; }
+    .ts-25 { background: #18181b; color: #fde68a; border: 3px dashed #f59e0b; border-radius: 12px; }
+
+    /* 25 Distinct Question Background Styles */
+    .qs-1  { background: #0b192c; color: #ffffff; }
+    .qs-2  { background: #f5d7db; color: #8b1e2d; border: 1.5px solid #8b1e2d; }
+    .qs-3  { background: rgba(56,189,248,0.18); color: #e0f2fe; border-left: 4px solid #38bdf8; }
+    .qs-4  { background: linear-gradient(90deg,#eab308,#f59e0b); color: #0f172a; }
+    .qs-5  { background: #eff6ff; color: #1d4ed8; border: 1.5px dashed #2563eb; }
+    .qs-6  { background: #dc2626; color: #ffffff; }
+    .qs-7  { background: rgba(16,185,129,0.24); color: #ecfdf5; border: 1px solid #34d399; }
+    .qs-8  { background: #4338ca; color: #ffffff; }
+    .qs-9  { background: rgba(0,0,0,0.38); color: #fef3c7; border-bottom: 3px solid #fde047; }
+    .qs-10 { background: #e7e5e4; color: #1c1917; border-top: 2px solid #1c1917; border-bottom: 2px solid #1c1917; }
+    .qs-11 { background: rgba(34,211,238,0.14); color: #67e8f9; border: 1px solid #22d3ee; }
+    .qs-12 { background: #16a34a; color: #ffffff; }
+    .qs-13 { background: #fef2f2; color: #7f1d1d; }
+    .qs-14 { background: rgba(255,255,255,0.22); color: #ffffff; border: 1px solid rgba(255,255,255,0.55); }
+    .qs-15 { background: repeating-linear-gradient(45deg,#292524,#292524 8px,#3f3a36 8px,#3f3a36 16px); color: #facc15; }
+    .qs-16 { background: #4c1d95; color: #f5f3ff; border: 1.5px solid #ddd6fe; }
+    .qs-17 { background: rgba(255,255,255,0.2); color: #fff; border-left: 4px solid #fbcfe8; }
+    .qs-18 { background: #064e3b; color: #6ee7b7; border: 1px solid #10b981; }
+    .qs-19 { background: #92400e; color: #fef3c7; }
+    .qs-20 { background: #e11d48; color: #fff; }
+    .qs-21 { background: rgba(0,0,0,0.34); color: #99f6e4; border: 1px solid #5eead4; }
+    .qs-22 { background: #0369a1; color: #fff; }
+    .qs-23 { background: #312e81; color: #fef08a; border-bottom: 2px solid #a5b4fc; }
+    .qs-24 { background: rgba(255,255,255,0.18); color: #fff; border: 1.5px dashed #f9a8d4; }
+    .qs-25 { background: linear-gradient(90deg,#d97706,#fbbf24); color: #18181b; }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #161b22;
+      border-top: 1px solid #262c36; display: grid; grid-template-columns: 1fr 1fr; z-index: 25;
+    }
+    .nav-item { padding: 12px; text-align: center; font-size: 13px; font-weight: 800; color: #cbd5e1; cursor: pointer; }
+    .nav-item.active { background: #e11d48; color: #fff; }
+
+    /* Fullscreen Editor */
+    .editor-overlay {
+      position: fixed; inset: 0; background: #0d1117; z-index: 60;
+      display: none; flex-direction: column; overflow-y: auto; padding-bottom: 24px;
+    }
+    .editor-overlay.open { display: flex; }
+    .ed-top {
+      background: #161b22; border-bottom: 1px solid #262c36; padding: 10px 14px;
+      display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10;
+    }
+    .ed-top h2 { font-size: 14px; font-weight: 800; }
+    .ed-btns { display: flex; gap: 6px; }
+    .btn { border: none; border-radius: 8px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-ghost { background: #21262d; color: #fff; }
+    .btn-gold { background: #eab308; color: #0f172a; }
+    .btn-rose { background: #e11d48; color: #fff; }
+
+    .ed-stage { padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; background: #0b0e14; }
+    .ed-frame {
+      width: 100%; max-width: 345px; aspect-ratio: 4 / 5;
+      overflow: hidden; position: relative; display: flex; flex-direction: column;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55); user-select: none;
+    }
+    .ed-brand { position: absolute; top: 10px; left: 10px; z-index: 8; background: rgba(0,0,0,0.65); color: #fff; font-size: 9px; font-weight: 800; padding: 3px 7px; border-radius: 4px; }
+    .ed-tag { position: absolute; top: 10px; right: 10px; z-index: 8; background: #dc2626; color: #fff; font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 4px; }
+    .ed-photo-box { position: relative; width: 100%; height: 25%; overflow: hidden; cursor: pointer; touch-action: none; background: #1e293b; }
+    .ed-photo-box img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; transform-origin: center center; }
+    .upload-hint-tag {
+      position: absolute; bottom: 6px; right: 6px; z-index: 7;
+      background: rgba(0,0,0,0.72); color: #facc15; font-size: 10px; font-weight: 700;
+      padding: 2px 7px; border-radius: 10px; pointer-events: none;
+    }
+    .ed-q {
+      margin: 6px 10px 2px; padding: 8px 10px;
+      font-size: 17px; font-weight: 900; text-align: center; line-height: 1.2;
+      border-radius: 10px;
+    }
+    .ed-social-bar {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      width: 100%; margin: auto 0; padding: 4px 10px;
+    }
+    .ed-social-circle {
+      width: 30px; height: 30px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #fff; box-shadow: 0 3px 8px rgba(0,0,0,0.28);
+    }
+    .ed-opts { padding: 3px 10px 10px; display: grid; gap: 5px; }
+    .ed-opt {
+      border: 2px solid currentColor; border-radius: 8px; padding: 6.5px 10px;
+      font-size: 15.5px; font-weight: 800; display: flex; gap: 7px; align-items: center;
+      background: rgba(255,255,255,0.12);
+    }
+    .ed-lock { color: #facc15; font-weight: 900; }
+    .word-chip { cursor: pointer; padding: 0 2px; border-radius: 3px; }
+    .word-chip:hover { outline: 1px dashed #facc15; }
+
+    .ed-tabs {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      background: #161b22; border-top: 1px solid #262c36; border-bottom: 1px solid #262c36;
+    }
+    .ed-tab { padding: 9px 4px; background: transparent; border: none; color: #cbd5e1; font-size: 11px; font-weight: 700; cursor: pointer; border-bottom: 2.5px solid transparent; }
+    .ed-tab.active { background: #2b0f1b; color: #fff; border-bottom-color: #e11d48; }
+
+    .ed-panel { max-width: 680px; width: 100%; margin: 12px auto 0; padding: 0 12px; display: flex; flex-direction: column; gap: 10px; }
+    .box { background: #161b22; border: 1px solid #262c36; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .box-head { font-size: 12.5px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+    .box-note { font-size: 11px; color: #94a3b8; }
+    textarea, input[type="text"], select { width: 100%; background: #0d1117; border: 1px solid #30363d; color: #fff; border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+    .opts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .lock-row { display: flex; align-items: center; gap: 6px; }
+    .lock-badge { background: #21262d; border: 1px solid #475569; color: #facc15; border-radius: 8px; padding: 8px 9px; font-size: 12px; font-weight: 800; }
+    .swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+    .swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+    .swatch.active { border-color: #fff; box-shadow: 0 0 0 2px #e11d48; }
+    .tpl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .tpl-btn { background: #0d1117; border: 1.5px solid #30363d; color: #e2e8f0; border-radius: 8px; padding: 8px 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .tpl-btn.active { border-color: #e11d48; background: rgba(225,29,72,0.18); color: #fff; }
+    .mini-btn { background: #21262d; color: #e2e8f0; border: 1px solid #30363d; border-radius: 7px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+
+    .saved-wrap { max-width: 760px; margin: 12px auto; padding: 0 12px; display: none; flex-direction: column; gap: 10px; }
+    .saved-wrap.show { display: flex; }
+    .saved-row { background: #161b22; border: 1px solid #262c36; border-radius: 12px; padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  </style>
+</head>
+<body>
+
+  <header class="top-header">
+    <h1>GK कार्ड स्टुडियो (25) • DAILY SELIBRETI</h1>
+    <button class="reset-pill" onclick="resetCards()">रिसेट</button>
+  </header>
+
+  <div class="filters" id="filterBar">
+    <div class="filter-pill active" data-f="all">सबै (25)</div>
+    <div class="filter-pill" data-f="dark">डार्क</div>
+    <div class="filter-pill" data-f="light">लाइट</div>
+    <div class="filter-pill" data-f="nepali">क ख ग घ</div>
+    <div class="filter-pill" data-f="english">A B C D</div>
+  </div>
+
+  <main class="card-grid" id="cardGrid"></main>
+  <section class="saved-wrap" id="savedWrap"></section>
+
+  <!-- Hidden Gallery Input for Click-to-Upload -->
+  <input type="file" id="hiddenPhotoInput" accept="image/*" style="display:none;" />
+
+  <!-- Fullscreen Editor -->
+  <div class="editor-overlay" id="editorOverlay">
+    <div class="ed-top">
+      <button class="btn btn-ghost" onclick="closeEditor()">← बन्द</button>
+      <h2 id="edTitle">कार्ड एडिट</h2>
+      <div class="ed-btns">
+        <button class="btn btn-gold" onclick="saveCurrent()">सेभ</button>
+        <button class="btn btn-rose" onclick="downloadPNG()">PNG</button>
+      </div>
+    </div>
+
+    <div class="ed-stage">
+      <div class="ed-frame ts-1" id="edFrame">
+        <div class="ed-brand" id="edBrand">DAILY SELIBRETI</div>
+        <div class="ed-tag" id="edTag">GK</div>
+        <div class="ed-photo-box" id="edPhotoBox" title="फोटो अपलोड गर्न क्लिक गर्नुहोस्">
+          <img id="edPhoto" src="" crossorigin="anonymous" alt="" />
+          <span class="upload-hint-tag">📷 क्लिक गरी फोटो बदल्नुहोस्</span>
+        </div>
+        <div class="ed-q qs-1" id="edQuestion"></div>
+        <div class="ed-social-bar" id="edSocialBar"></div>
+        <div class="ed-opts" id="edOptions"></div>
+      </div>
+      <div class="box-note">फोटो स्क्रिनमा क्लिक गरी अपलोड गर्नुहोस् • तान्दा (drag) पोजिसन सर्छ</div>
+    </div>
+
+    <div class="ed-tabs">
+      <button class="ed-tab" data-t="template" onclick="switchEdTab('template')">🧩 टेम्प्लेट</button>
+      <button class="ed-tab active" data-t="text" onclick="switchEdTab('text')">T टेक्स्ट</button>
+      <button class="ed-tab" data-t="photo" onclick="switchEdTab('photo')">🖼 फोटो</button>
+      <button class="ed-tab" data-t="design" onclick="switchEdTab('design')">🎨 डिजाइन</button>
+      <button class="ed-tab" data-t="logo" onclick="switchEdTab('logo')">🏷 लोगो</button>
+    </div>
+
+    <div class="ed-panel" id="panelTemplate" style="display:none;">
+      <div class="box">
+        <div class="box-head">२५ फरक स्टाइल टेम्प्लेट (विकल्प अक्षर लक छ)</div>
+        <div class="tpl-grid" id="tplGrid"></div>
+      </div>
+    </div>
+
+    <div class="ed-panel" id="panelText">
+      <div class="box">
+        <div class="box-head">मुख्य प्रश्न / हेडलाइन</div>
+        <textarea id="inpQ" rows="2" oninput="draft.question=this.value; renderEditor();"></textarea>
+      </div>
+      <div class="box">
+        <div class="box-head">विकल्पहरू (ठूलो, मोटो र अक्षर लक छ)</div>
+        <div class="opts-grid">
+          <div class="lock-row"><span class="lock-badge" id="l0">A</span><input type="text" id="inpO0" oninput="draft.options[0]=this.value; renderEditor();" /></div>
+          <div class="lock-row"><span class="lock-badge" id="l1">B</span><input type="text" id="inpO1" oninput="draft.options[1]=this.value; renderEditor();" /></div>
+          <div class="lock-row"><span class="lock-badge" id="l2">C</span><input type="text" id="inpO2" oninput="draft.options[2]=this.value; renderEditor();" /></div>
+          <div class="lock-row"><span class="lock-badge" id="l3">D</span><input type="text" id="inpO3" oninput="draft.options[3]=this.value; renderEditor();" /></div>
+        </div>
+      </div>
+      <div class="box">
+        <div class="box-head">
+          <span>🌈 शब्दमा अलग रङ लगाउनुहोस्</span>
+          <button class="mini-btn" onclick="draft.wordColors={}; renderEditor();">हटाउनुहोस्</button>
+        </div>
+        <div class="box-note">रङ छान्नुहोस् र माथिको कार्डको शब्दमा ट्याप गर्नुहोस्।</div>
+        <div class="swatches" id="swatchBar"></div>
+      </div>
+    </div>
+
+    <div class="ed-panel" id="panelPhoto" style="display:none;">
+      <div class="box">
+        <div class="box-head">तस्बिर अपलोड (सबै २५ टेम्प्लेटमा)</div>
+        <button class="btn btn-rose" onclick="triggerPhotoUpload()">ग्यालरीबाट फोटो छान्नुहोस्</button>
+        <input type="text" id="inpUrl" placeholder="वा फोटो URL..." oninput="draft.photo=this.value; renderEditor();" />
+        <label class="box-note">जुम: <span id="zoomTxt">100%</span></label>
+        <input type="range" id="inpZoom" min="100" max="200" value="100" oninput="draft.zoom=this.value/100; document.getElementById('zoomTxt').textContent=this.value+'%'; renderEditor();" />
+        <button class="mini-btn" onclick="draft.zoom=1; draft.posX=0; draft.posY=0; renderEditor();">पोजिसन रिसेट</button>
+      </div>
+    </div>
+
+    <div class="ed-panel" id="panelDesign" style="display:none;">
+      <div class="box">
+        <div class="box-head">प्रश्नभित्रको ब्याकग्राउन्ड स्टाइल</div>
+        <select id="inpQStyle" onchange="draft.qStyle=Number(this.value); renderEditor();"></select>
+        <div class="box-head" style="margin-top:6px;">फन्ट शैली</div>
+        <select id="inpFont" onchange="draft.font=this.value; renderEditor();">
+          <option value="'Segoe UI', Arial, sans-serif">Modern Sans</option>
+          <option value="Georgia, serif">Editorial Serif</option>
+          <option value="'Trebuchet MS', sans-serif">Clean Grotesk</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="ed-panel" id="panelLogo" style="display:none;">
+      <div class="box">
+        <div class="box-head">ब्रान्ड लोगो / ट्याग</div>
+        <input type="text" id="inpBrand" oninput="draft.brand=this.value; renderEditor();" />
+        <input type="text" id="inpTag" oninput="draft.tag=this.value; renderEditor();" />
+        <div class="box-head" style="margin-top:4px;">सोसल ह्यान्डल</div>
+        <input type="text" id="inpHandle" placeholder="@dailyselibreti" oninput="draft.handle=this.value; renderEditor();" />
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <div class="nav-item active" id="navTpl" onclick="switchNav('tpl')">🎨 टेम्प्लेट</div>
+    <div class="nav-item" id="navSaved" onclick="switchNav('saved')">मेरा कार्ड (<span id="savedCnt">0</span>)</div>
+  </nav>
+
+  <script>
+    const TOTAL_TEMPLATES = 25;
+    const LABELS = {
+      1:['A','B','C','D'],2:['A','B','C','D'],3:['A','B','C','D'],4:['A','B','C','D'],5:['A','B','C','D'],
+      6:['क','ख','ग','घ'],7:['क','ख','ग','घ'],8:['A','B','C','D'],9:['क','ख','ग','घ'],10:['क','ख','ग','घ'],
+      11:['A','B','C','D'],12:['क','ख','ग','घ'],13:['क','ख','ग','घ'],14:['A','B','C','D'],15:['क','ख','ग','घ'],
+      16:['A','B','C','D'],17:['क','ख','ग','घ'],18:['A','B','C','D'],19:['क','ख','ग','घ'],20:['A','B','C','D'],
+      21:['क','ख','ग','घ'],22:['A','B','C','D'],23:['क','ख','ग','घ'],24:['A','B','C','D'],25:['क','ख','ग','घ']
+    };
+    const COLORS = ['#ffffff','#111827','#facc15','#e11d48','#f97316','#38bdf8','#22c55e','#ec4899','#cbd5e1'];
+
+    const SOCIAL_SVG = {
+      wa: '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.2 4.4 4.5-1.2A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.1-1.8 1.2-.5.1-1.1.1-1.8-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.1.2-.2.3-.3.5-.1.2-.3.3-.4.5-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.5.7 1.8.8.2.1.4.2.5.3.1.2.1.8-.1 1.4z"/></svg>',
+      fb: '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>',
+      tt: '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M19.6 6.8a4.8 4.8 0 0 1-3.1-1.1A4.8 4.8 0 0 1 14.8 2h-3.1v13.6a2.8 2.8 0 1 1-2-2.7V9.8a6 6 0 1 0 5.1 5.9V9.1a7.9 7.9 0 0 0 4.8 1.6V6.8z"/></svg>',
+      yt: '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.6 4.6 12 4.6 12 4.6s-5.6 0-7.5.5a3 3 0 0 0-2.1 2.1A31 31 0 0 0 2 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 7.5.5 7.5.5s5.6 0 7.5-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22 12a31 31 0 0 0-.4-4.8zM10 15V9l5.2 3-5.2 3z"/></svg>'
+    };
+
+    const PHOTO_POOL = [
+      'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900',
+      'https://images.unsplash.com/photo-1564507592333-c60657eea523?w=900',
+      'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=900',
+      'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=900',
+      'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900',
+      'https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=900',
+      'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=900',
+      'https://images.unsplash.com/photo-1534188753412-3e26d0d618d6?w=900',
+      'https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=900',
+      'https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=900',
+      'https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=900',
+      'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=900',
+      'https://images.unsplash.com/photo-1546445317-29f4545e9d53?w=900'
+    ];
+
+    const defaults = Array.from({ length: TOTAL_TEMPLATES }, (_, i) => {
+      const tpl = i + 1;
+      const nep = LABELS[tpl][0] === 'क';
+      const dark = ![1,2,5,8,12,19,22].includes(tpl);
+      return {
+        id: tpl, tpl, qStyle: tpl,
+        theme: [dark ? 'dark' : 'light', nep ? 'nepali' : 'english'],
+        title: `${tpl}. स्टाइल #${tpl}`,
+        brand: 'DAILY SELIBRETI',
+        tag: 'GK',
+        handle: '@dailyselibreti',
+        font: "'Segoe UI', Arial, sans-serif",
+        question: nep ? 'नेपालको सबैभन्दा अग्लो हिमाल कुन हो?' : "Which mountain is known as the 'Savage Mountain'?",
+        options: nep ? ['मकालु','सगरमाथा','कञ्चनजङ्घा','धवलागिरि'] : ['Mount Everest','K2','Kangchenjunga','Lhotse'],
+        photo: PHOTO_POOL[i % PHOTO_POOL.length],
+        zoom: 1, posX: 0, posY: 0,
+        selectedColor: '#facc15',
+        wordColors: {}
+      };
+    });
+
+    let cards = JSON.parse(localStorage.getItem('gk_studio_cards_v25')) || structuredClone(defaults);
+    let saved = JSON.parse(localStorage.getItem('gk_studio_saved_v25')) || [];
+    let filter = 'all', editIdx = 0, draft = null, quickUploadIdx = null;
+
+    // Populate 25 question background style options once
+    document.getElementById('inpQStyle').innerHTML = Array.from({ length: TOTAL_TEMPLATES }, (_, i) =>
+      `<option value="${i + 1}">स्टाइल ${i + 1}</option>`
+    ).join('');
+
+    function socialRowHTML(compact = false) {
+      const cls = compact ? 's-dot' : 'ed-social-circle';
+      return `
+        <span class="${cls} s-wa" title="WhatsApp">${SOCIAL_SVG.wa}</span>
+        <span class="${cls} s-fb" title="Facebook">${SOCIAL_SVG.fb}</span>
+        <span class="${cls} s-tt" title="TikTok">${SOCIAL_SVG.tt}</span>
+        <span class="${cls} s-yt" title="YouTube">${SOCIAL_SVG.yt}</span>`;
+    }
+
+    function triggerPhotoUpload(gridIdx = null) {
+      quickUploadIdx = gridIdx;
+      const inp = document.getElementById('hiddenPhotoInput');
+      inp.value = '';
+      inp.click();
+    }
+
+    document.getElementById('hiddenPhotoInput').addEventListener('change', e => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        if (quickUploadIdx !== null) {
+          cards[quickUploadIdx].photo = r.result;
+          try { localStorage.setItem('gk_studio_cards_v25', JSON.stringify(cards)); } catch (_) {}
+          renderGrid();
+          quickUploadIdx = null;
+        } else if (draft) {
+          draft.photo = r.result;
+          document.getElementById('inpUrl').value = r.result;
+          renderEditor();
+        }
+      };
+      r.readAsDataURL(f);
+    });
+
+    function renderGrid() {
+      const grid = document.getElementById('cardGrid');
+      const list = cards.filter(c => filter === 'all' || c.theme.includes(filter));
+      grid.innerHTML = list.map(c => {
+        const idx = cards.findIndex(x => x.id === c.id);
+        const lbls = LABELS[c.tpl] || ['A','B','C','D'];
+        return `
+          <div class="grid-card" onclick="openEditor(${idx})">
+            <div class="thumb-wrap ts-${c.tpl}" style="font-family:${c.font}">
+              <span class="badge-a">अ</span>
+              <img class="thumb-photo" src="${esc(c.photo)}" alt="" onclick="triggerPhotoUpload(${idx}); event.stopPropagation();" />
+              <div class="thumb-q qs-${c.qStyle || c.tpl}">${esc(c.question)}</div>
+              <div class="thumb-social">${socialRowHTML(true)}</div>
+              <div class="thumb-opts">
+                ${c.options.map((o, i) => `<div class="thumb-opt"><b>${lbls[i]}.</b> ${esc(o)}</div>`).join('')}
+              </div>
+            </div>
+            <div class="grid-meta">
+              <div><div class="grid-title">${esc(c.title)}</div><div class="grid-sub">4:5 • ${lbls.join('/')}</div></div>
+              <button class="pencil-btn" onclick="openEditor(${idx}); event.stopPropagation();">✎</button>
+            </div>
+          </div>`;
+      }).join('');
+      document.getElementById('savedCnt').textContent = saved.length;
+    }
+
+    function openEditor(idx) {
+      editIdx = idx;
+      draft = structuredClone(cards[idx]);
+      document.getElementById('edTitle').textContent = draft.title;
+      document.getElementById('inpQ').value = draft.question;
+      draft.options.forEach((o, i) => document.getElementById('inpO' + i).value = o);
+      document.getElementById('inpUrl').value = draft.photo;
+      document.getElementById('inpZoom').value = Math.round(draft.zoom * 100);
+      document.getElementById('zoomTxt').textContent = Math.round(draft.zoom * 100) + '%';
+      document.getElementById('inpQStyle').value = draft.qStyle || draft.tpl;
+      document.getElementById('inpFont').value = draft.font;
+      document.getElementById('inpBrand').value = draft.brand;
+      document.getElementById('inpTag').value = draft.tag;
+      document.getElementById('inpHandle').value = draft.handle || '@dailyselibreti';
+      buildPickers();
+      switchEdTab('text');
+      renderEditor();
+      document.getElementById('editorOverlay').classList.add('open');
+    }
+
+    function closeEditor() { document.getElementById('editorOverlay').classList.remove('open'); }
+
+    function buildPickers() {
+      document.getElementById('tplGrid').innerHTML = Array.from({ length: TOTAL_TEMPLATES }, (_, i) => {
+        const n = i + 1;
+        return `<button class="tpl-btn ${draft.tpl === n ? 'active' : ''}" onclick="draft.tpl=${n}; draft.qStyle=${n}; document.getElementById('inpQStyle').value=${n}; buildPickers(); renderEditor();">${n}. ${LABELS[n].join('/')}</button>`;
+      }).join('');
+      document.getElementById('swatchBar').innerHTML = COLORS.map(hex =>
+        `<div class="swatch ${draft.selectedColor === hex ? 'active' : ''}" style="background:${hex}" onclick="draft.selectedColor='${hex}'; buildPickers();"></div>`
+      ).join('');
+    }
+
+    function colorize(text, prefix) {
+      return text.split(/(\s+)/).map((part, i) => {
+        if (!part.trim()) return part;
+        const key = `${prefix}-${i}`;
+        const col = draft.wordColors[key];
+        return `<span class="word-chip" ${col ? `style="color:${col}"` : ''} onclick="draft.wordColors['${key}']=draft.selectedColor; renderEditor(); event.stopPropagation();">${esc(part)}</span>`;
+      }).join('');
+    }
+
+    function renderEditor() {
+      const frame = document.getElementById('edFrame');
+      frame.className = `ed-frame ts-${draft.tpl}`;
+      frame.style.fontFamily = draft.font;
+      document.getElementById('edBrand').textContent = draft.brand;
+      document.getElementById('edTag').textContent = draft.tag;
+
+      const img = document.getElementById('edPhoto');
+      if (img.src !== draft.photo) img.src = draft.photo;
+      img.style.transform = `translate(${draft.posX}px,${draft.posY}px) scale(${draft.zoom})`;
+
+      const qEl = document.getElementById('edQuestion');
+      qEl.className = `ed-q qs-${draft.qStyle || draft.tpl}`;
+      qEl.innerHTML = colorize(draft.question, 'q');
+
+      document.getElementById('edSocialBar').innerHTML = socialRowHTML(false);
+
+      const lbls = LABELS[draft.tpl] || ['A','B','C','D'];
+      lbls.forEach((l, i) => document.getElementById('l' + i).textContent = l);
+      document.getElementById('edOptions').innerHTML = draft.options.map((o, i) =>
+        `<div class="ed-opt"><span class="ed-lock">${lbls[i]}.</span><span>${colorize(o, 'o' + i)}</span></div>`
+      ).join('');
+    }
+
+    function switchEdTab(t) {
+      document.querySelectorAll('.ed-tab').forEach(b => b.classList.toggle('active', b.dataset.t === t));
+      ['template','text','photo','design','logo'].forEach(k => {
+        document.getElementById('panel' + k[0].toUpperCase() + k.slice(1)).style.display = k === t ? 'flex' : 'none';
+      });
+    }
+
+    function saveCurrent() {
+      cards[editIdx] = structuredClone(draft);
+      saved.unshift({ ...structuredClone(draft), savedId: Date.now() });
+      try {
+        localStorage.setItem('gk_studio_cards_v25', JSON.stringify(cards));
+        localStorage.setItem('gk_studio_saved_v25', JSON.stringify(saved));
+      } catch (_) {}
+      renderGrid();
+      renderSaved();
+      closeEditor();
+      alert('कार्ड सेभ भयो!');
+    }
+
+    function renderSaved() {
+      const box = document.getElementById('savedWrap');
+      box.innerHTML = saved.length ? saved.map((s, i) => `
+        <div class="saved-row">
+          <div><b>${esc(s.question)}</b><div class="grid-sub">${esc(s.title)} • ${esc(s.brand)}</div></div>
+          <button class="btn btn-ghost" onclick="saved.splice(${i},1); localStorage.setItem('gk_studio_saved_v25',JSON.stringify(saved)); renderSaved(); renderGrid();">हटाउनुहोस्</button>
+        </div>
+      `).join('') : '<p style="text-align:center;color:#94a3b8;padding:24px;">अहिलेसम्म कुनै कार्ड सेभ छैन।</p>';
+    }
+
+    function switchNav(tab) {
+      const isTpl = tab === 'tpl';
+      document.getElementById('filterBar').style.display = isTpl ? 'flex' : 'none';
+      document.getElementById('cardGrid').style.display = isTpl ? 'grid' : 'none';
+      document.getElementById('savedWrap').classList.toggle('show', !isTpl);
+      document.getElementById('navTpl').classList.toggle('active', isTpl);
+      document.getElementById('navSaved').classList.toggle('active', !isTpl);
+      if (!isTpl) renderSaved();
+    }
+
+    function resetCards() {
+      if (!confirm('सबै २५ कार्ड रिसेट गर्ने?')) return;
+      cards = structuredClone(defaults);
+      localStorage.removeItem('gk_studio_cards_v25');
+      renderGrid();
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxW, lh) {
+      let line = '';
+      for (const word of String(text).split(' ')) {
+        const test = line + word + ' ';
+        if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line.trim(), x, y); line = word + ' '; y += lh; }
+        else line = test;
+      }
+      if (line.trim()) ctx.fillText(line.trim(), x, y);
+    }
+
+    function downloadPNG() {
+      const lbls = LABELS[draft.tpl] || ['A','B','C','D'];
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080; canvas.height = 1350;
+      const ctx = canvas.getContext('2d');
+      const run = (imgEl) => {
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(0,0,1080,1350);
+        if (imgEl) ctx.drawImage(imgEl, 64, 120, 952, 310);
+        ctx.fillStyle = '#dc2626'; ctx.fillRect(880, 48, 136, 52);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 26px Arial'; ctx.fillText(draft.tag || 'GK', 918, 84);
+
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(64, 465, 952, 195);
+        ctx.fillStyle = '#facc15'; ctx.font = '900 52px Arial';
+        wrapCanvasText(ctx, draft.question, 96, 540, 888, 66);
+
+        const socials = [
+          { label: 'WA', color: '#25D366' },
+          { label: 'FB', color: '#1877F2' },
+          { label: 'TT', color: '#334155' },
+          { label: 'YT', color: '#FF0000' }
+        ];
+        const startX = (1080 - (socials.length * 84 + (socials.length - 1) * 44)) / 2;
+        socials.forEach((s, idx) => {
+          const cx = startX + idx * 128 + 42;
+          const cy = 720;
+          ctx.beginPath(); ctx.arc(cx, cy, 42, 0, Math.PI * 2);
+          ctx.fillStyle = s.color; ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = '900 26px Arial'; ctx.textAlign = 'center';
+          ctx.fillText(s.label, cx, cy + 9);
+        });
+        ctx.textAlign = 'left';
+
+        draft.options.forEach((o, i) => {
+          const y = 795 + i * 120;
+          ctx.fillStyle = 'rgba(255,255,255,0.14)'; ctx.fillRect(64, y, 952, 94);
+          ctx.fillStyle = '#facc15'; ctx.font = '900 44px Arial'; ctx.fillText(`${lbls[i]}.`, 92, y + 62);
+          ctx.fillStyle = '#fff'; ctx.font = '900 42px Arial'; ctx.fillText(o, 175, y + 62);
+        });
+        const a = document.createElement('a');
+        a.download = `gk-card-${draft.tpl}.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+      };
+      const img = new Image(); img.crossOrigin = 'anonymous';
+      img.onload = () => run(img); img.onerror = () => run(null); img.src = draft.photo;
+    }
+
+    const pBox = document.getElementById('edPhotoBox');
+    let drag = false, moved = false, sx = 0, sy = 0;
+    pBox.addEventListener('pointerdown', e => { drag = true; moved = false; sx = e.clientX - draft.posX; sy = e.clientY - draft.posY; pBox.setPointerCapture(e.pointerId); });
+    pBox.addEventListener('pointermove', e => {
+      if (!drag) return;
+      if (Math.abs(e.clientX - sx - draft.posX) > 4 || Math.abs(e.clientY - sy - draft.posY) > 4) moved = true;
+      draft.posX = e.clientX - sx; draft.posY = e.clientY - sy; renderEditor();
+    });
+    pBox.addEventListener('pointerup', () => {
+      const wasTap = drag && !moved;
+      drag = false;
+      if (wasTap) triggerPhotoUpload(null);
+    });
+
+    document.querySelectorAll('.filter-pill').forEach(p => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(x => x.classList.remove('active'));
+        p.classList.add('active'); filter = p.dataset.f; renderGrid();
+      });
+    });
+
+    function esc(s='') { return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    renderGrid();
+  </script>
+</body>
+</html>
