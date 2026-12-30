@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101225">
+<title>DAILY SELIBETI — AI Video Prompt Marketplace</title>
+<style>
+:root{--bg:#0d1020;--panel:#151a30;--panel2:#1b2140;--text:#f6f7ff;--muted:#a5abc5;--line:#2a3152;--purple:#8b5cf6;--blue:#4f8cff;--cyan:#50d5df;--green:#42d392;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#29205a 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}
+
+header{position:sticky;top:0;z-index:20;background:#0d1020eF;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.nav-left{display:flex;align-items:center;gap:10px;min-width:0}
+.back-home-btn{height:38px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:#f6f7ff;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.back-home-btn:hover{border-color:#7c63ff;background:#1d2444}
+.logo{font-weight:850;font-size:20px;letter-spacing:-.5px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;color:inherit;text-decoration:none}
+.logo b{color:#a78bfa}
+.actions{display:flex;gap:10px;align-items:center}
+.iconbtn{width:44px;height:44px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:white;font-size:18px;display:grid;place-items:center}
+
+/* News-style Categories Strip (Footer बाट खुल्ने) */
+.news-catbar{display:none;position:fixed;top:72px;left:0;right:0;z-index:19;background:#11162cFA;backdrop-filter:blur(18px);border-bottom:1px solid #353e68;box-shadow:0 16px 40px #0009}
+.news-catbar.open{display:block}
+.news-catbar-inner{display:flex;align-items:center;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.news-catbar-inner::-webkit-scrollbar{display:none}
+.news-desk-tag{flex:0 0 auto;font-size:10px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#ef4444,#8b5cf6);padding:5px 9px;border-radius:6px;margin-right:4px}
+.news-cat-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;background:#19203b;border:1px solid #2d365c;color:#dce2f8;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:600;transition:.15s;white-space:nowrap}
+.news-cat-btn:hover{border-color:#7c63ff;background:#222b4f;color:#fff}
+.news-cat-btn.active{background:#704be0;border-color:#9b7dff;color:#fff}
+.news-cat-count{font-size:10px;opacity:.8;background:#00000036;padding:1px 6px;border-radius:999px}
+
+.hero{padding:54px 0 28px}
+.eyebrow{color:#b9a7ff;font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,5.3vw,66px);line-height:1.04;letter-spacing:-2.8px;margin:14px 0}
+.gradient{background:linear-gradient(100deg,#b89aff,#6bbdff 70%,#66e1d5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);line-height:1.7;max-width:620px}
+.heroBtns{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.stats{display:flex;gap:26px;margin-top:28px;flex-wrap:wrap}
+.stat strong{display:block;font-size:21px}
+.stat span{font-size:12px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 10px;background:#ffffff12;color:#d8d5ff;font-size:11px;font-weight:700}
+
+.btn{border:0;border-radius:12px;padding:11px 16px;color:white;background:linear-gradient(110deg,var(--purple),var(--blue));font-weight:700}.btn.secondary{background:#222946;border:1px solid var(--line)}.btn.ghost{background:transparent;border:1px solid var(--line)}
+.section{padding:30px 0}.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}.sectionHead h2{font-size:25px;margin:0 0 5px;letter-spacing:-.7px}.sectionHead p{margin:0;color:var(--muted);font-size:13px}.textlink{border:0;background:none;color:#bba8ff;font-weight:700}.searchbar{display:flex;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:9px;margin:10px 0 18px}.searchbar input{background:transparent;border:0;outline:0;color:white;flex:1;min-width:80px;padding:5px}.searchbar select{background:#202744;color:#ddd;border:0;border-radius:9px;padding:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:linear-gradient(160deg,#171d35,#12172a);border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#6856a8}.thumb{height:174px;position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#314b85,#7b4d9b)}.thumb:before,.thumb:after{content:"";position:absolute;border-radius:50%;filter:blur(5px)}.thumb:before{width:150px;height:150px;background:#c4a7ff55;left:-30px;top:-50px}.thumb:after{width:130px;height:130px;background:#59d9e455;right:-20px;bottom:-65px}.thumb .emoji{font-size:57px;position:relative;filter:drop-shadow(0 10px 15px #0006)}.thumb .tag{position:absolute;left:12px;top:12px;z-index:1}.thumb .heart{position:absolute;right:12px;top:10px;z-index:1;background:#10152dbb;border:1px solid #ffffff25;color:white;border-radius:50%;width:34px;height:34px}.cardbody{padding:14px}.cardbody h3{font-size:15px;margin:9px 0 7px}.cardbody p{font-size:12px;line-height:1.5;color:var(--muted);margin:0 0 12px}.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.price{color:#8de9c1;font-weight:800;font-size:15px}.creator{display:flex;align-items:center;gap:8px;margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}.avatar{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#9c72ff,#42c8d7);font-size:11px;font-weight:800}.creator span{font-size:11px;color:var(--muted)}.creator strong{font-size:11px;color:#eee}.creator .price{margin-left:auto}
+footer{border-top:1px solid var(--line);margin-top:45px;padding:30px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot a{color:var(--muted);text-decoration:none;margin-left:14px}
+.modalback{position:fixed;inset:0;background:#050711c9;z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.modalback.show{display:flex}.modal{width:min(600px,100%);max-height:90vh;overflow:auto;background:#171d35;border:1px solid #3a4266;border-radius:20px;padding:22px;box-shadow:0 25px 100px #0009}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modalhead h2{margin:0;font-size:21px}.close{border:0;background:#252d4c;color:white;border-radius:9px;width:35px;height:35px}.field{margin:13px 0}.field label{display:block;color:#c5cbe0;font-size:12px;font-weight:700;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;background:#10162b;color:white;border:1px solid #343d61;border-radius:10px;padding:12px;outline:none}.field textarea{min-height:105px;resize:vertical}.notice{padding:12px;border-radius:11px;background:#24213f;color:#cfc4ff;font-size:12px;line-height:1.5}.detailthumb{height:180px;border-radius:14px;background:linear-gradient(135deg,#314b85,#7b4d9b);display:grid;place-items:center;font-size:65px;margin-bottom:15px}.promptbox{white-space:pre-wrap;background:#0e1428;border:1px solid var(--line);padding:14px;border-radius:12px;color:#d8def5;font-size:12px;line-height:1.6}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e8fff5;color:#123c2e;padding:12px 18px;border-radius:12px;font-weight:700;font-size:13px;z-index:80;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+.empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:15px;grid-column:1/-1}.hidden{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.wrap{width:min(100% - 24px,1180px)}.nav{height:66px;gap:8px}.news-catbar{top:66px}.back-home-btn{height:36px;padding:0 10px;font-size:12px}.logo{font-size:17px}.actions{gap:8px}.iconbtn{width:42px;height:42px;border-radius:13px}.hero{padding:30px 0 16px}.hero h1{font-size:40px;letter-spacing:-1.8px}.stats{gap:17px}.stat strong{font-size:18px}.grid{grid-template-columns:1fr 1fr;gap:10px}.thumb{height:125px}.thumb .emoji{font-size:43px}.cardbody{padding:10px}.cardbody h3{font-size:13px}.cardbody p{font-size:11px}.meta{font-size:10px}.creator{gap:5px}.creator span{font-size:10px}.sectionHead h2{font-size:21px}.searchbar{flex-wrap:wrap}.searchbar input{width:100%;flex-basis:100%}.searchbar select{flex:1}}
+</style>
+</head>
+<body>
+<header id="siteHeader">
+ <div class="wrap nav">
+  <div class="nav-left">
+   <a class="back-home-btn" href="index.html" onclick="goIndexHome(event)" aria-label="Back to index.html">← Back</a>
+   <a class="logo" href="index.html">✦ DAILY <b>SELIBETI</b></a>
+  </div>
+  <div class="actions">
+   <button class="iconbtn" type="button" title="Search" onclick="document.getElementById('search').focus()">⌕</button>
+  </div>
+ </div>
+</header>
+<div class="news-catbar" id="newsCatBar">
+ <div class="wrap news-catbar-inner" id="newsCats"></div>
+</div>
+<main id="home">
+<div class="wrap">
+<section class="hero">
+ <div class="eyebrow">✦ THE AI CREATOR MARKETPLACE</div>
+ <h1>Make better videos with <span class="gradient">better prompts.</span></h1>
+ <p>Discover, save and explore creative AI video prompts made by creators. Find the inspiration you need for your next cinematic video.</p>
+ <div class="heroBtns">
+  <button class="btn" onclick="document.getElementById('explore').scrollIntoView({behavior:'smooth'})">Explore prompts&nbsp; →</button>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong id="statPrompts">0</strong><span>Prompts</span></div>
+  <div class="stat"><strong id="statCreators">0</strong><span>Creators</span></div>
+  <div class="stat"><strong id="statViews">0</strong><span>Views</span></div>
+ </div>
+</section>
+
+<section class="section" id="explore"><div class="sectionHead"><div><h2>Explore prompts <span id="activeCatBadge" class="pill hidden" style="margin-left:8px;vertical-align:middle"></span></h2><p>Fresh ideas from the creator community.</p></div><button class="textlink" onclick="resetFilters()">View all ↗</button></div>
+ <div class="searchbar"><input id="search" placeholder="Search prompts, styles or creators..." oninput="renderCards()"><select id="typeFilter" onchange="renderCards()"><option value="all">All prompts</option><option value="Free">Free only</option><option value="Premium">Premium only</option></select><select id="sortFilter" onchange="renderCards()"><option value="popular">Most popular</option><option value="newest">Newest</option><option value="price">Price: low to high</option></select></div>
+ <div class="grid" id="promptGrid"></div>
+</section>
+
+<section class="section" id="free"><div class="sectionHead"><div><h2>Free prompts</h2><p>Get started with these community favourites.</p></div><button class="textlink" onclick="setType('Free')">See free prompts →</button></div><div class="grid" id="freeGrid"></div></section>
+</div></main>
+<footer><div class="wrap foot"><div><div class="logo">✦ DAILY <b>SELIBETI</b></div><p>Discover. Create. Share.</p>© 2026 DAILY SELIBETI.</div><div><a href="#explore">Explore</a><a href="#" onclick="toggleNewsCatBar(event)">Categories</a><a href="#" onclick="openModal('termsModal');return false">Guidelines</a><a href="#" onclick="openModal('contactModal');return false">Contact</a></div></div></footer>
+<div class="modalback" id="detailModal"><div class="modal"><div class="modalhead"><h2 id="detailTitle">Prompt details</h2><button class="close" onclick="closeModal('detailModal')">✕</button></div><div id="detailContent"></div></div></div>
+<div class="modalback" id="uploadModal"><div class="modal"><div class="modalhead"><h2>Upload a prompt</h2><button class="close" onclick="closeModal('uploadModal')">✕</button></div><div class="notice">Upload form: तपाईंले राखेको prompt Firebase र localStorage दुवैमा सेभ हुन्छ ताकि अर्को पटक छिटो खुलोस्।</div><form id="uploadForm"><div class="field"><label>Prompt title *</label><input id="upTitle" required maxlength="90" placeholder="e.g. Cinematic rainy street scene"></div><div class="field"><label>Category *</label><select id="upCategory"><option>Cinematic</option><option>Comedy & Family</option><option>Action & Martial Arts</option><option>Animals</option><option>Luxury & Lifestyle</option><option>Emotional Stories</option><option>Documentary</option><option>Sports</option><option>Sci-Fi & Fantasy</option></select></div><div class="field"><label>Prompt type</label><select id="upType"><option>Free</option><option>Premium</option></select></div><div class="field"><label>Price (USD, Premium only)</label><input id="upPrice" type="number" min="1" max="500" value="5"></div><div class="field"><label>Video duration</label><select id="upDuration"><option>8 seconds</option><option>15 seconds</option><option>30 seconds</option><option>60 seconds</option></select></div><div class="field"><label>AI tool</label><select id="upTool"><option>Veo</option><option>Kling</option><option>Sora</option><option>Runway</option><option>Other</option></select></div><div class="field"><label>Video prompt *</label><textarea id="upPrompt" required placeholder="Write your complete video generation prompt..."></textarea></div><div class="field"><label>Creator display name</label><input id="upCreator" placeholder="Your creator name"></div><button class="btn" type="submit" style="width:100%">Submit prompt</button></form></div></div>
+<div class="modalback" id="termsModal"><div class="modal"><div class="modalhead"><h2>Creator guidelines</h2><button class="close" onclick="closeModal('termsModal')">✕</button></div><p style="color:var(--muted);line-height:1.7">Upload only prompts and media you own or have permission to share. Do not upload misleading, harmful, or copyrighted material without rights. Premium listings should clearly describe what buyers receive.</p></div></div>
+<div class="modalback" id="contactModal"><div class="modal"><div class="modalhead"><h2>Contact</h2><button class="close" onclick="closeModal('contactModal')">✕</button></div><p style="color:var(--muted)">bistharish8848@gmail.com</p></div></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import {
+  getFirestore, collection, getDocs, addDoc, doc, updateDoc, increment, query, orderBy, limit
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import {
+  getDatabase, ref, get, push, set, runTransaction
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+const CACHE_KEY = 'pv_prompts_cache_v1';
+const FAV_KEY = 'pv_favorites_v1';
+const VERSION_KEY = 'pv_prompts_version';
+const CHANNEL_NAME = 'pv_prompts_channel';
+const PROMPTS_LIMIT = 50;
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD3U-mY25cI3ZSCL_M_BGYvh_ERi6zdu8Q",
+  authDomain: "dailyselibreti-news.firebaseapp.com",
+  projectId: "dailyselibreti-news",
+  storageBucket: "dailyselibreti-news.firebasestorage.app",
+  messagingSenderId: "130031094998",
+  appId: "1:130031094998:web:5c3908bee984bcac434d77"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const rtdb = getDatabase(app);
+
+let prompts = [];
+let activeCategory = "All";
+let sourceStore = "none";
+let favorites = new Set(loadFavorites());
+const cats=["All","Cinematic","Comedy & Family","Action & Martial Arts","Animals","Luxury & Lifestyle","Emotional Stories","Documentary","Sports","Sci-Fi & Fantasy"];
+
+function goIndexHome(e){
+  if(e) e.preventDefault();
+  window.location.replace('index.html');
+}
+try{
+  history.pushState({ dsGuard: true }, '', window.location.href);
+  window.addEventListener('popstate', function(){
+    window.location.replace('index.html');
+  });
+}catch(e){}
+
+function normalizePrompt(id, raw){
+  const d = raw || {};
+  return {
+    id: String(d.id || id),
+    title: d.title || "Untitled Prompt",
+    cat: d.cat || "Cinematic",
+    type: d.type === "Premium" ? "Premium" : "Free",
+    price: Number(d.price || 0),
+    emoji: d.emoji || "✨",
+    creator: d.creator || "Creator",
+    views: Number(d.views || 0),
+    likes: Number(d.likes || 0),
+    duration: d.duration || "8 seconds",
+    tool: d.tool || "Veo",
+    prompt: d.prompt || "",
+    createdAt: Number(d.createdAt || Date.now())
+  };
+}
+
+function loadFavorites(){
+  try{
+    const raw = localStorage.getItem(FAV_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr.map(String) : [];
+  }catch(e){return [];}
+}
+function saveFavorites(){
+  try{localStorage.setItem(FAV_KEY, JSON.stringify([...favorites]));}catch(e){}
+}
+function readCachedPrompts(){
+  try{
+    const raw = localStorage.getItem(CACHE_KEY);
+    if(!raw) return null;
+    const parsed = JSON.parse(raw);
+    if(parsed && Array.isArray(parsed.items)) return parsed;
+  }catch(e){}
+  return null;
+}
+function writeCachedPrompts(items, version){
+  try{
+    localStorage.setItem(CACHE_KEY, JSON.stringify({
+      version: version || localStorage.getItem(VERSION_KEY) || "",
+      savedAt: Date.now(),
+      items: items.slice(0, PROMPTS_LIMIT)
+    }));
+  }catch(e){}
+}
+
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escapeAttr(s){return String(s).replace(/'/g,"\\'")}
+
+function catCount(c){
+ if(c==="All") return prompts.length;
+ return prompts.filter(p=>p.cat===c).length;
+}
+
+function updateStats(){
+  const creators = new Set(prompts.map(p => (p.creator || "").trim()).filter(Boolean));
+  const totalViews = prompts.reduce((sum, p) => sum + Number(p.views || 0), 0);
+  const pEl = document.getElementById('statPrompts');
+  const cEl = document.getElementById('statCreators');
+  const vEl = document.getElementById('statViews');
+  if(pEl) pEl.textContent = prompts.length.toLocaleString();
+  if(cEl) cEl.textContent = creators.size.toLocaleString();
+  if(vEl) vEl.textContent = totalViews.toLocaleString();
+}
+
+function renderNewsCategories(){
+ const btns=cats.map(c=>`<button type="button" class="news-cat-btn ${c===activeCategory?'active':''}" onclick="chooseCategory('${escapeAttr(c)}')"><span>${escapeHtml(c)}</span><span class="news-cat-count">${catCount(c)}</span></button>`).join('');
+ document.getElementById('newsCats').innerHTML=`<span class="news-desk-tag">● DESK</span>${btns}`;
+ const badge=document.getElementById('activeCatBadge');
+ if(activeCategory==="All"){badge.classList.add('hidden');badge.textContent="";}
+ else{badge.classList.remove('hidden');badge.textContent=activeCategory;}
+}
+
+function toggleNewsCatBar(e){
+ e.preventDefault();
+ e.stopPropagation();
+ const bar=document.getElementById('newsCatBar');
+ const isOpen=bar.classList.toggle('open');
+ if(isOpen) window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.addEventListener('click',e=>{
+ const header=document.getElementById('siteHeader');
+ const bar=document.getElementById('newsCatBar');
+ if(header && bar && !header.contains(e.target) && !bar.contains(e.target)){
+  bar.classList.remove('open');
+ }
+});
+
+function card(p){
+  const sid = String(p.id);
+  return `<article class="card"><div class="thumb"><span class="tag pill">${p.type}</span><button class="heart" onclick="toggleFav('${escapeAttr(sid)}',this)" title="Save">${favorites.has(sid)?"♥":"♡"}</button><div class="emoji">${p.emoji}</div></div><div class="cardbody"><div class="meta"><span>${escapeHtml(p.cat)}</span><span>◉ ${Number(p.views||0).toLocaleString()}</span></div><h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.tool)} · ${escapeHtml(p.duration)} · AI video prompt</p><div class="meta"><span>♡ ${p.likes}</span><span class="price">${p.type==="Free"?"FREE":"$"+Number(p.price||0).toFixed(2)}</span></div><div class="creator"><div class="avatar">${escapeHtml((p.creator||"C").slice(0,1))}</div><span>by <strong>${escapeHtml(p.creator)}</strong></span><button class="textlink" onclick="showDetail('${escapeAttr(sid)}')">View prompt ↗</button></div></div></article>`;
+}
+
+function renderCards(){
+  updateStats();
+  let q=document.getElementById('search').value.toLowerCase(),type=document.getElementById('typeFilter').value,sort=document.getElementById('sortFilter').value;
+  let arr=prompts.filter(p=>(activeCategory==="All"||p.cat===activeCategory)&&(type==="all"||p.type===type)&&(`${p.title} ${p.cat} ${p.creator} ${p.tool}`).toLowerCase().includes(q));
+  if(sort==="popular")arr.sort((a,b)=>b.views-a.views);
+  if(sort==="newest")arr.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0) || String(b.id).localeCompare(String(a.id)));
+  if(sort==="price")arr.sort((a,b)=>a.price-b.price);
+  document.getElementById('promptGrid').innerHTML=arr.length?arr.map(card).join(''):'<div class="empty">No prompts found in Firebase or cache.</div>';
+  const freeArr = prompts.filter(p=>p.type==="Free").slice(0,3);
+  document.getElementById('freeGrid').innerHTML=freeArr.length?freeArr.map(card).join(''):'<div class="empty">No free prompts available yet.</div>';
+}
+
+function chooseCategory(c){
+ activeCategory=c;
+ renderNewsCategories();
+ renderCards();
+ document.getElementById('newsCatBar').classList.remove('open');
+ document.getElementById('explore').scrollIntoView({behavior:'smooth'});
+}
+
+function setType(t){document.getElementById('typeFilter').value=t;document.getElementById('explore').scrollIntoView({behavior:'smooth'});renderCards()}
+function resetFilters(){activeCategory="All";document.getElementById('search').value="";document.getElementById('typeFilter').value="all";renderNewsCategories();renderCards()}
+
+function toggleFav(id,el){
+  const sid = String(id);
+  if(favorites.has(sid)) favorites.delete(sid);
+  else favorites.add(sid);
+  saveFavorites();
+  el.textContent=favorites.has(sid)?"♥":"♡";
+  toast(favorites.has(sid)?"Saved to favourites":"Removed from favourites");
+}
+
+async function incrementView(p){
+  p.views = Number(p.views || 0) + 1;
+  writeCachedPrompts(prompts);
+  try{
+    if(sourceStore === 'firestore') await updateDoc(doc(db, 'prompts', String(p.id)), { views: increment(1) });
+    else if(sourceStore === 'rtdb') await runTransaction(ref(rtdb, 'prompts/' + String(p.id) + '/views'), v => Number(v||0)+1);
+  }catch(e){}
+}
+
+function showDetail(id){
+  let p=prompts.find(x=>String(x.id)===String(id));
+  if(!p) return;
+  incrementView(p);
+  renderCards();
+  document.getElementById('detailTitle').textContent=p.title;
+  document.getElementById('detailContent').innerHTML=`<div class="detailthumb">${p.emoji}</div><div class="meta"><span>${escapeHtml(p.cat)} · ${escapeHtml(p.tool)} · ${escapeHtml(p.duration)}</span><strong class="price">${p.type==="Free"?"FREE":"$"+Number(p.price||0).toFixed(2)}</strong></div><p style="color:var(--muted);font-size:13px">Created by <b style="color:white">${escapeHtml(p.creator)}</b> · ${Number(p.views||0).toLocaleString()} views</p><h3 style="font-size:14px">Video generation prompt</h3><div class="promptbox" id="promptText">${escapeHtml(p.prompt)}</div><div style="display:flex;gap:10px;margin-top:15px"><button class="btn" onclick="copyPrompt('${escapeAttr(String(p.id))}')">${p.type==="Free"?"Copy free prompt":"Copy prompt"}</button><button class="btn secondary" onclick="toast('Saved to your favourites.')">♡ Save</button></div>`;
+  openModal('detailModal');
+}
+
+function copyPrompt(id){
+  let p=prompts.find(x=>String(x.id)===String(id));
+  if(!p) return;
+  if(navigator.clipboard){navigator.clipboard.writeText(p.prompt).then(()=>toast("Prompt copied!")).catch(()=>toast("Select and copy the prompt text."))}else toast("Clipboard not supported");
+}
+
+function openUpload(){openModal('uploadModal')}
+
+document.getElementById('uploadForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  let type=document.getElementById('upType').value;
+  let newItem = {
+    title: document.getElementById('upTitle').value.trim(),
+    cat: document.getElementById('upCategory').value,
+    type,
+    price: type==="Premium"?Math.max(1,Number(document.getElementById('upPrice').value)||5):0,
+    emoji: "✨",
+    creator: document.getElementById('upCreator').value.trim()||"Creator",
+    views: 0,
+    likes: 0,
+    duration: document.getElementById('upDuration').value,
+    tool: document.getElementById('upTool').value,
+    prompt: document.getElementById('upPrompt').value.trim(),
+    createdAt: Date.now()
+  };
+
+  let savedId = String(Date.now());
+  try{
+    const docRef = await addDoc(collection(db, 'prompts'), newItem);
+    savedId = docRef.id;
+    sourceStore = 'firestore';
+  }catch(err){
+    try{
+      const newRef = push(ref(rtdb, 'prompts'));
+      savedId = newRef.key || savedId;
+      await set(newRef, newItem);
+      sourceStore = 'rtdb';
+    }catch(e2){}
+  }
+
+  const p = normalizePrompt(savedId, newItem);
+  prompts.unshift(p);
+  const nextVer = String(Date.now());
+  localStorage.setItem(VERSION_KEY, nextVer);
+  writeCachedPrompts(prompts, nextVer);
+  if(typeof BroadcastChannel !== 'undefined'){
+    new BroadcastChannel(CHANNEL_NAME).postMessage({ type: 'NEW_PROMPT', version: nextVer });
+  }
+
+  closeModal('uploadModal');
+  e.target.reset();
+  activeCategory="All";
+  renderNewsCategories();
+  renderCards();
+  toast("Prompt saved to Firebase & localStorage!");
+  document.getElementById('explore').scrollIntoView({behavior:'smooth'});
+});
+
+function openModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+document.querySelectorAll('.modalback').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
+let toastTimer;function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2500)}
+
+async function fetchPromptsFromFirebase(version){
+  try{
+    const q = query(collection(db, 'prompts'), orderBy('createdAt', 'desc'), limit(PROMPTS_LIMIT));
+    const snap = await getDocs(q);
+    const rows = [];
+    snap.forEach(d => rows.push(normalizePrompt(d.id, d.data())));
+    if(rows.length){
+      prompts = rows;
+      sourceStore = 'firestore';
+      writeCachedPrompts(prompts, version);
+      renderNewsCategories();
+      renderCards();
+      return;
+    }
+  }catch(e){
+    try{
+      const snap2 = await getDocs(collection(db, 'prompts'));
+      const rows2 = [];
+      snap2.forEach(d => rows2.push(normalizePrompt(d.id, d.data())));
+      if(rows2.length){
+        rows2.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+        prompts = rows2;
+        sourceStore = 'firestore';
+        writeCachedPrompts(prompts, version);
+        renderNewsCategories();
+        renderCards();
+        return;
+      }
+    }catch(e2){}
+  }
+
+  try{
+    const rtdbSnap = await get(ref(rtdb, 'prompts'));
+    const val = rtdbSnap.val();
+    const rowsRtdb = [];
+    if(Array.isArray(val)) val.forEach((it, idx)=>{ if(it) rowsRtdb.push(normalizePrompt(String(idx), it)); });
+    else if(val && typeof val === 'object') Object.keys(val).forEach(k=>rowsRtdb.push(normalizePrompt(k, val[k])));
+    if(rowsRtdb.length){
+      rowsRtdb.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+      prompts = rowsRtdb;
+      sourceStore = 'rtdb';
+      writeCachedPrompts(prompts, version);
+      renderNewsCategories();
+      renderCards();
+    }
+  }catch(e3){}
+}
+
+function initPromptsCacheOnce(){
+  const cached = readCachedPrompts();
+  const currentVersion = localStorage.getItem(VERSION_KEY) || '';
+  if(cached && cached.items.length){
+    prompts = cached.items;
+    renderNewsCategories();
+    renderCards();
+    if(currentVersion && cached.version !== currentVersion){
+      fetchPromptsFromFirebase(currentVersion);
+    }
+    return;
+  }
+  renderNewsCategories();
+  renderCards();
+  fetchPromptsFromFirebase(currentVersion);
+}
+
+window.addEventListener('storage', e=>{
+  if(e.key === VERSION_KEY && e.newValue) fetchPromptsFromFirebase(e.newValue);
+});
+if(typeof BroadcastChannel !== 'undefined'){
+  const ch = new BroadcastChannel(CHANNEL_NAME);
+  ch.onmessage = ev=>{
+    const data = ev && ev.data;
+    if(data && data.type === 'NEW_PROMPT'){
+      const ver = String(data.version || Date.now());
+      localStorage.setItem(VERSION_KEY, ver);
+      fetchPromptsFromFirebase(ver);
+    }
+  };
+}
+
+window.goIndexHome = goIndexHome;
+window.toggleNewsCatBar = toggleNewsCatBar;
+window.chooseCategory = chooseCategory;
+window.renderCards = renderCards;
+window.setType = setType;
+window.resetFilters = resetFilters;
+window.toggleFav = toggleFav;
+window.showDetail = showDetail;
+window.copyPrompt = copyPrompt;
+window.openUpload = openUpload;
+window.openModal = openModal;
+window.closeModal = closeModal;
+
+initPromptsCacheOnce();
+</script>
+</body></html>
