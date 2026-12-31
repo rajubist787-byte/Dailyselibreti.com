@@ -3,9 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GK कार्ड स्टुडियो (25 टेम्प्लेट) — DAILY SELIBRETI</title>
+  <title>GK कार्ड स्टुडियो (32 टेम्प्लेट) — DAILY SELIBRETI</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, Arial, sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, Arial, sans-serif;
+      font-weight: 700;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
     body { background: #0d1117; color: #f8fafc; min-height: 100vh; padding-bottom: 76px; }
 
     /* Header & Filters */
@@ -14,16 +22,16 @@
       padding: 12px 14px; display: flex; justify-content: space-between; align-items: center;
       position: sticky; top: 0; z-index: 20;
     }
-    .top-header h1 { font-size: 14.5px; font-weight: 800; }
-    .reset-pill { background: transparent; border: 1px solid #facc15; color: #facc15; border-radius: 16px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .top-header h1 { font-size: 14.5px; font-weight: 900; letter-spacing: 0.01em; color: #ffffff; }
+    .reset-pill { background: transparent; border: 1.5px solid #fde047; color: #fde047; border-radius: 16px; padding: 4px 10px; font-size: 11px; font-weight: 900; cursor: pointer; }
 
     .filters {
       display: flex; gap: 8px; padding: 12px 14px; overflow-x: auto;
       background: #0d1117; position: sticky; top: 49px; z-index: 19;
     }
     .filter-pill {
-      background: #1c2128; color: #cbd5e1; border: 1px solid #30363d;
-      border-radius: 20px; padding: 6px 14px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
+      background: #1c2128; color: #e2e8f0; border: 1px solid #30363d;
+      border-radius: 20px; padding: 6px 14px; font-size: 12px; font-weight: 900; white-space: nowrap; cursor: pointer;
     }
     .filter-pill.active { background: #e11d48; border-color: #e11d48; color: #fff; }
 
@@ -35,19 +43,19 @@
     .grid-card {
       background: #161b22; border: 1px solid #262c36; border-radius: 14px;
       overflow: hidden; display: flex; flex-direction: column; cursor: pointer;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.45);
     }
     .thumb-wrap { aspect-ratio: 4 / 5; width: 100%; position: relative; overflow: hidden; display: flex; flex-direction: column; }
     .badge-a {
       position: absolute; top: 8px; right: 8px; z-index: 5;
-      background: #dc2626; color: #fff; font-size: 10px; font-weight: 800;
+      background: #dc2626; color: #fff; font-size: 10px; font-weight: 900;
       width: 20px; height: 20px; border-radius: 4px; display: grid; place-items: center;
     }
     .thumb-photo { width: 100%; height: 25%; object-fit: cover; background: #1e293b; cursor: pointer; }
     .thumb-q {
       margin: 5px 6px 2px; padding: 5px 6px;
-      font-size: 11px; font-weight: 900; text-align: center; line-height: 1.18;
-      border-radius: 8px;
+      font-size: 11px; font-weight: 900; text-align: center; line-height: 1.2;
+      border-radius: 8px; text-shadow: none;
     }
     .thumb-social {
       display: flex; align-items: center; justify-content: center; gap: 6px;
@@ -59,41 +67,90 @@
     }
     .thumb-opts { padding: 3px 6px 6px; display: grid; gap: 3px; }
     .thumb-opt {
-      font-size: 10px; font-weight: 800; padding: 3.5px 6px;
-      border-radius: 5px; border: 1.5px solid currentColor;
+      font-size: 10px; font-weight: 900; padding: 3.5px 6px;
+      border-radius: 5px; border: 2px solid currentColor;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      background: rgba(255,255,255,0.1);
+      background: #090d16; text-shadow: none;
     }
 
     .grid-meta {
       padding: 9px 10px; display: flex; align-items: center; justify-content: space-between;
       border-top: 1px solid #21262d; background: #161b22;
     }
-    .grid-title { font-size: 12px; font-weight: 800; }
-    .grid-sub { font-size: 10px; color: #8b949e; margin-top: 2px; }
+    .grid-title { font-size: 12px; font-weight: 900; color: #ffffff; }
+    .grid-sub { font-size: 10px; color: #94a3b8; margin-top: 2px; font-weight: 800; }
     .pencil-btn {
       width: 28px; height: 28px; border-radius: 50%; border: 1px solid #30363d;
-      background: #21262d; color: #fb7185; font-size: 13px; display: grid; place-items: center; cursor: pointer;
+      background: #21262d; color: #fb7185; font-size: 13px; font-weight: 900; display: grid; place-items: center; cursor: pointer;
+    }
+
+    /* Banner Ads */
+    .grid-ad-card {
+      grid-column: 1 / -1;
+      background: #161b22;
+      border: 1px solid #262c36;
+      border-radius: 8px;
+      padding: 3px 6px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      max-height: 44px;
+      overflow: hidden;
+    }
+    .grid-ad-label {
+      font-size: 9px;
+      letter-spacing: 0.04em;
+      color: #94a3b8;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      font-weight: 900;
+    }
+    .grid-ad-box {
+      width: auto;
+      max-width: 100%;
+      min-height: 32px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .ad-strip-editor-end {
+      margin-top: 4px;
+      border-radius: 8px;
+      background: #161b22;
+      border: 1px solid #262c36;
+      padding: 3px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      max-height: 44px;
+      overflow: hidden;
     }
 
     /* Social Icon Colors */
     .s-wa { background: #25D366; }
     .s-fb { background: #1877F2; }
-    .s-tt { background: #000000; border: 1px solid rgba(255,255,255,0.45); }
+    .s-tt { background: #000000; border: 1px solid #ffffff; }
     .s-yt { background: #FF0000; }
 
-    /* 25 Distinct Card Frame Styles */
+    /* 32 Distinct Card Frame Styles */
     .ts-1  { background: #ffffff; color: #0b192c; border: 4px solid #0b192c; border-radius: 12px; }
     .ts-2  { background: #fdf6e9; color: #2b1d1d; border: 2px solid #8b1e2d; border-radius: 22px; }
     .ts-3  { background: linear-gradient(155deg,#0f172a,#1e293b); color: #f8fafc; border: 2px solid #38bdf8; border-radius: 6px; }
     .ts-4  { background: #090d16; color: #fef08a; border: 3px double #eab308; border-radius: 14px; }
-    .ts-5  { background: radial-gradient(#cbd5e1 1px,#ffffff 1px); background-size: 10px 10px; color: #0f172a; border: 2px solid #2563eb; border-radius: 16px; }
+    .ts-5  { background: #f1f5f9; color: #0f172a; border: 2px solid #2563eb; border-radius: 16px; }
     .ts-6  { background: #18181b; color: #fff; border-top: 7px solid #dc2626; border-radius: 8px; }
     .ts-7  { background: linear-gradient(180deg,#064e3b,#022c22); color: #ecfdf5; border: 2px solid #34d399; border-radius: 20px; }
     .ts-8  { background: linear-gradient(135deg,#eef2ff,#dbeafe); color: #1e1b4b; border: 2px solid #4338ca; border-radius: 10px; }
     .ts-9  { background: linear-gradient(160deg,#7c2d12,#ea580c); color: #fff; border-radius: 24px; }
     .ts-10 { background: #fafaf9; color: #1c1917; border: 2px dashed #1c1917; border-radius: 4px; }
-    .ts-11 { background: #070b14; color: #e0f2fe; border: 2px solid #22d3ee; box-shadow: inset 0 0 18px rgba(34,211,238,0.22); border-radius: 14px; }
+    .ts-11 { background: #070b14; color: #e0f2fe; border: 2px solid #22d3ee; border-radius: 14px; }
     .ts-12 { background: linear-gradient(180deg,#f0fdf4,#dcfce7); color: #14532d; border: 2px solid #16a34a; border-radius: 22px; }
     .ts-13 { background: linear-gradient(180deg,#450a0a,#2a0404); color: #fef2f2; border: 2px solid #f87171; border-radius: 12px; }
     .ts-14 { background: linear-gradient(165deg,#0284c7,#0369a1); color: #fff; border-radius: 18px; }
@@ -108,40 +165,54 @@
     .ts-23 { background: linear-gradient(180deg,#1e1b4b,#090d16); color: #e0e7ff; border: 2px solid #818cf8; border-radius: 10px; }
     .ts-24 { background: linear-gradient(150deg,#4c1d95,#9d174d); color: #fce7f3; border: 2px solid #f472b6; border-radius: 22px; }
     .ts-25 { background: #18181b; color: #fde68a; border: 3px dashed #f59e0b; border-radius: 12px; }
+    .ts-26 { background: linear-gradient(160deg,#0f172a,#172554); color: #fef08a; border: 3px solid #eab308; border-radius: 18px; }
+    .ts-27 { background: #fff7ed; color: #7c2d12; border: 3px solid #ea580c; border-radius: 14px; }
+    .ts-28 { background: linear-gradient(145deg,#14532d,#052e16); color: #dcfce7; border: 2px dashed #4ade80; border-radius: 16px; }
+    .ts-29 { background: linear-gradient(180deg,#fdf2f8,#fce7f3); color: #831843; border: 3px solid #db2777; border-radius: 20px; }
+    .ts-30 { background: #09090b; color: #f4f4f5; border: 3px double #f43f5e; border-radius: 10px; }
+    .ts-31 { background: linear-gradient(135deg,#082f49,#164e63); color: #e0f2fe; border: 2px solid #22d3ee; border-radius: 22px; }
+    .ts-32 { background: linear-gradient(160deg,#fefce8,#fef9c3); color: #1e293b; border: 3px solid #0f172a; border-radius: 12px; }
 
-    /* 25 Distinct Question Background Styles */
+    /* 32 Distinct Question Background Styles */
     .qs-1  { background: #0b192c; color: #ffffff; }
     .qs-2  { background: #f5d7db; color: #8b1e2d; border: 1.5px solid #8b1e2d; }
-    .qs-3  { background: rgba(56,189,248,0.18); color: #e0f2fe; border-left: 4px solid #38bdf8; }
-    .qs-4  { background: linear-gradient(90deg,#eab308,#f59e0b); color: #0f172a; }
+    .qs-3  { background: #0c4a6e; color: #ffffff; border-left: 4px solid #38bdf8; }
+    .qs-4  { background: #eab308; color: #0f172a; }
     .qs-5  { background: #eff6ff; color: #1d4ed8; border: 1.5px dashed #2563eb; }
     .qs-6  { background: #dc2626; color: #ffffff; }
-    .qs-7  { background: rgba(16,185,129,0.24); color: #ecfdf5; border: 1px solid #34d399; }
+    .qs-7  { background: #065f46; color: #ffffff; border: 1px solid #34d399; }
     .qs-8  { background: #4338ca; color: #ffffff; }
-    .qs-9  { background: rgba(0,0,0,0.38); color: #fef3c7; border-bottom: 3px solid #fde047; }
+    .qs-9  { background: #1c1917; color: #fde047; border-bottom: 3px solid #fde047; }
     .qs-10 { background: #e7e5e4; color: #1c1917; border-top: 2px solid #1c1917; border-bottom: 2px solid #1c1917; }
-    .qs-11 { background: rgba(34,211,238,0.14); color: #67e8f9; border: 1px solid #22d3ee; }
+    .qs-11 { background: #083344; color: #67e8f9; border: 1px solid #22d3ee; }
     .qs-12 { background: #16a34a; color: #ffffff; }
     .qs-13 { background: #fef2f2; color: #7f1d1d; }
-    .qs-14 { background: rgba(255,255,255,0.22); color: #ffffff; border: 1px solid rgba(255,255,255,0.55); }
-    .qs-15 { background: repeating-linear-gradient(45deg,#292524,#292524 8px,#3f3a36 8px,#3f3a36 16px); color: #facc15; }
-    .qs-16 { background: #4c1d95; color: #f5f3ff; border: 1.5px solid #ddd6fe; }
-    .qs-17 { background: rgba(255,255,255,0.2); color: #fff; border-left: 4px solid #fbcfe8; }
+    .qs-14 { background: #0f172a; color: #ffffff; border: 1px solid #ffffff; }
+    .qs-15 { background: #292524; color: #facc15; border: 1.5px solid #f59e0b; }
+    .qs-16 { background: #4c1d95; color: #ffffff; border: 1.5px solid #ddd6fe; }
+    .qs-17 { background: #500724; color: #ffffff; border-left: 4px solid #fbcfe8; }
     .qs-18 { background: #064e3b; color: #6ee7b7; border: 1px solid #10b981; }
     .qs-19 { background: #92400e; color: #fef3c7; }
     .qs-20 { background: #e11d48; color: #fff; }
-    .qs-21 { background: rgba(0,0,0,0.34); color: #99f6e4; border: 1px solid #5eead4; }
+    .qs-21 { background: #042f2e; color: #99f6e4; border: 1px solid #5eead4; }
     .qs-22 { background: #0369a1; color: #fff; }
     .qs-23 { background: #312e81; color: #fef08a; border-bottom: 2px solid #a5b4fc; }
-    .qs-24 { background: rgba(255,255,255,0.18); color: #fff; border: 1.5px dashed #f9a8d4; }
-    .qs-25 { background: linear-gradient(90deg,#d97706,#fbbf24); color: #18181b; }
+    .qs-24 { background: #3b0764; color: #ffffff; border: 1.5px dashed #f9a8d4; }
+    .qs-25 { background: #d97706; color: #18181b; }
+    .qs-26 { background: #eab308; color: #0f172a; border-left: 5px solid #dc2626; }
+    .qs-27 { background: #ea580c; color: #ffffff; }
+    .qs-28 { background: #052e16; color: #dcfce7; border: 1.5px solid #4ade80; }
+    .qs-29 { background: #be185d; color: #ffffff; }
+    .qs-30 { background: #e11d48; color: #ffffff; border-bottom: 3px solid #facc15; }
+    .qs-31 { background: #164e63; color: #ffffff; border: 1.5px solid #67e8f9; }
+    .qs-32 { background: #0f172a; color: #fde047; }
 
     /* Bottom Nav */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; background: #161b22;
       border-top: 1px solid #262c36; display: grid; grid-template-columns: 1fr 1fr; z-index: 25;
     }
-    .nav-item { padding: 12px; text-align: center; font-size: 13px; font-weight: 800; color: #cbd5e1; cursor: pointer; }
+    .nav-item { padding: 12px; text-align: center; font-size: 13px; font-weight: 900; color: #cbd5e1; cursor: pointer; }
     .nav-item.active { background: #e11d48; color: #fff; }
 
     /* Fullscreen Editor */
@@ -154,9 +225,9 @@
       background: #161b22; border-bottom: 1px solid #262c36; padding: 10px 14px;
       display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10;
     }
-    .ed-top h2 { font-size: 14px; font-weight: 800; }
+    .ed-top h2 { font-size: 14px; font-weight: 900; }
     .ed-btns { display: flex; gap: 6px; }
-    .btn { border: none; border-radius: 8px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn { border: none; border-radius: 8px; padding: 7px 11px; font-size: 12px; font-weight: 900; cursor: pointer; }
     .btn-ghost { background: #21262d; color: #fff; }
     .btn-gold { background: #eab308; color: #0f172a; }
     .btn-rose { background: #e11d48; color: #fff; }
@@ -165,21 +236,30 @@
     .ed-frame {
       width: 100%; max-width: 345px; aspect-ratio: 4 / 5;
       overflow: hidden; position: relative; display: flex; flex-direction: column;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.55); user-select: none;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.65); user-select: none;
     }
-    .ed-brand { position: absolute; top: 10px; left: 10px; z-index: 8; background: rgba(0,0,0,0.65); color: #fff; font-size: 9px; font-weight: 800; padding: 3px 7px; border-radius: 4px; }
-    .ed-tag { position: absolute; top: 10px; right: 10px; z-index: 8; background: #dc2626; color: #fff; font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 4px; }
-    .ed-photo-box { position: relative; width: 100%; height: 25%; overflow: hidden; cursor: pointer; touch-action: none; background: #1e293b; }
-    .ed-photo-box img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; transform-origin: center center; }
+    .ed-brand { position: absolute; top: 10px; left: 10px; z-index: 8; background: #090d16; color: #fff; font-size: 9px; font-weight: 900; padding: 3px 7px; border-radius: 4px; }
+    .ed-tag { position: absolute; top: 10px; right: 10px; z-index: 8; background: #dc2626; color: #fff; font-size: 10px; font-weight: 900; padding: 3px 7px; border-radius: 4px; }
+    .ed-photo-box {
+      position: relative; width: 100%; height: 25%; overflow: hidden;
+      cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none;
+      background: #1e293b;
+    }
+    .ed-photo-box:active { cursor: grabbing; }
+    .ed-photo-box img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; pointer-events: none; transform-origin: 50% 50%;
+      will-change: transform;
+    }
     .upload-hint-tag {
       position: absolute; bottom: 6px; right: 6px; z-index: 7;
-      background: rgba(0,0,0,0.72); color: #facc15; font-size: 10px; font-weight: 700;
+      background: #090d16; color: #fde047; font-size: 10px; font-weight: 900;
       padding: 2px 7px; border-radius: 10px; pointer-events: none;
     }
     .ed-q {
       margin: 6px 10px 2px; padding: 8px 10px;
-      font-size: 17px; font-weight: 900; text-align: center; line-height: 1.2;
-      border-radius: 10px;
+      font-size: 17.5px; font-weight: 900; text-align: center; line-height: 1.24;
+      border-radius: 10px; text-shadow: none;
     }
     .ed-social-bar {
       display: flex; align-items: center; justify-content: center; gap: 12px;
@@ -188,40 +268,49 @@
     .ed-social-circle {
       width: 30px; height: 30px; border-radius: 50%;
       display: inline-flex; align-items: center; justify-content: center;
-      color: #fff; box-shadow: 0 3px 8px rgba(0,0,0,0.28);
+      color: #fff;
     }
     .ed-opts { padding: 3px 10px 10px; display: grid; gap: 5px; }
     .ed-opt {
-      border: 2px solid currentColor; border-radius: 8px; padding: 6.5px 10px;
-      font-size: 15.5px; font-weight: 800; display: flex; gap: 7px; align-items: center;
-      background: rgba(255,255,255,0.12);
+      border: 2.5px solid currentColor; border-radius: 8px; padding: 6.5px 10px;
+      font-size: 16px; font-weight: 900; display: flex; gap: 7px; align-items: center;
+      background: #090d16; text-shadow: none;
     }
-    .ed-lock { color: #facc15; font-weight: 900; }
-    .word-chip { cursor: pointer; padding: 0 2px; border-radius: 3px; }
-    .word-chip:hover { outline: 1px dashed #facc15; }
+    .ed-lock { font-weight: 900; }
+    .word-chip { cursor: pointer; padding: 0 2px; border-radius: 3px; font-weight: 900; }
+    .word-chip:hover { outline: 1px dashed #fde047; }
 
     .ed-tabs {
       display: grid; grid-template-columns: repeat(5, 1fr);
       background: #161b22; border-top: 1px solid #262c36; border-bottom: 1px solid #262c36;
     }
-    .ed-tab { padding: 9px 4px; background: transparent; border: none; color: #cbd5e1; font-size: 11px; font-weight: 700; cursor: pointer; border-bottom: 2.5px solid transparent; }
+    .ed-tab { padding: 9px 4px; background: transparent; border: none; color: #cbd5e1; font-size: 11px; font-weight: 900; cursor: pointer; border-bottom: 2.5px solid transparent; }
     .ed-tab.active { background: #2b0f1b; color: #fff; border-bottom-color: #e11d48; }
 
     .ed-panel { max-width: 680px; width: 100%; margin: 12px auto 0; padding: 0 12px; display: flex; flex-direction: column; gap: 10px; }
     .box { background: #161b22; border: 1px solid #262c36; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-    .box-head { font-size: 12.5px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
-    .box-note { font-size: 11px; color: #94a3b8; }
-    textarea, input[type="text"], select { width: 100%; background: #0d1117; border: 1px solid #30363d; color: #fff; border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+    .box-head { font-size: 12.5px; font-weight: 900; display: flex; justify-content: space-between; align-items: center; }
+    .box-note { font-size: 11px; color: #94a3b8; font-weight: 700; }
+    textarea, input[type="text"], select { width: 100%; background: #0d1117; border: 1px solid #30363d; color: #fff; border-radius: 8px; padding: 8px 10px; font-size: 13px; font-weight: 800; }
     .opts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .lock-row { display: flex; align-items: center; gap: 6px; }
-    .lock-badge { background: #21262d; border: 1px solid #475569; color: #facc15; border-radius: 8px; padding: 8px 9px; font-size: 12px; font-weight: 800; }
+    .lock-badge { background: #090d16; border: 1.5px solid #475569; border-radius: 8px; padding: 8px 9px; font-size: 12px; font-weight: 900; }
     .swatches { display: flex; flex-wrap: wrap; gap: 8px; }
-    .swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+    .swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #090d16; cursor: pointer; }
     .swatch.active { border-color: #fff; box-shadow: 0 0 0 2px #e11d48; }
+    .opt-color-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .opt-color-item {
+      background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+      padding: 7px 9px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 11.5px; font-weight: 900;
+    }
+    .opt-color-item input[type="color"] {
+      width: 34px; height: 26px; border: none; background: transparent; cursor: pointer; padding: 0;
+    }
     .tpl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .tpl-btn { background: #0d1117; border: 1.5px solid #30363d; color: #e2e8f0; border-radius: 8px; padding: 8px 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .tpl-btn.active { border-color: #e11d48; background: rgba(225,29,72,0.18); color: #fff; }
-    .mini-btn { background: #21262d; color: #e2e8f0; border: 1px solid #30363d; border-radius: 7px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .tpl-btn { background: #0d1117; border: 1.5px solid #30363d; color: #e2e8f0; border-radius: 8px; padding: 8px 6px; font-size: 11px; font-weight: 900; cursor: pointer; }
+    .tpl-btn.active { border-color: #e11d48; background: rgba(225,29,72,0.25); color: #fff; }
+    .mini-btn { background: #21262d; color: #e2e8f0; border: 1px solid #30363d; border-radius: 7px; padding: 4px 8px; font-size: 11px; font-weight: 900; cursor: pointer; }
 
     .saved-wrap { max-width: 760px; margin: 12px auto; padding: 0 12px; display: none; flex-direction: column; gap: 10px; }
     .saved-wrap.show { display: flex; }
@@ -231,12 +320,12 @@
 <body>
 
   <header class="top-header">
-    <h1>GK कार्ड स्टुडियो (25) • DAILY SELIBRETI</h1>
+    <h1 id="headerTitle">GK कार्ड स्टुडियो (32) • DAILY SELIBRETI</h1>
     <button class="reset-pill" onclick="resetCards()">रिसेट</button>
   </header>
 
   <div class="filters" id="filterBar">
-    <div class="filter-pill active" data-f="all">सबै (25)</div>
+    <div class="filter-pill active" data-f="all" id="filterAll">सबै (32)</div>
     <div class="filter-pill" data-f="dark">डार्क</div>
     <div class="filter-pill" data-f="light">लाइट</div>
     <div class="filter-pill" data-f="nepali">क ख ग घ</div>
@@ -264,15 +353,15 @@
       <div class="ed-frame ts-1" id="edFrame">
         <div class="ed-brand" id="edBrand">DAILY SELIBRETI</div>
         <div class="ed-tag" id="edTag">GK</div>
-        <div class="ed-photo-box" id="edPhotoBox" title="फोटो अपलोड गर्न क्लिक गर्नुहोस्">
+        <div class="ed-photo-box" id="edPhotoBox" title="हातले तान्नुहोस् वा २ औँलाले जुम गर्नुहोस्">
           <img id="edPhoto" src="" crossorigin="anonymous" alt="" />
-          <span class="upload-hint-tag">📷 क्लिक गरी फोटो बदल्नुहोस्</span>
+          <span class="upload-hint-tag">✋ तान्नुहोस् / २ औँला जुम / क्लिक बदल्नुहोस्</span>
         </div>
         <div class="ed-q qs-1" id="edQuestion"></div>
         <div class="ed-social-bar" id="edSocialBar"></div>
         <div class="ed-opts" id="edOptions"></div>
       </div>
-      <div class="box-note">फोटो स्क्रिनमा क्लिक गरी अपलोड गर्नुहोस् • तान्दा (drag) पोजिसन सर्छ</div>
+      <div class="box-note">१ औँलाले तान्नुहोस् • २ औँलाले जुम • डबल-ट्याप रिसेट • १ क्लिकले फोटो बदल्नुहोस्</div>
     </div>
 
     <div class="ed-tabs">
@@ -285,7 +374,7 @@
 
     <div class="ed-panel" id="panelTemplate" style="display:none;">
       <div class="box">
-        <div class="box-head">२५ फरक स्टाइल टेम्प्लेट (विकल्प अक्षर लक छ)</div>
+        <div class="box-head">३२ फरक स्टाइल टेम्प्लेट (विकल्प अक्षर लक छ)</div>
         <div class="tpl-grid" id="tplGrid"></div>
       </div>
     </div>
@@ -296,7 +385,7 @@
         <textarea id="inpQ" rows="2" oninput="draft.question=this.value; renderEditor();"></textarea>
       </div>
       <div class="box">
-        <div class="box-head">विकल्पहरू (ठूलो, मोटो र अक्षर लक छ)</div>
+        <div class="box-head">विकल्पहरू (एकदम मोटो र अक्षर लक छ)</div>
         <div class="opts-grid">
           <div class="lock-row"><span class="lock-badge" id="l0">A</span><input type="text" id="inpO0" oninput="draft.options[0]=this.value; renderEditor();" /></div>
           <div class="lock-row"><span class="lock-badge" id="l1">B</span><input type="text" id="inpO1" oninput="draft.options[1]=this.value; renderEditor();" /></div>
@@ -316,16 +405,23 @@
 
     <div class="ed-panel" id="panelPhoto" style="display:none;">
       <div class="box">
-        <div class="box-head">तस्बिर अपलोड (सबै २५ टेम्प्लेटमा)</div>
+        <div class="box-head">तस्बिर अपलोड (सबै ३२ टेम्प्लेटमा)</div>
         <button class="btn btn-rose" onclick="triggerPhotoUpload()">ग्यालरीबाट फोटो छान्नुहोस्</button>
         <input type="text" id="inpUrl" placeholder="वा फोटो URL..." oninput="draft.photo=this.value; renderEditor();" />
         <label class="box-note">जुम: <span id="zoomTxt">100%</span></label>
-        <input type="range" id="inpZoom" min="100" max="200" value="100" oninput="draft.zoom=this.value/100; document.getElementById('zoomTxt').textContent=this.value+'%'; renderEditor();" />
-        <button class="mini-btn" onclick="draft.zoom=1; draft.posX=0; draft.posY=0; renderEditor();">पोजिसन रिसेट</button>
+        <input type="range" id="inpZoom" min="100" max="250" value="100" oninput="setDraftZoom(this.value);" />
+        <button class="mini-btn" onclick="resetPhotoPosition()">पोजिसन रिसेट</button>
       </div>
     </div>
 
     <div class="ed-panel" id="panelDesign" style="display:none;">
+      <div class="box">
+        <div class="box-head">
+          <span>४ विकल्पको प्रष्ट रङ</span>
+          <button class="mini-btn" onclick="resetOptionColors()">डिफल्ट रङ</button>
+        </div>
+        <div class="opt-color-grid" id="optColorGrid"></div>
+      </div>
       <div class="box">
         <div class="box-head">प्रश्नभित्रको ब्याकग्राउन्ड स्टाइल</div>
         <select id="inpQStyle" onchange="draft.qStyle=Number(this.value); renderEditor();"></select>
@@ -347,6 +443,13 @@
         <input type="text" id="inpHandle" placeholder="@dailyselibreti" oninput="draft.handle=this.value; renderEditor();" />
       </div>
     </div>
+
+    <div class="ed-panel">
+      <div class="ad-strip-editor-end">
+        <div class="grid-ad-label">Ad</div>
+        <div class="grid-ad-box" id="editorAdSlot"></div>
+      </div>
+    </div>
   </div>
 
   <nav class="bottom-nav">
@@ -355,15 +458,54 @@
   </nav>
 
   <script>
-    const TOTAL_TEMPLATES = 25;
+    const BANNER_AD_KEY = "18b9f026b005828f47bdf40372a3c014";
+    const BANNER_AD_SCRIPT = `https://www.highrevenueformat.com/${BANNER_AD_KEY}/invoke.js`;
+    const AD_EVERY_N_CARDS = 2;
+
+    function mountBannerAd(slotId) {
+      const slot = document.getElementById(slotId);
+      if (!slot || slot.dataset.loaded === "1") return;
+      if (location.protocol !== "http:" && location.protocol !== "https:") return;
+      slot.dataset.loaded = "1";
+
+      const iframe = document.createElement("iframe");
+      iframe.style.width = "320px";
+      iframe.style.height = "50px";
+      iframe.style.border = "0";
+      iframe.style.overflow = "hidden";
+      iframe.style.transform = "scale(0.68)";
+      iframe.style.transformOrigin = "center center";
+      iframe.style.margin = "-8px -51px";
+      iframe.setAttribute("scrolling", "no");
+      iframe.setAttribute("frameborder", "0");
+      iframe.setAttribute("loading", "lazy");
+      slot.appendChild(iframe);
+
+      const doc = iframe.contentDocument || iframe.contentWindow?.document;
+      if (!doc) return;
+      const closeScript = "<" + "/script>";
+      doc.open();
+      doc.write(`<!DOCTYPE html><html><body style="margin:0;padding:0;background:transparent;overflow:hidden;">
+        <script>window.atOptions={key:"${BANNER_AD_KEY}",format:"iframe",height:50,width:320,params:{}};${closeScript}
+        <script src="${BANNER_AD_SCRIPT}">${closeScript}
+      </body></html>`);
+      doc.close();
+    }
+
+    const TOTAL_TEMPLATES = 32;
+    const STORAGE_CARDS_KEY = 'gk_studio_cards_v36';
+    const STORAGE_SAVED_KEY = 'gk_studio_saved_v36';
+    const OPTION_COLOR_PALETTE = ['#fde047', '#38bdf8', '#4ade80', '#fb7185'];
     const LABELS = {
       1:['A','B','C','D'],2:['A','B','C','D'],3:['A','B','C','D'],4:['A','B','C','D'],5:['A','B','C','D'],
       6:['क','ख','ग','घ'],7:['क','ख','ग','घ'],8:['A','B','C','D'],9:['क','ख','ग','घ'],10:['क','ख','ग','घ'],
       11:['A','B','C','D'],12:['क','ख','ग','घ'],13:['क','ख','ग','घ'],14:['A','B','C','D'],15:['क','ख','ग','घ'],
       16:['A','B','C','D'],17:['क','ख','ग','घ'],18:['A','B','C','D'],19:['क','ख','ग','घ'],20:['A','B','C','D'],
-      21:['क','ख','ग','घ'],22:['A','B','C','D'],23:['क','ख','ग','घ'],24:['A','B','C','D'],25:['क','ख','ग','घ']
+      21:['क','ख','ग','घ'],22:['A','B','C','D'],23:['क','ख','ग','घ'],24:['A','B','C','D'],25:['क','ख','ग','घ'],
+      26:['क','ख','ग','घ'],27:['A','B','C','D'],28:['क','ख','ग','घ'],29:['A','B','C','D'],30:['क','ख','ग','घ'],
+      31:['A','B','C','D'],32:['क','ख','ग','घ']
     };
-    const COLORS = ['#ffffff','#111827','#facc15','#e11d48','#f97316','#38bdf8','#22c55e','#ec4899','#cbd5e1'];
+    const COLORS = ['#ffffff','#111827','#fde047','#ef4444','#f97316','#38bdf8','#4ade80','#f472b6','#cbd5e1'];
 
     const SOCIAL_SVG = {
       wa: '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.2 4.4 4.5-1.2A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.1-1.8 1.2-.5.1-1.1.1-1.8-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.1.2-.2.3-.3.5-.1.2-.3.3-.4.5-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.5.7 1.8.8.2.1.4.2.5.3.1.2.1.8-.1 1.4z"/></svg>',
@@ -391,7 +533,7 @@
     const defaults = Array.from({ length: TOTAL_TEMPLATES }, (_, i) => {
       const tpl = i + 1;
       const nep = LABELS[tpl][0] === 'क';
-      const dark = ![1,2,5,8,12,19,22].includes(tpl);
+      const dark = ![1,2,5,8,12,19,22,27,29,32].includes(tpl);
       return {
         id: tpl, tpl, qStyle: tpl,
         theme: [dark ? 'dark' : 'light', nep ? 'nepali' : 'english'],
@@ -402,18 +544,46 @@
         font: "'Segoe UI', Arial, sans-serif",
         question: nep ? 'नेपालको सबैभन्दा अग्लो हिमाल कुन हो?' : "Which mountain is known as the 'Savage Mountain'?",
         options: nep ? ['मकालु','सगरमाथा','कञ्चनजङ्घा','धवलागिरि'] : ['Mount Everest','K2','Kangchenjunga','Lhotse'],
+        optionColors: [...OPTION_COLOR_PALETTE],
         photo: PHOTO_POOL[i % PHOTO_POOL.length],
         zoom: 1, posX: 0, posY: 0,
-        selectedColor: '#facc15',
+        selectedColor: '#fde047',
         wordColors: {}
       };
     });
 
-    let cards = JSON.parse(localStorage.getItem('gk_studio_cards_v25')) || structuredClone(defaults);
-    let saved = JSON.parse(localStorage.getItem('gk_studio_saved_v25')) || [];
+    function clamp(val, min, max) {
+      return Math.min(max, Math.max(min, val));
+    }
+
+    function normalizeCard(card, fallbackIndex) {
+      const fb = defaults[fallbackIndex] || defaults[0];
+      const colors = Array.isArray(card.optionColors) && card.optionColors.length === 4
+        ? card.optionColors
+        : [...OPTION_COLOR_PALETTE];
+      const zoom = clamp(Number(card.zoom) || 1, 1, 2.5);
+      const maxPan = Math.max(0, (zoom - 1) * 50);
+      const posX = clamp(Number(card.posX) || 0, -maxPan, maxPan);
+      const posY = clamp(Number(card.posY) || 0, -maxPan, maxPan);
+      return { ...fb, ...card, optionColors: colors, zoom, posX, posY };
+    }
+
+    function loadInitialCards() {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_CARDS_KEY) || 'null');
+      if (!Array.isArray(raw) || raw.length === 0) return structuredClone(defaults);
+      const merged = raw.slice(0, TOTAL_TEMPLATES).map((c, i) => normalizeCard(c, i));
+      while (merged.length < TOTAL_TEMPLATES) {
+        merged.push(structuredClone(defaults[merged.length]));
+      }
+      return merged;
+    }
+
+    let cards = loadInitialCards();
+    let saved = JSON.parse(localStorage.getItem(STORAGE_SAVED_KEY)) || [];
     let filter = 'all', editIdx = 0, draft = null, quickUploadIdx = null;
 
-    // Populate 25 question background style options once
+    document.getElementById('headerTitle').textContent = `GK कार्ड स्टुडियो (${TOTAL_TEMPLATES}) • DAILY SELIBRETI`;
+    document.getElementById('filterAll').textContent = `सबै (${TOTAL_TEMPLATES})`;
     document.getElementById('inpQStyle').innerHTML = Array.from({ length: TOTAL_TEMPLATES }, (_, i) =>
       `<option value="${i + 1}">स्टाइल ${i + 1}</option>`
     ).join('');
@@ -440,47 +610,121 @@
       r.onload = () => {
         if (quickUploadIdx !== null) {
           cards[quickUploadIdx].photo = r.result;
-          try { localStorage.setItem('gk_studio_cards_v25', JSON.stringify(cards)); } catch (_) {}
+          cards[quickUploadIdx].zoom = 1;
+          cards[quickUploadIdx].posX = 0;
+          cards[quickUploadIdx].posY = 0;
+          try { localStorage.setItem(STORAGE_CARDS_KEY, JSON.stringify(cards)); } catch (_) {}
           renderGrid();
           quickUploadIdx = null;
         } else if (draft) {
           draft.photo = r.result;
+          draft.zoom = 1;
+          draft.posX = 0;
+          draft.posY = 0;
           document.getElementById('inpUrl').value = r.result;
+          document.getElementById('inpZoom').value = 100;
+          document.getElementById('zoomTxt').textContent = '100%';
           renderEditor();
         }
       };
       r.readAsDataURL(f);
     });
 
+    function createGridAdCard(slotId) {
+      return `<div class="grid-ad-card"><div class="grid-ad-label">Ad</div><div class="grid-ad-box" id="${slotId}"></div></div>`;
+    }
+
     function renderGrid() {
       const grid = document.getElementById('cardGrid');
       const list = cards.filter(c => filter === 'all' || c.theme.includes(filter));
-      grid.innerHTML = list.map(c => {
+      const adSlots = [];
+      const html = [];
+
+      list.forEach((c, pos) => {
         const idx = cards.findIndex(x => x.id === c.id);
         const lbls = LABELS[c.tpl] || ['A','B','C','D'];
-        return `
+        const optColors = c.optionColors || OPTION_COLOR_PALETTE;
+        const z = clamp(Number(c.zoom) || 1, 1, 2.5);
+        const px = Number(c.posX) || 0;
+        const py = Number(c.posY) || 0;
+        html.push(`
           <div class="grid-card" onclick="openEditor(${idx})">
             <div class="thumb-wrap ts-${c.tpl}" style="font-family:${c.font}">
               <span class="badge-a">अ</span>
-              <img class="thumb-photo" src="${esc(c.photo)}" alt="" onclick="triggerPhotoUpload(${idx}); event.stopPropagation();" />
+              <img class="thumb-photo" src="${esc(c.photo)}" alt="" style="transform:translate(${px}%,${py}%) scale(${z}); transform-origin:50% 50%;" onclick="triggerPhotoUpload(${idx}); event.stopPropagation();" />
               <div class="thumb-q qs-${c.qStyle || c.tpl}">${esc(c.question)}</div>
               <div class="thumb-social">${socialRowHTML(true)}</div>
               <div class="thumb-opts">
-                ${c.options.map((o, i) => `<div class="thumb-opt"><b>${lbls[i]}.</b> ${esc(o)}</div>`).join('')}
+                ${c.options.map((o, i) => `<div class="thumb-opt" style="color:${optColors[i]}; border-color:${optColors[i]};"><b>${lbls[i]}.</b> ${esc(o)}</div>`).join('')}
               </div>
             </div>
             <div class="grid-meta">
               <div><div class="grid-title">${esc(c.title)}</div><div class="grid-sub">4:5 • ${lbls.join('/')}</div></div>
               <button class="pencil-btn" onclick="openEditor(${idx}); event.stopPropagation();">✎</button>
             </div>
-          </div>`;
-      }).join('');
+          </div>`);
+
+        if ((pos + 1) % AD_EVERY_N_CARDS === 0 && pos < list.length - 1) {
+          const slotId = `gkAdSlot_${filter}_${pos}`;
+          html.push(createGridAdCard(slotId));
+          adSlots.push(slotId);
+        }
+      });
+
+      grid.innerHTML = html.join('');
+      adSlots.forEach(id => mountBannerAd(id));
       document.getElementById('savedCnt').textContent = saved.length;
+    }
+
+    function applyPhotoTransform() {
+      if (!draft) return;
+      const zoom = clamp(Number(draft.zoom) || 1, 1, 2.5);
+      const maxPan = Math.max(0, (zoom - 1) * 50);
+      draft.zoom = zoom;
+      draft.posX = clamp(Number(draft.posX) || 0, -maxPan, maxPan);
+      draft.posY = clamp(Number(draft.posY) || 0, -maxPan, maxPan);
+      const img = document.getElementById('edPhoto');
+      img.style.transform = `translate3d(${draft.posX}%, ${draft.posY}%, 0) scale(${draft.zoom})`;
+      const inpZoom = document.getElementById('inpZoom');
+      const zoomTxt = document.getElementById('zoomTxt');
+      if (inpZoom) inpZoom.value = Math.round(zoom * 100);
+      if (zoomTxt) zoomTxt.textContent = Math.round(zoom * 100) + '%';
+    }
+
+    function setDraftZoom(val) {
+      if (!draft) return;
+      draft.zoom = clamp(Number(val) / 100, 1, 2.5);
+      applyPhotoTransform();
+    }
+
+    function resetPhotoPosition() {
+      if (!draft) return;
+      draft.zoom = 1;
+      draft.posX = 0;
+      draft.posY = 0;
+      applyPhotoTransform();
+    }
+
+    function renderOptionColorControls() {
+      const lbls = LABELS[draft.tpl] || ['A','B','C','D'];
+      const optColors = draft.optionColors || [...OPTION_COLOR_PALETTE];
+      document.getElementById('optColorGrid').innerHTML = lbls.map((l, i) => `
+        <div class="opt-color-item">
+          <span style="color:${optColors[i]}">विकल्प ${l}</span>
+          <input type="color" value="${optColors[i]}" oninput="draft.optionColors[${i}]=this.value; renderOptionColorControls(); renderEditor();" />
+        </div>
+      `).join('');
+    }
+
+    function resetOptionColors() {
+      draft.optionColors = [...OPTION_COLOR_PALETTE];
+      renderOptionColorControls();
+      renderEditor();
     }
 
     function openEditor(idx) {
       editIdx = idx;
-      draft = structuredClone(cards[idx]);
+      draft = normalizeCard(structuredClone(cards[idx]), idx);
       document.getElementById('edTitle').textContent = draft.title;
       document.getElementById('inpQ').value = draft.question;
       draft.options.forEach((o, i) => document.getElementById('inpO' + i).value = o);
@@ -493,9 +737,11 @@
       document.getElementById('inpTag').value = draft.tag;
       document.getElementById('inpHandle').value = draft.handle || '@dailyselibreti';
       buildPickers();
+      renderOptionColorControls();
       switchEdTab('text');
       renderEditor();
       document.getElementById('editorOverlay').classList.add('open');
+      mountBannerAd('editorAdSlot');
     }
 
     function closeEditor() { document.getElementById('editorOverlay').classList.remove('open'); }
@@ -503,7 +749,7 @@
     function buildPickers() {
       document.getElementById('tplGrid').innerHTML = Array.from({ length: TOTAL_TEMPLATES }, (_, i) => {
         const n = i + 1;
-        return `<button class="tpl-btn ${draft.tpl === n ? 'active' : ''}" onclick="draft.tpl=${n}; draft.qStyle=${n}; document.getElementById('inpQStyle').value=${n}; buildPickers(); renderEditor();">${n}. ${LABELS[n].join('/')}</button>`;
+        return `<button class="tpl-btn ${draft.tpl === n ? 'active' : ''}" onclick="draft.tpl=${n}; draft.qStyle=${n}; document.getElementById('inpQStyle').value=${n}; buildPickers(); renderOptionColorControls(); renderEditor();">${n}. ${LABELS[n].join('/')}</button>`;
       }).join('');
       document.getElementById('swatchBar').innerHTML = COLORS.map(hex =>
         `<div class="swatch ${draft.selectedColor === hex ? 'active' : ''}" style="background:${hex}" onclick="draft.selectedColor='${hex}'; buildPickers();"></div>`
@@ -528,7 +774,7 @@
 
       const img = document.getElementById('edPhoto');
       if (img.src !== draft.photo) img.src = draft.photo;
-      img.style.transform = `translate(${draft.posX}px,${draft.posY}px) scale(${draft.zoom})`;
+      applyPhotoTransform();
 
       const qEl = document.getElementById('edQuestion');
       qEl.className = `ed-q qs-${draft.qStyle || draft.tpl}`;
@@ -537,9 +783,14 @@
       document.getElementById('edSocialBar').innerHTML = socialRowHTML(false);
 
       const lbls = LABELS[draft.tpl] || ['A','B','C','D'];
-      lbls.forEach((l, i) => document.getElementById('l' + i).textContent = l);
+      const optColors = draft.optionColors || OPTION_COLOR_PALETTE;
+      lbls.forEach((l, i) => {
+        const badge = document.getElementById('l' + i);
+        badge.textContent = l;
+        badge.style.color = optColors[i];
+      });
       document.getElementById('edOptions').innerHTML = draft.options.map((o, i) =>
-        `<div class="ed-opt"><span class="ed-lock">${lbls[i]}.</span><span>${colorize(o, 'o' + i)}</span></div>`
+        `<div class="ed-opt" style="color:${optColors[i]}; border-color:${optColors[i]};"><span class="ed-lock" style="color:${optColors[i]};">${lbls[i]}.</span><span>${colorize(o, 'o' + i)}</span></div>`
       ).join('');
     }
 
@@ -551,11 +802,11 @@
     }
 
     function saveCurrent() {
-      cards[editIdx] = structuredClone(draft);
-      saved.unshift({ ...structuredClone(draft), savedId: Date.now() });
+      cards[editIdx] = normalizeCard(structuredClone(draft), editIdx);
+      saved.unshift({ ...normalizeCard(structuredClone(draft), editIdx), savedId: Date.now() });
       try {
-        localStorage.setItem('gk_studio_cards_v25', JSON.stringify(cards));
-        localStorage.setItem('gk_studio_saved_v25', JSON.stringify(saved));
+        localStorage.setItem(STORAGE_CARDS_KEY, JSON.stringify(cards));
+        localStorage.setItem(STORAGE_SAVED_KEY, JSON.stringify(saved));
       } catch (_) {}
       renderGrid();
       renderSaved();
@@ -568,7 +819,7 @@
       box.innerHTML = saved.length ? saved.map((s, i) => `
         <div class="saved-row">
           <div><b>${esc(s.question)}</b><div class="grid-sub">${esc(s.title)} • ${esc(s.brand)}</div></div>
-          <button class="btn btn-ghost" onclick="saved.splice(${i},1); localStorage.setItem('gk_studio_saved_v25',JSON.stringify(saved)); renderSaved(); renderGrid();">हटाउनुहोस्</button>
+          <button class="btn btn-ghost" onclick="saved.splice(${i},1); localStorage.setItem(STORAGE_SAVED_KEY,JSON.stringify(saved)); renderSaved(); renderGrid();">हटाउनुहोस्</button>
         </div>
       `).join('') : '<p style="text-align:center;color:#94a3b8;padding:24px;">अहिलेसम्म कुनै कार्ड सेभ छैन।</p>';
     }
@@ -584,9 +835,9 @@
     }
 
     function resetCards() {
-      if (!confirm('सबै २५ कार्ड रिसेट गर्ने?')) return;
+      if (!confirm(`सबै ${TOTAL_TEMPLATES} कार्ड रिसेट गर्ने?`)) return;
       cards = structuredClone(defaults);
-      localStorage.removeItem('gk_studio_cards_v25');
+      localStorage.removeItem(STORAGE_CARDS_KEY);
       renderGrid();
     }
 
@@ -602,23 +853,41 @@
 
     function downloadPNG() {
       const lbls = LABELS[draft.tpl] || ['A','B','C','D'];
+      const optColors = draft.optionColors || OPTION_COLOR_PALETTE;
       const canvas = document.createElement('canvas');
       canvas.width = 1080; canvas.height = 1350;
       const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
       const run = (imgEl) => {
-        ctx.fillStyle = '#0f172a'; ctx.fillRect(0,0,1080,1350);
-        if (imgEl) ctx.drawImage(imgEl, 64, 120, 952, 310);
+        ctx.fillStyle = '#090d16'; ctx.fillRect(0,0,1080,1350);
+        if (imgEl) {
+          const boxX = 64, boxY = 120, boxW = 952, boxH = 310;
+          const z = clamp(Number(draft.zoom) || 1, 1, 2.5);
+          const iw = imgEl.naturalWidth || boxW;
+          const ih = imgEl.naturalHeight || boxH;
+          const coverScale = Math.max(boxW / iw, boxH / ih);
+          const dw = iw * coverScale * z;
+          const dh = ih * coverScale * z;
+          const dx = boxX + (boxW - dw) / 2 + (Number(draft.posX) || 0) * 0.01 * boxW;
+          const dy = boxY + (boxH - dh) / 2 + (Number(draft.posY) || 0) * 0.01 * boxH;
+          ctx.save();
+          ctx.beginPath(); ctx.rect(boxX, boxY, boxW, boxH); ctx.clip();
+          ctx.drawImage(imgEl, dx, dy, dw, dh);
+          ctx.restore();
+        }
         ctx.fillStyle = '#dc2626'; ctx.fillRect(880, 48, 136, 52);
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 26px Arial'; ctx.fillText(draft.tag || 'GK', 918, 84);
+        ctx.fillStyle = '#fff'; ctx.font = '900 26px Arial'; ctx.fillText(draft.tag || 'GK', 918, 84);
 
-        ctx.fillStyle = '#1e293b'; ctx.fillRect(64, 465, 952, 195);
-        ctx.fillStyle = '#facc15'; ctx.font = '900 52px Arial';
-        wrapCanvasText(ctx, draft.question, 96, 540, 888, 66);
+        ctx.fillStyle = '#161b22'; ctx.fillRect(64, 465, 952, 195);
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.strokeRect(64, 465, 952, 195);
+        ctx.fillStyle = '#fde047'; ctx.font = '900 54px Arial';
+        wrapCanvasText(ctx, draft.question, 96, 540, 888, 68);
 
         const socials = [
           { label: 'WA', color: '#25D366' },
           { label: 'FB', color: '#1877F2' },
-          { label: 'TT', color: '#334155' },
+          { label: 'TT', color: '#000000' },
           { label: 'YT', color: '#FF0000' }
         ];
         const startX = (1080 - (socials.length * 84 + (socials.length - 1) * 44)) / 2;
@@ -627,6 +896,7 @@
           const cy = 720;
           ctx.beginPath(); ctx.arc(cx, cy, 42, 0, Math.PI * 2);
           ctx.fillStyle = s.color; ctx.fill();
+          ctx.lineWidth = 3; ctx.strokeStyle = '#ffffff'; ctx.stroke();
           ctx.fillStyle = '#fff'; ctx.font = '900 26px Arial'; ctx.textAlign = 'center';
           ctx.fillText(s.label, cx, cy + 9);
         });
@@ -634,9 +904,11 @@
 
         draft.options.forEach((o, i) => {
           const y = 795 + i * 120;
-          ctx.fillStyle = 'rgba(255,255,255,0.14)'; ctx.fillRect(64, y, 952, 94);
-          ctx.fillStyle = '#facc15'; ctx.font = '900 44px Arial'; ctx.fillText(`${lbls[i]}.`, 92, y + 62);
-          ctx.fillStyle = '#fff'; ctx.font = '900 42px Arial'; ctx.fillText(o, 175, y + 62);
+          const col = optColors[i] || '#ffffff';
+          ctx.fillStyle = '#090d16'; ctx.fillRect(64, y, 952, 94);
+          ctx.strokeStyle = col; ctx.lineWidth = 5; ctx.strokeRect(64, y, 952, 94);
+          ctx.fillStyle = col; ctx.font = '900 46px Arial'; ctx.fillText(`${lbls[i]}.`, 92, y + 63);
+          ctx.fillStyle = col; ctx.font = '900 44px Arial'; ctx.fillText(o, 175, y + 63);
         });
         const a = document.createElement('a');
         a.download = `gk-card-${draft.tpl}.png`;
@@ -647,19 +919,115 @@
       img.onload = () => run(img); img.onerror = () => run(null); img.src = draft.photo;
     }
 
+    // Hand Gesture Control: 1-finger drag, 2-finger pinch-to-zoom, double-tap reset, tap-to-upload
     const pBox = document.getElementById('edPhotoBox');
-    let drag = false, moved = false, sx = 0, sy = 0;
-    pBox.addEventListener('pointerdown', e => { drag = true; moved = false; sx = e.clientX - draft.posX; sy = e.clientY - draft.posY; pBox.setPointerCapture(e.pointerId); });
+    const pointers = new Map();
+    let dragMoved = false;
+    let pinchActive = false;
+    let startPinchDist = 0;
+    let startZoom = 1;
+    let startMidX = 0, startMidY = 0;
+    let startPosX = 0, startPosY = 0;
+    let lastTapTime = 0;
+
+    function getPinchMetrics() {
+      const pts = [...pointers.values()];
+      const dx = pts[1].x - pts[0].x;
+      const dy = pts[1].y - pts[0].y;
+      return {
+        dist: Math.hypot(dx, dy) || 1,
+        midX: (pts[0].x + pts[1].x) / 2,
+        midY: (pts[0].y + pts[1].y) / 2
+      };
+    }
+
+    pBox.addEventListener('pointerdown', e => {
+      if (!draft) return;
+      pBox.setPointerCapture(e.pointerId);
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      dragMoved = false;
+
+      if (pointers.size === 1) {
+        pinchActive = false;
+        startMidX = e.clientX;
+        startMidY = e.clientY;
+        startPosX = Number(draft.posX) || 0;
+        startPosY = Number(draft.posY) || 0;
+      } else if (pointers.size >= 2) {
+        pinchActive = true;
+        const m = getPinchMetrics();
+        startPinchDist = m.dist;
+        startZoom = Number(draft.zoom) || 1;
+        startMidX = m.midX;
+        startMidY = m.midY;
+        startPosX = Number(draft.posX) || 0;
+        startPosY = Number(draft.posY) || 0;
+      }
+    });
+
     pBox.addEventListener('pointermove', e => {
-      if (!drag) return;
-      if (Math.abs(e.clientX - sx - draft.posX) > 4 || Math.abs(e.clientY - sy - draft.posY) > 4) moved = true;
-      draft.posX = e.clientX - sx; draft.posY = e.clientY - sy; renderEditor();
+      if (!draft || !pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const rect = pBox.getBoundingClientRect();
+
+      if (pointers.size >= 2) {
+        pinchActive = true;
+        dragMoved = true;
+        const m = getPinchMetrics();
+        const scaleRatio = m.dist / (startPinchDist || 1);
+        draft.zoom = clamp(startZoom * scaleRatio, 1, 2.5);
+        const dxPct = rect.width ? ((m.midX - startMidX) / rect.width) * 100 : 0;
+        const dyPct = rect.height ? ((m.midY - startMidY) / rect.height) * 100 : 0;
+        draft.posX = startPosX + dxPct;
+        draft.posY = startPosY + dyPct;
+        applyPhotoTransform();
+      } else if (!pinchActive) {
+        const dxPx = e.clientX - startMidX;
+        const dyPx = e.clientY - startMidY;
+        if (Math.hypot(dxPx, dyPx) > 5) dragMoved = true;
+        const dxPct = rect.width ? (dxPx / rect.width) * 100 : 0;
+        const dyPct = rect.height ? (dyPx / rect.height) * 100 : 0;
+        draft.posX = startPosX + dxPct;
+        draft.posY = startPosY + dyPct;
+        applyPhotoTransform();
+      }
     });
-    pBox.addEventListener('pointerup', () => {
-      const wasTap = drag && !moved;
-      drag = false;
-      if (wasTap) triggerPhotoUpload(null);
-    });
+
+    function finishPointer(e) {
+      if (pBox.hasPointerCapture(e.pointerId)) pBox.releasePointerCapture(e.pointerId);
+      const hadPinch = pinchActive;
+      const wasTap = !dragMoved && !hadPinch && pointers.size === 1;
+      pointers.delete(e.pointerId);
+
+      if (pointers.size === 1) {
+        const remaining = [...pointers.values()][0];
+        pinchActive = false;
+        startMidX = remaining.x;
+        startMidY = remaining.y;
+        startPosX = Number(draft?.posX) || 0;
+        startPosY = Number(draft?.posY) || 0;
+      } else if (pointers.size === 0) {
+        pinchActive = false;
+        if (wasTap) {
+          const now = Date.now();
+          if (now - lastTapTime < 300) {
+            lastTapTime = 0;
+            resetPhotoPosition();
+          } else {
+            lastTapTime = now;
+            setTimeout(() => {
+              if (lastTapTime !== 0 && Date.now() - lastTapTime >= 290) {
+                lastTapTime = 0;
+                triggerPhotoUpload(null);
+              }
+            }, 310);
+          }
+        }
+      }
+    }
+
+    pBox.addEventListener('pointerup', finishPointer);
+    pBox.addEventListener('pointercancel', finishPointer);
 
     document.querySelectorAll('.filter-pill').forEach(p => {
       p.addEventListener('click', () => {
