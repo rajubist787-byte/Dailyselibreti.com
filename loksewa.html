@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>डेली सेलिब्रेटी QZ - तयारी पोर्टल</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #f3f5f8;
+            --card-bg: #ffffff;
+            --primary-red: #9e1b24;
+            --primary-blue: #2563eb;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Mukta', 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            padding-bottom: 30px;
+        }
+
+        header {
+            background-color: #ffffff;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .back-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #fdf2f2;
+            color: var(--primary-red);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .logo-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: var(--primary-red);
+            font-size: 18px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .brand-info { display: flex; flex-direction: column; }
+        .brand-title {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary-red);
+            line-height: 1.1;
+        }
+        .qz-badge {
+            display: inline-flex;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 20px;
+        }
+        .qz-q { color: var(--primary-red); }
+        .qz-z { color: #2563eb; margin-left: 1px; }
+        .brand-tagline { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+
+        .container { padding: 16px; }
+
+        .welcome-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+        .welcome-text h2 { font-size: 20px; font-weight: 800; color: var(--text-dark); margin-bottom: 4px; }
+        .welcome-text p { font-size: 13.5px; color: var(--text-muted); line-height: 1.4; }
+        .welcome-icon {
+            width: 54px;
+            height: 54px;
+            background-color: #eff6ff;
+            color: var(--primary-blue);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+            margin-left: 12px;
+        }
+
+        .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+        .section-title { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 700; color: var(--text-dark); }
+        .section-title i { color: var(--primary-blue); }
+        .subject-count { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+
+        .grid-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+        .subject-card {
+            border-radius: 18px;
+            padding: 20px 14px 18px;
+            text-align: center;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            overflow: hidden;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: none;
+        }
+        .subject-card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.14); }
+
+        .card-green { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); }
+        .card-blue { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); }
+        .card-yellow { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); }
+        .card-purple { background: linear-gradient(135deg, #9333ea 0%, #7e22ce 100%); }
+        .card-red { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); }
+        .card-teal { background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); }
+        .card-orange { background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%); }
+        .card-rose { background: linear-gradient(135deg, #e11d48 0%, #be123c 100%); }
+
+        .arrow-icon { position: absolute; top: 12px; right: 14px; color: rgba(255, 255, 255, 0.75); font-size: 12px; }
+        .logo-box {
+            width: 56px;
+            height: 56px;
+            background-color: #ffffff;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+        }
+        .card-title { font-size: 16px; font-weight: 700; color: #ffffff; margin-bottom: 2px; }
+        .card-subtitle { font-size: 12px; color: rgba(255, 255, 255, 0.88); font-weight: 500; }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(2px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            z-index: 999;
+        }
+        .modal-overlay.active { display: flex; }
+
+        .modal-card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 335px;
+            border-radius: 20px;
+            padding: 18px 16px 16px;
+            text-align: center;
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.25);
+            max-height: 94vh;
+            overflow-y: auto;
+        }
+        .modal-title { font-size: 19px; font-weight: 800; color: #111827; margin-bottom: 2px; }
+        .modal-subtitle { font-size: 12.5px; color: #6b7280; margin-bottom: 12px; font-weight: 500; }
+
+        .mode-btn {
+            width: 100%;
+            padding: 9px 14px;
+            border-radius: 11px;
+            border: none;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: 'Poppins', 'Mukta', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            margin-bottom: 8px;
+            text-decoration: none;
+            transition: transform 0.12s ease;
+        }
+        .mode-btn:active { transform: scale(0.98); }
+        .btn-blue { background-color: #2563eb; color: #ffffff; }
+        .btn-green { background-color: #10b981; color: #ffffff; }
+        .btn-pdf { background-color: #ef4444; color: #ffffff; }
+        .btn-esewa { background-color: #60bb46; color: #ffffff; }
+        .btn-close { background-color: #f1f5f9; color: #334155; font-family: 'Mukta', sans-serif; margin-bottom: 0; }
+
+        .follow-section { margin-top: 12px; padding-top: 10px; border-top: 1px solid #f1f5f9; }
+        .follow-text { font-size: 12px; color: #6b7280; margin-bottom: 8px; font-weight: 600; }
+        .social-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .social-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 14px;
+            text-decoration: none;
+        }
+        .social-fb { background-color: #2563eb; }
+        .social-wa { background-color: #22c55e; }
+        .social-tt { background-color: #0f172a; }
+
+        .quiz-card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 355px;
+            border-radius: 20px;
+            padding: 14px;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+            max-height: 94vh;
+            overflow-y: auto;
+        }
+        .quiz-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .quiz-step-back-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid #e2e8f0;
+            background-color: #f8fafc;
+            color: #334155;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            font-size: 13px;
+        }
+        .quiz-header-center { text-align: center; flex: 1; }
+        .quiz-mode-title { font-family: 'Poppins', sans-serif; font-size: 16.5px; font-weight: 800; color: #111827; }
+        .quiz-subject-name { font-size: 12.5px; font-weight: 700; color: #2563eb; }
+        .score-social-bar {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 11px;
+            padding: 6px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .score-correct { font-size: 13px; font-weight: 800; color: #16a34a; }
+        .score-wrong { font-size: 13px; font-weight: 800; color: #dc2626; }
+        .question-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; }
+        .question-counter { font-size: 12.5px; font-weight: 700; color: #475569; }
+        .live-timer-badge {
+            display: none;
+            align-items: center;
+            gap: 4px;
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            padding: 2px 8px;
+            border-radius: 14px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+        .live-timer-badge.active { display: inline-flex; }
+        .live-timer-badge.warning { background-color: #fef2f2; color: #dc2626; border-color: #fecaca; }
+        .question-box {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: #ffffff;
+            border-radius: 13px;
+            padding: 13px 12px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 9px;
+            min-height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .options-list { display: flex; flex-direction: column; gap: 6.5px; margin-bottom: 9px; }
+        .option-btn {
+            width: 100%;
+            background-color: #ffffff;
+            border: 1.2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 7px 10px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            cursor: pointer;
+            text-align: left;
+        }
+        .option-letter {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background-color: #eff6ff;
+            color: #2563eb;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .option-text { font-size: 13.5px; font-weight: 600; color: #1e293b; }
+        .option-btn.correct { background-color: #dcfce7; border-color: #16a34a; }
+        .option-btn.correct .option-letter { background-color: #16a34a; color: #ffffff; }
+        .option-btn.wrong { background-color: #fee2e2; border-color: #dc2626; }
+        .option-btn.wrong .option-letter { background-color: #dc2626; color: #ffffff; }
+
+        .result-box { text-align: center; padding: 10px 6px; }
+        .result-trophy { font-size: 36px; color: #eab308; margin-bottom: 6px; }
+        .result-heading { font-size: 18px; font-weight: 800; color: #111827; margin-bottom: 4px; }
+        .result-stats { background-color: #f8fafc; border-radius: 12px; padding: 10px; margin: 10px 0 12px; font-size: 14px; font-weight: 700; }
+
+        .next-set-prompt-text {
+            font-size: 14px;
+            color: #334155;
+            font-weight: 700;
+            margin: 8px 0 14px;
+            line-height: 1.5;
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+            padding: 10px 12px;
+        }
+
+        .fullscreen-screen {
+            position: fixed;
+            inset: 0;
+            background-color: #f3f5f8;
+            z-index: 1200;
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .fullscreen-screen.active { display: flex; }
+        .fs-header {
+            background-color: #ffffff;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            z-index: 10;
+        }
+        .fs-header-left { display: flex; align-items: center; gap: 12px; }
+        .fs-title-wrap h3 { font-size: 17px; font-weight: 800; color: #111827; line-height: 1.15; }
+        .fs-title-wrap span { font-size: 12.5px; font-weight: 600; color: #2563eb; }
+        .fs-body { flex: 1; overflow-y: auto; padding: 16px; max-width: 720px; width: 100%; margin: 0 auto; }
+
+        .set-list { display: flex; flex-direction: column; gap: 12px; }
+        .set-item-card {
+            background-color: #ffffff;
+            border-radius: 14px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            text-align: left;
+            width: 100%;
+        }
+        .set-item-left { display: flex; align-items: center; gap: 14px; }
+        .set-badge-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .badge-book { background-color: #ecfdf5; color: #059669; }
+        .badge-pdf { background-color: #fef2f2; color: #dc2626; }
+        .set-item-info h4 { font-size: 16px; font-weight: 700; color: #1e293b; }
+        .set-item-info p { font-size: 12.5px; color: #64748b; font-weight: 500; word-break: break-all; }
+
+        .price-pill {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+            font-family: 'Poppins', 'Mukta', sans-serif;
+            flex-shrink: 0;
+        }
+        .pill-free { background-color: #dcfce7; color: #15803d; }
+        .pill-paid { background-color: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+        .pill-unlocked { background-color: #dbeafe; color: #1d4ed8; }
+
+        .qr-box {
+            background-color: #f8fafc;
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 14px;
+            padding: 12px;
+            margin: 10px 0;
+        }
+        .qr-img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            border-radius: 10px;
+            background: #ffffff;
+            padding: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin: 0 auto 6px;
+            display: block;
+        }
+        .price-highlight {
+            font-size: 18px;
+            font-weight: 800;
+            color: #dc2626;
+        }
+        .unlock-input-group {
+            display: flex;
+            gap: 6px;
+            margin: 10px 0;
+        }
+        .unlock-input {
+            flex: 1;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1.5px solid #cbd5e1;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            outline: none;
+        }
+        .unlock-input:focus { border-color: #2563eb; }
+        .unlock-submit-btn {
+            background-color: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 0 14px;
+            font-weight: 700;
+            font-size: 13.5px;
+            cursor: pointer;
+        }
+        .unlock-submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+        .error-msg {
+            color: #dc2626;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            display: none;
+        }
+
+        .qa-search {
+            width: 100%;
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            font-size: 14px;
+            margin-bottom: 14px;
+            outline: none;
+            background: #ffffff;
+        }
+        .qa-list { display: flex; flex-direction: column; gap: 10px; padding-bottom: 24px; }
+        .qa-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 13px 15px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            border-left: 4px solid #10b981;
+        }
+        .qa-q { font-size: 15.5px; font-weight: 700; color: #0f172a; margin-bottom: 5px; }
+        .qa-a {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #047857;
+            background-color: #ecfdf5;
+            padding: 6px 10px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+        .empty-book-msg {
+            background-color: #ffffff;
+            border: 1px dashed #cbd5e1;
+            border-radius: 14px;
+            padding: 20px 16px;
+            text-align: center;
+            color: #475569;
+            font-size: 14.5px;
+            font-weight: 700;
+        }
+        .pdf-viewer-wrap { flex: 1; display: flex; flex-direction: column; background-color: #1e293b; width: 100%; height: 100%; }
+        .pdf-frame { width: 100%; height: 100%; border: none; background-color: #ffffff; }
+        .pdf-download-btn {
+            background-color: #ef4444;
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <button type="button" class="back-btn" onclick="handleStepBack()">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <div class="logo-circle">DS</div>
+        <div class="brand-info">
+            <div class="brand-title">
+                डेली सेलिब्रेटी 
+                <span class="qz-badge"><span class="qz-q">Q</span><span class="qz-z">Z</span></span>
+            </div>
+            <span class="brand-tagline">सबै खबर सबैका लागि</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <div id="homeBannerAdContainer" style="clear: both; width: 100%; text-align: center; margin: 10px 0; overflow: hidden;"></div>
+
+        <div class="welcome-card">
+            <div class="welcome-text">
+                <h2>नमस्कार, तयारी सुरु गरौं!</h2>
+                <p>आफ्नो लक्ष्यअनुसार विषय छान्नुहोस् र अभ्यास गर्नुहोस्।</p>
+            </div>
+            <div class="welcome-icon">
+                <i class="fa-solid fa-book-open-reader"></i>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <div class="section-title">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>तयारीका विषयहरू</span>
+            </div>
+            <span class="subject-count">८ विषयहरू</span>
+        </div>
+
+        <div class="grid-container">
+            <button type="button" class="subject-card card-green" onclick="openSubjectModal('लोकसेवा सामान्य ज्ञान', 'loksewa')">
+                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                <div class="logo-box">
+                    <svg width="28" height="32" viewBox="0 0 36 44" fill="none"><path d="M4 3L31 19H15L33 41H4V3Z" fill="#DC143C" stroke="#003893" stroke-width="2.8" stroke-linejoin="round"/><circle cx="11" cy="14" r="2.2" fill="white"/><circle cx="12" cy="31" r="3" fill="white"/></svg>
+                </div>
+                <div class="card-title">लोकसेवा सामान्य ज्ञान</div>
+                <div class="card-subtitle">Loksewa GK तयारी</div>
+            </button>
+
+            <button type="button" class="subject-card card-blue" onclick="openSubjectModal('शिक्षक सेवा आयोग', 'tsc')">
+                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                <div class="logo-box">
+                    <svg width="32" height="32" viewBox="0 0 36 36" fill="none"><path d="M18 10C15 8 10 7.5 6 8.5V27.5C10 26.5 15 27 18 29C21 27 26 26.5 30 27.5V8.5C26 7.5 21 8 18 10Z" fill="#2563EB"/><path d="M18 10V29" stroke="#EFF6FF" stroke-width="2"/><path d="M10 13H15M10 17H15M21 13H26M21 17H26" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </div>
+                <div class="card-title">शिक्षक सेवा आयोग</div>
+                <div class="card-subtitle">TSC तयारी सेटहरू</div>
+            </button>
+
+            <button type="button" class="subject-card card-yellow" onclick="openSubjectModal('बैंकिङ तयारी', 'banking')">
+                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                <div class="logo-box">
+                    <svg width="32" height="32" viewBox="0 0 36 36" fill="none"><path d="M18 5L5 12H31L18 5Z" fill="#D97706"/><rect x="7" y="13" width="22" height="2.5" fill="#B45309"/><rect x="9" y="16.5" width="3" height="10" fill="#D97706"/><rect x="16.5" y="16.5" width="3" height="10" fill="#D97706"/><rect x="24" y="16.5" width="3" height="10" fill="#D97706"/><rect x="6" y="27.5" width="24" height="3" rx="1" fill="#B45309"/></svg>
+                </div>
+                <div class="card-title">बैंकिङ तयारी</div>
+                <div class="card-subtitle">NRB / RBB / NBL</div>
+            </button>
+
+            <button type="button" class="subject-card card-purple" onclick="openSubjectModal('नेपाल प्रहरी', 'police')">
+                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                <div class="logo-box">
+                    <svg width="32" height="32" viewBox="0 0 36 36" fill="none"><circle cx="15" cy="12" r="5" fill="#7E22CE"/><path d="M7 28C7 23.5 10.5 20 15 20C17 20 18.8 20.6 20.2 21.7" stroke="#7E22CE" stroke-width="3" stroke-linecap="round"/><path d="M25 18L30 20V25C30 28.2 27.8 30.8 25 31.8C22.2 30.8 20 28.2 20 25V20L25 18Z" fill="#9333EA"/><path d="M23.5 25L24.7 26.2L27 23.8" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="card-title">नेपाल प्रहरी</div>
+                <div class="card-subtitle">Nepal Police तयारी</div>
+            </button>
+
+            <button type="button" class="subject-card card-red" onclick="openSubjectModal('नेपाली सेना', 'army')">
+                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                <div class="logo-box">
+                    <svg width="32" height="32" viewBox="0 0 36 36" fill="none"><path d="M18 5L29 9.5V18C29 24.8 24.3 30.4 18 32C11.7 30.4 7 24.8 7 18V9.5L18 5Z" fill="#DC2626"/><path d="M18 11L19.8 15.2L24.3 15.6L20.9 18.6L21.9 23L18 20.7L14.1 23L15.1 18.6L11.7 15.6L16.2 15.2L18 11Z" fill="white"/></svg>
+                </div>
+                <div class="card-title">नेपाली सेना</div>
+                <div class="card-subtitle">Nepal Army सेवा</div>
+            </button>
+
+            <button type="button" class="subject-card card-teal" onclick="openSubjectModal('सशस्त्र प्रहरी', 'apf')">
+                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                <div class="logo-box">
+                    <svg width="32" height="32" viewBox="0 0 36 36" fill="none"><path d="M18 5L29 9.5V18C29 24.8 24.3 30.4 18 32C11.7 30.4 7 24.8 7 18V9.5L18 5Z" fill="#0F766E"/><path d="M18 9L25 12V18C25 22.5 22 26.2 18 27.5C14 26.2 11 22.5 11 18V12L18 9Z" stroke="#99F6E4" stroke-width="1.8"/><circle cx="18" cy="18" r="3" fill="white"/></svg>
+                </div>
+                <div class="card-title">सशस्त्र प्रहरी</div>
+                <div class="card-subtitle">APF परीक्षा तयारी</div>
+            </button>
+
+            <button type="button" class="subject-card card-orange" onclick="openSubjectModal('कोरियन भाषा', 'korean')">
+                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                <div class="logo-box">
+                    <svg width="32" height="22" viewBox="0 0 36 24" fill="none"><rect width="36" height="24" rx="3" fill="white" stroke="#e2e8f0" stroke-width="1"/><circle cx="18" cy="12" r="5.5" fill="#CD2E3A"/><path d="M12.5 12C12.5 15.0376 14.9624 17.5 18 17.5C21.0376 17.5 23.5 15.0376 23.5 12C23.5 13.5 22 14.5 20.5 14.5C18.5 14.5 18 12 18 12C18 12 17.5 9.5 15.5 9.5C14 9.5 12.5 10.5 12.5 12Z" fill="#0047A0"/><path d="M6.5 6L9 4M7.5 7L10 5M8.5 8L11 6" stroke="#1e293b" stroke-width="1.3"/><path d="M27 4L29.5 6M26 5L28.5 7M25 6L27.5 8" stroke="#1e293b" stroke-width="1.3"/><path d="M6.5 18L9 20M7.5 17L10 19M8.5 16L11 18" stroke="#1e293b" stroke-width="1.3"/><path d="M27 20L29.5 18M26 19L28.5 17M25 18L27.5 16" stroke="#1e293b" stroke-width="1.3"/></svg>
+                </div>
+                <div class="card-title">कोरियन भाषा</div>
+                <div class="card-subtitle">EPS Topik प्रश्नहरू</div>
+            </button>
+
+            <button type="button" class="subject-card card-rose" onclick="openSubjectModal('जापानी भाषा', 'japanese')">
+                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                <div class="logo-box">
+                    <svg width="32" height="22" viewBox="0 0 36 24" fill="none"><rect width="36" height="24" rx="3" fill="white" stroke="#e2e8f0" stroke-width="1"/><circle cx="18" cy="12" r="5.8" fill="#BC002D"/></svg>
+                </div>
+                <div class="card-title">जापानी भाषा</div>
+                <div class="card-subtitle">JLPT / NAT टेस्ट</div>
+            </button>
+        </div>
+    </div>
+
+    <!-- 1. Mode Selection Popup -->
+    <div class="modal-overlay" id="subjectModal" onclick="closeOnBackdrop(event, 'subjectModal')">
+        <div class="modal-card">
+            <h2 class="modal-title" id="modalSubjectTitle">लोकसेवा सामान्य ज्ञान</h2>
+            <p class="modal-subtitle">तलबाट आफ्नो अभ्यास विधि छान्नुहोस्।</p>
+
+            <button type="button" class="mode-btn btn-blue" onclick="startQuiz('test')">
+                <i class="fa-regular fa-pen-to-square"></i>
+                <span>Test Quiz</span>
+            </button>
+
+            <button type="button" class="mode-btn btn-blue" onclick="startQuiz('live')">
+                <i class="fa-solid fa-stopwatch"></i>
+                <span>Live Quiz (25s)</span>
+            </button>
+
+            <button type="button" class="mode-btn btn-green" onclick="openFullScreenSets('book')">
+                <i class="fa-solid fa-book"></i>
+                <span>Reading Book</span>
+            </button>
+
+            <button type="button" class="mode-btn btn-pdf" onclick="openFullScreenSets('pdf')">
+                <i class="fa-solid fa-file-pdf"></i>
+                <span>PDF Notes</span>
+            </button>
+
+            <button type="button" class="mode-btn btn-close" onclick="closeSubjectModal()">
+                बन्द गर्नुहोस्
+            </button>
+
+            <div class="follow-section">
+                <p class="follow-text">हामीलाई फलो गर्नुहोस्</p>
+                <div class="social-row">
+                    <a href="https://facebook.com" target="_blank" class="social-btn social-fb"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://whatsapp.com" target="_blank" class="social-btn social-wa"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://tiktok.com" target="_blank" class="social-btn social-tt"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Quiz Modal -->
+    <div class="modal-overlay" id="quizModal">
+        <div class="quiz-card">
+            <div class="quiz-header">
+                <button type="button" class="quiz-step-back-btn" title="अघिल्लो चरण" onclick="backToSubjectFromQuiz()">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <div class="quiz-header-center">
+                    <div class="quiz-mode-title" id="quizModeTitle">TEST QUIZ (Set 1)</div>
+                    <div class="quiz-subject-name" id="quizSubjectName">लोकसेवा सामान्य ज्ञान</div>
+                </div>
+                <span style="width:30px;"></span>
+            </div>
+
+            <div class="score-social-bar">
+                <div class="score-correct">सही: <span id="correctCount">०</span></div>
+                <div class="social-row" style="gap: 6px;">
+                    <a href="https://facebook.com" target="_blank" class="social-btn social-fb" style="width:26px; height:26px; font-size:11px;"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://whatsapp.com" target="_blank" class="social-btn social-wa" style="width:26px; height:26px; font-size:12px;"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://tiktok.com" target="_blank" class="social-btn social-tt" style="width:26px; height:26px; font-size:11px;"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+                <div class="score-wrong">गलत: <span id="wrongCount">०</span></div>
+            </div>
+
+            <div id="quizBannerAdContainer"></div>
+
+            <div id="quizPlayArea">
+                <div class="question-meta">
+                    <div class="question-counter" id="questionCounter">प्रश्न: 1 / 50</div>
+                    <div class="live-timer-badge" id="liveTimerBadge">
+                        <i class="fa-solid fa-clock"></i>
+                        <span id="timerText">25s</span>
+                    </div>
+                </div>
+                <div class="question-box" id="questionText"></div>
+                <div class="options-list" id="optionsContainer"></div>
+            </div>
+
+            <div id="quizResultArea" class="result-box" style="display: none;">
+                <div class="result-trophy"><i class="fa-solid fa-trophy"></i></div>
+                <div class="result-heading">क्विज पूरा भयो!</div>
+                <p style="color:#64748b; font-size:12.5px;" id="resultSubjectSub"></p>
+                <div class="result-stats">
+                    <div>जम्मा प्रश्न: <span id="resTotal">50</span></div>
+                    <div style="color:#16a34a;">सही उत्तर: <span id="resCorrect">0</span></div>
+                    <div style="color:#dc2626;">गलत उत्तर: <span id="resWrong">0</span></div>
+                </div>
+                <button type="button" class="mode-btn btn-blue" onclick="restartCurrentQuiz()">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>यही सेट फेरि खेल्नुहोस्</span>
+                </button>
+                <button type="button" class="mode-btn btn-green" onclick="openNextSetPopup()">
+                    <i class="fa-solid fa-forward-step"></i>
+                    <span>अर्को सेट खेल्नुहोस्</span>
+                </button>
+            </div>
+
+            <button type="button" class="mode-btn btn-close" onclick="backToSubjectFromQuiz()">
+                बन्द गर्नुहोस्
+            </button>
+        </div>
+    </div>
+
+    <!-- Next Set Confirmation Popup -->
+    <div class="modal-overlay" id="nextSetModal" style="z-index: 1350;">
+        <div class="modal-card">
+            <h2 class="modal-title" id="nextSetModalTitle">अर्को सेट (Set 2)</h2>
+            <p class="next-set-prompt-text" id="nextSetPromptMessage">
+                अर्को सेट खेल्ने भए OK गर्नुस्। (Set 2 - ५० प्रश्न)
+            </p>
+            <button type="button" class="mode-btn btn-blue" onclick="confirmNextSet()">
+                <i class="fa-solid fa-check"></i>
+                <span>OK</span>
+            </button>
+            <button type="button" class="mode-btn btn-close" onclick="closeNextSetModal()">
+                रद्द गर्नुहोस्
+            </button>
+        </div>
+    </div>
+
+    <!-- 3. FULL SCREEN: Set List View -->
+    <div class="fullscreen-screen" id="fsSetsScreen">
+        <div class="fs-header">
+            <div class="fs-header-left">
+                <button type="button" class="back-btn" onclick="closeFullScreenSets()">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <div class="fs-title-wrap">
+                    <h3 id="fsSetsHeading">Reading Book Sets</h3>
+                    <span id="fsSetsSubject">लोकसेवा सामान्य ज्ञान</span>
+                </div>
+            </div>
+        </div>
+        <div class="fs-body">
+            <div class="set-list" id="fsSetsContainer"></div>
+        </div>
+    </div>
+
+    <!-- 4. FULL SCREEN: Reading Book Reader View -->
+    <div class="fullscreen-screen" id="fsReaderScreen">
+        <div class="fs-header">
+            <div class="fs-header-left">
+                <button type="button" class="back-btn" onclick="closeFullScreenReader()">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <div class="fs-title-wrap">
+                    <h3 id="fsReaderHeading">Set 1 (प्रश्नोत्तर)</h3>
+                    <span id="fsReaderSubject">लोकसेवा सामान्य ज्ञान</span>
+                </div>
+            </div>
+        </div>
+        <div class="fs-body">
+            <input type="text" id="qaSearchInput" class="qa-search" placeholder="प्रश्न वा उत्तर खोज्नुहोस्..." onkeyup="filterQA()">
+            <div class="qa-list" id="qaListContainer"></div>
+        </div>
+    </div>
+
+    <!-- 4.5 CONFIRM PURCHASE MODAL BEFORE SHOWING QR (PDF Buy भाग - जस्ताको तस्तै) -->
+    <div class="modal-overlay" id="pdfConfirmModal" style="z-index: 1290;">
+        <div class="modal-card">
+            <h2 class="modal-title">पुष्टि गर्नुहोस्</h2>
+            <p class="modal-subtitle" id="confirmPdfDetails">यो किन्ने भए OK गर्नुहोस्।</p>
+            <button type="button" class="mode-btn btn-blue" id="confirmPdfOkBtn">
+                <i class="fa-solid fa-check"></i>
+                <span>OK</span>
+            </button>
+            <button type="button" class="mode-btn btn-close" onclick="closePdfConfirmModal()">
+                रद्द गर्नुहोस्
+            </button>
+        </div>
+    </div>
+
+    <!-- 5. PAYMENT & UNLOCK MODAL FOR PAID PDF (PDF Buy भाग - जस्ताको तस्तै) -->
+    <div class="modal-overlay" id="pdfPaymentModal" style="z-index: 1300;">
+        <div class="modal-card">
+            <h2 class="modal-title" id="payPdfTitle">PDF किन्नुहोस्</h2>
+            <p class="modal-subtitle">यो प्रिमियम PDF खोल्न तलको QR मार्फत भुक्तानी गर्नुहोस्:</p>
+
+            <div class="qr-box">
+                <div class="price-highlight" id="payPdfPrice">मूल्य: रु. ५०</div>
+                <img id="payQrImage" class="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=eSewa-Payment-DailyCelebrityQZ" alt="Payment QR">
+                <p style="font-size: 11.5px; color: #475569; font-weight: 600;">
+                    eSewa / Khalti / Mobile Banking बाट स्क्यान गर्नुहोस्
+                </p>
+            </div>
+
+            <a href="#" id="whatsappReceiptBtn" target="_blank" class="mode-btn btn-esewa">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>भुक्तानी स्क्रिनसट पठाउनुहोस्</span>
+            </a>
+
+            <p style="font-size: 12px; color: #475569; margin-top: 8px; font-weight: 600;">
+                कोड प्राप्त भएपछि यहाँ हालेर Unlock गर्नुहोस्:
+            </p>
+            <div class="unlock-input-group">
+                <input type="text" id="unlockCodeInput" class="unlock-input" placeholder="कोड हाल्नुहोस्">
+                <button type="button" id="unlockSubmitBtn" class="unlock-submit-btn" onclick="verifyUnlockCode()">Unlock</button>
+            </div>
+            <div id="unlockErrorMsg" class="error-msg">गलत कोड! कृपया सही कोड हाल्नुहोस्।</div>
+
+            <button type="button" class="mode-btn btn-close" onclick="closePaymentModal()">
+                बन्द गर्नुहोस्
+            </button>
+        </div>
+    </div>
+
+    <!-- 6. FULL SCREEN: PDF Viewer Screen -->
+    <div class="fullscreen-screen" id="fsPdfViewerScreen">
+        <div class="fs-header">
+            <div class="fs-header-left">
+                <button type="button" class="back-btn" onclick="closeFullScreenPdf()">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <div class="fs-title-wrap">
+                    <h3 id="fsPdfHeading">PDF 1</h3>
+                    <span id="fsPdfSubject">लोकसेवा सामान्य ज्ञान</span>
+                </div>
+            </div>
+            <a href="#" id="fsPdfDownloadBtn" target="_blank" download class="pdf-download-btn">
+                <i class="fa-solid fa-download"></i> Download
+            </a>
+        </div>
+        <div class="pdf-viewer-wrap">
+            <iframe id="fsPdfFrame" class="pdf-frame" src=""></iframe>
+        </div>
+    </div>
+
+    <!-- ================= FIREBASE INITIALIZATION & FIRESTORE BRIDGE ================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            getDocs,
+            setDoc,
+            runTransaction,
+            collection,
+            query,
+            where,
+            addDoc,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyC6AjQWvGc-qDsjbIRC2vlrSjM0QCU19Oc",
+            authDomain: "dailyselibreti.firebaseapp.com",
+            projectId: "dailyselibreti",
+            storageBucket: "dailyselibreti.firebasestorage.app",
+            messagingSenderId: "35719471806",
+            appId: "1:35719471806:web:cd19b8fc6eeb16701634ef"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        function getTodayDateKey() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, "0");
+            const d = String(now.getDate()).padStart(2, "0");
+            return `${y}-${m}-${d}`;
+        }
+
+        function getOrCreateDeviceUserId() {
+            const key = "dc_qz_user_id_v1";
+            let uid = localStorage.getItem(key);
+            if (!uid) {
+                uid = "u_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+                localStorage.setItem(key, uid);
+            }
+            return uid;
+        }
+
+        // दिनभरि खेले पनि १ चोटि मात्र right गनिने (local + Firestore transaction)
+        async function claimDailySingleRight(subjectKey, mode, setNumber) {
+            const today = getTodayDateKey();
+            const localKey = `dc_daily_right_${today}`;
+            if (localStorage.getItem(localKey) === "1") {
+                return { counted: false, alreadyClaimedToday: true };
+            }
+
+            const uid = getOrCreateDeviceUserId();
+            const docRef = doc(db, "dailyQuizRights", `${uid}_${today}`);
+
+            try {
+                const txResult = await runTransaction(db, async (tx) => {
+                    const snap = await tx.get(docRef);
+                    const data = snap.exists() ? snap.data() : {};
+                    if (Number(data.rightCount || 0) >= 1) {
+                        return { counted: false, alreadyClaimedToday: true };
+                    }
+                    tx.set(docRef, {
+                        userId: uid,
+                        date: today,
+                        rightCount: 1,
+                        subjectKey: subjectKey || "",
+                        mode: mode || "",
+                        setNumber: Number(setNumber || 1),
+                        claimedAt: serverTimestamp()
+                    }, { merge: true });
+                    return { counted: true, alreadyClaimedToday: true };
+                });
+
+                if (txResult.alreadyClaimedToday) {
+                    localStorage.setItem(localKey, "1");
+                }
+                return txResult;
+            } catch (err) {
+                if (localStorage.getItem(localKey) === "1") {
+                    return { counted: false, alreadyClaimedToday: true };
+                }
+                localStorage.setItem(localKey, "1");
+                return { counted: true, alreadyClaimedToday: true };
+            }
+        }
+
+        function hasAlreadyClaimedDailyRightLocal() {
+            return localStorage.getItem(`dc_daily_right_${getTodayDateKey()}`) === "1";
+        }
+
+        // Admin Cache Button ले signal नबदलेसम्म localStorage बाटै चलाउने र बदलूँदा मात्र नयाँ प्रश्न तान्ने
+        async function loadQuizQuestionsControlledByAdminCache(subjectKey, quizType = "testQuestions") {
+            const cacheKey = `dc_quiz_cache_v1_${subjectKey}_${quizType}`;
+            let cached = null;
+            try {
+                const raw = localStorage.getItem(cacheKey);
+                if (raw) cached = JSON.parse(raw);
+            } catch (_) {}
+
+            let activeSignal = 0;
+            try {
+                const sigSnap = await getDoc(doc(db, "siteSettings", "quizCacheControl"));
+                if (sigSnap.exists()) {
+                    const d = sigSnap.data() || {};
+                    activeSignal = Math.max(Number(d.allSignal || 0), Number(d.subjects?.[subjectKey] || 0));
+                }
+            } catch (_) {
+                activeSignal = Number(cached?.cacheSignal || 0);
+            }
+
+            if (
+                cached &&
+                Array.isArray(cached.questions) &&
+                cached.questions.length > 0 &&
+                Number(cached.cacheSignal || 0) === activeSignal
+            ) {
+                return cached.questions;
+            }
+
+            const qDocSnap = await getDoc(doc(db, "questionBank", subjectKey));
+            let questions = [];
+            if (qDocSnap.exists()) {
+                const data = qDocSnap.data() || {};
+                if (Array.isArray(data[quizType]) && data[quizType].length > 0) {
+                    questions = data[quizType];
+                } else if (Array.isArray(data.liveQuestions) && data.liveQuestions.length > 0) {
+                    questions = data.liveQuestions;
+                } else if (Array.isArray(data.questions) && data.questions.length > 0) {
+                    questions = data.questions;
+                } else if (Array.isArray(data.testQuestions) && data.testQuestions.length > 0) {
+                    questions = data.testQuestions;
+                }
+            }
+
+            localStorage.setItem(cacheKey, JSON.stringify({
+                cacheSignal: activeSignal,
+                updatedAt: Date.now(),
+                questions
+            }));
+
+            return questions;
+        }
+
+        function normalizeCode(val) {
+            return String(val || "").replace(/\s+/g, "").trim().toUpperCase();
+        }
+
+        function generateNextPdfCode() {
+            const num = Math.floor(1000 + Math.random() * 9000);
+            return "DS-" + num;
+        }
+
+        async function recordPdfPurchaseIntent(pdfObj, subjectTitle) {
+            if (!pdfObj) return null;
+            try {
+                const ref = await addDoc(collection(db, "pdfPurchaseRequests"), {
+                    pdfId: pdfObj.id || "",
+                    title: pdfObj.title || "",
+                    subjectKey: pdfObj.subjectKey || "",
+                    subjectTitle: subjectTitle || "",
+                    price: Number(pdfObj.price || 0),
+                    currentCode: normalizeCode(pdfObj.unlockCode || ""),
+                    status: "ok_clicked",
+                    deviceInfo: navigator.userAgent || "",
+                    requestedAt: serverTimestamp()
+                });
+                return ref.id;
+            } catch (err) {
+                return null;
+            }
+        }
+
+        async function verifyAndRotatePdfCode(pdfObj, enteredCode) {
+            const cleanEntered = normalizeCode(enteredCode);
+            if (!cleanEntered || !pdfObj) return { ok: false, codeVersion: Number(pdfObj?.codeVersion || 1) };
+
+            const pdfId = pdfObj.id;
+            const validCodes = new Set();
+            let currentVersion = Number(pdfObj.codeVersion || 1);
+            let currentUnlockCount = Number(pdfObj.unlockCount || 0);
+
+            if (pdfObj.unlockCode) validCodes.add(normalizeCode(pdfObj.unlockCode));
+
+            if (pdfId) {
+                try {
+                    const pSnap = await getDoc(doc(db, "pdfNotes", pdfId));
+                    if (pSnap.exists()) {
+                        const pData = pSnap.data() || {};
+                        if (pData.unlockCode) validCodes.add(normalizeCode(pData.unlockCode));
+                        if (pData.codeVersion != null) currentVersion = Math.max(currentVersion, Number(pData.codeVersion) || 1);
+                        if (pData.unlockCount != null) currentUnlockCount = Math.max(currentUnlockCount, Number(pData.unlockCount) || 0);
+                    }
+                } catch (e) {}
+
+                try {
+                    const cSnap = await getDoc(doc(db, "pdfCodes", pdfId));
+                    if (cSnap.exists()) {
+                        const cData = cSnap.data() || {};
+                        if (cData.activeCode) validCodes.add(normalizeCode(cData.activeCode));
+                        if (cData.codeVersion != null) currentVersion = Math.max(currentVersion, Number(cData.codeVersion) || 1);
+                        if (cData.unlockCount != null) currentUnlockCount = Math.max(currentUnlockCount, Number(cData.unlockCount) || 0);
+                    }
+                } catch (e) {}
+            }
+
+            if (!validCodes.has(cleanEntered)) {
+                return { ok: false, codeVersion: currentVersion };
+            }
+
+            let nextCode = generateNextPdfCode();
+            if (nextCode === cleanEntered) {
+                nextCode = generateNextPdfCode();
+            }
+            const nextVersion = currentVersion + 1;
+            const nextUnlockCount = currentUnlockCount + 1;
+
+            if (pdfId) {
+                try {
+                    await setDoc(doc(db, "pdfNotes", pdfId), {
+                        unlockCode: nextCode,
+                        previousCode: cleanEntered,
+                        codeVersion: nextVersion,
+                        unlockCount: nextUnlockCount,
+                        lastUnlockedAt: serverTimestamp(),
+                        updatedAt: serverTimestamp()
+                    }, { merge: true });
+                } catch (e) {}
+
+                try {
+                    await setDoc(doc(db, "pdfCodes", pdfId), {
+                        pdfId,
+                        title: pdfObj.title || "",
+                        subjectKey: pdfObj.subjectKey || "",
+                        activeCode: nextCode,
+                        previousCode: cleanEntered,
+                        codeVersion: nextVersion,
+                        unlockCount: nextUnlockCount,
+                        lastUnlockedAt: serverTimestamp(),
+                        updatedAt: serverTimestamp()
+                    }, { merge: true });
+                } catch (e) {}
+            }
+
+            pdfObj.unlockCode = nextCode;
+            pdfObj.previousCode = cleanEntered;
+            pdfObj.codeVersion = nextVersion;
+            pdfObj.unlockCount = nextUnlockCount;
+            return { ok: true, codeVersion: nextVersion };
+        }
+
+        async function syncSubjectDataFromFirestore(subjectKey, quizMode = "test") {
+            let bookPayloadFromSubjectDoc = null;
+            const quizType = quizMode === "live" ? "liveQuestions" : "testQuestions";
+
+            try {
+                const rawList = await loadQuizQuestionsControlledByAdminCache(subjectKey, quizType);
+                if (typeof window.setFirestoreQuestions === "function") {
+                    window.setFirestoreQuestions(subjectKey, rawList);
+                }
+
+                const qDocSnap = await getDoc(doc(db, "questionBank", subjectKey));
+                if (qDocSnap.exists()) {
+                    const data = qDocSnap.data() || {};
+                    if (Array.isArray(data.readingBook) && data.readingBook.length > 0) {
+                        bookPayloadFromSubjectDoc = { bookQuestions: data.readingBook };
+                    }
+                }
+            } catch (err) {
+                if (typeof window.setFirestoreQuestions === "function") {
+                    window.setFirestoreQuestions(subjectKey, []);
+                }
+            }
+
+            try {
+                const bookDocSnap = await getDoc(doc(db, "readingBook", subjectKey));
+                if (bookDocSnap.exists() && typeof window.setFirestoreReadingBook === "function") {
+                    window.setFirestoreReadingBook(subjectKey, bookDocSnap.data());
+                } else if (typeof window.setFirestoreReadingBook === "function") {
+                    window.setFirestoreReadingBook(subjectKey, bookPayloadFromSubjectDoc);
+                }
+            } catch (err) {
+                if (typeof window.setFirestoreReadingBook === "function") {
+                    window.setFirestoreReadingBook(subjectKey, bookPayloadFromSubjectDoc);
+                }
+            }
+
+            try {
+                const collectedPdfs = [];
+                const seenIds = new Set();
+
+                const qSnap = await getDocs(query(collection(db, "pdfNotes"), where("subjectKey", "==", subjectKey)));
+                qSnap.forEach(d => {
+                    const item = d.data() || {};
+                    if (item.title && item.url) {
+                        const pdfId = d.id;
+                        seenIds.add(pdfId);
+                        collectedPdfs.push({
+                            id: pdfId,
+                            subjectKey: item.subjectKey || subjectKey,
+                            title: String(item.title).trim(),
+                            subtitle: String(item.subtitle || (item.access === "paid" ? "प्रिमियम PDF नोट" : "निःशुल्क PDF नोट")).trim(),
+                            price: item.access === "free" ? 0 : Number(item.price || 0),
+                            access: item.access || (Number(item.price || 0) > 0 ? "paid" : "free"),
+                            unlockCode: normalizeCode(item.unlockCode),
+                            codeVersion: Number(item.codeVersion || 1),
+                            unlockCount: Number(item.unlockCount || 0),
+                            url: String(item.url).trim()
+                        });
+                    }
+                });
+
+                const legacyDocSnap = await getDoc(doc(db, "pdfNotes", subjectKey));
+                if (legacyDocSnap.exists()) {
+                    const lData = legacyDocSnap.data() || {};
+                    if (Array.isArray(lData.pdfs)) {
+                        lData.pdfs.forEach((p, idx) => {
+                            const pid = p.id || `${subjectKey}_pdf_${idx + 1}`;
+                            if (!seenIds.has(pid) && p.title && p.url) {
+                                seenIds.add(pid);
+                                collectedPdfs.push({
+                                    id: pid,
+                                    subjectKey,
+                                    title: p.title,
+                                    subtitle: p.subtitle || "",
+                                    price: Number(p.price || 0),
+                                    access: p.access || (Number(p.price || 0) > 0 ? "paid" : "free"),
+                                    unlockCode: normalizeCode(p.unlockCode),
+                                    codeVersion: Number(p.codeVersion || 1),
+                                    unlockCount: Number(p.unlockCount || 0),
+                                    url: p.url
+                                });
+                            }
+                        });
+                    }
+                }
+
+                if (typeof window.setFirestorePdfs === "function") {
+                    window.setFirestorePdfs(subjectKey, collectedPdfs);
+                }
+            } catch (err) {}
+        }
+
+        async function saveQuizResultToFirestore(payload) {
+            try {
+                await addDoc(collection(db, "quizResults"), {
+                    ...payload,
+                    userId: getOrCreateDeviceUserId(),
+                    date: getTodayDateKey(),
+                    createdAt: serverTimestamp()
+                });
+            } catch (err) {}
+        }
+
+        window.dsFirebase = {
+            app,
+            db,
+            syncSubjectDataFromFirestore,
+            saveQuizResultToFirestore,
+            verifyAndRotatePdfCode,
+            recordPdfPurchaseIntent,
+            claimDailySingleRight,
+            hasAlreadyClaimedDailyRightLocal
+        };
+
+        syncSubjectDataFromFirestore("loksewa", "test");
+    </script>
+
+    <script>
+        const HOME_AD_KEY = '18b9f026b005828f47bdf40372a3c014';
+
+        const QUIZ_AD_INTERVAL = 4;
+        const QUIZ_AD_KEYS = [
+            '18b9f026b005828f47bdf40372a3c014'
+        ];
+        let lastQuizAdBlock = null;
+
+        function createAdIframeElement(adKey) {
+            const iframe = document.createElement('iframe');
+            iframe.width = '320';
+            iframe.height = '50';
+            iframe.frameBorder = '0';
+            iframe.scrolling = 'no';
+            iframe.style.cssText = 'border:none; max-width:100%; display:block; margin:0 auto;';
+            iframe.srcdoc =
+                '<style>body{margin:0;padding:0;display:flex;justify-content:center;background:transparent;}</style>' +
+                '<script>atOptions={key:"' + adKey + '",format:"iframe",height:50,width:320,params:{}};<\/script>' +
+                '<script src="https://www.highrevenueformat.com/' + adKey + '/invoke.js"><\/script>';
+            return iframe;
+        }
+
+        function renderHomeBannerAd() {
+            const container = document.getElementById('homeBannerAdContainer');
+            if (!container) return;
+            container.innerHTML = '';
+            container.appendChild(createAdIframeElement(HOME_AD_KEY));
+        }
+
+        function resetQuizBannerAd() {
+            lastQuizAdBlock = null;
+            const container = document.getElementById('quizBannerAdContainer');
+            if (container) container.innerHTML = '';
+        }
+
+        function updateQuizBannerAd(questionIndex = 0, force = false) {
+            const container = document.getElementById('quizBannerAdContainer');
+            if (!container) return;
+
+            const blockIndex = Math.floor(Math.max(0, questionIndex) / QUIZ_AD_INTERVAL);
+            if (!force && lastQuizAdBlock === blockIndex && container.childElementCount > 0) {
+                return;
+            }
+
+            lastQuizAdBlock = blockIndex;
+            const adKey = QUIZ_AD_KEYS[blockIndex % QUIZ_AD_KEYS.length];
+
+            const wrap = document.createElement('div');
+            wrap.style.cssText = 'clear: both; width: 100%; text-align: center; margin: 8px 0; overflow: hidden;';
+            wrap.appendChild(createAdIframeElement(adKey));
+
+            container.innerHTML = '';
+            container.appendChild(wrap);
+        }
+
+        renderHomeBannerAd();
+
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function ensureAudio() {
+            if (!audioCtx) audioCtx = new AudioCtx();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function playTickSound(isUrgent = false) {
+            try {
+                ensureAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = isUrgent ? 'triangle' : 'sine';
+                osc.frequency.setValueAtTime(isUrgent ? 950 : 720, audioCtx.currentTime);
+                gain.gain.setValueAtTime(isUrgent ? 0.14 : 0.06, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.08);
+            } catch (e) {}
+        }
+
+        function playCorrectSound() {
+            try {
+                ensureAudio();
+                const now = audioCtx.currentTime;
+                [523.25, 659.25, 783.99].forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                    gain.gain.setValueAtTime(0.18, now + idx * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.28);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + idx * 0.08);
+                    osc.stop(now + idx * 0.08 + 0.28);
+                });
+            } catch (e) {}
+        }
+
+        function playWrongSound() {
+            try {
+                ensureAudio();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, now);
+                osc.frequency.linearRampToValueAtTime(135, now + 0.35);
+                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.38);
+            } catch (e) {}
+        }
+
+        const QUESTIONS_PER_SET = 50;
+        const firestoreQuestionBank = {};
+
+        function normalizeFirestoreQuestion(item) {
+            if (!item || typeof item !== 'object') return null;
+            const qText = (typeof item.question === 'string' && item.question.trim())
+                ? item.question.trim()
+                : ((typeof item.q === 'string' && item.q.trim()) ? item.q.trim() : '');
+
+            let opts = [];
+            if (Array.isArray(item.options)) {
+                opts = item.options.filter(o => o !== null && o !== undefined).map(o => String(o));
+            } else if (item.options && typeof item.options === 'object') {
+                opts = Object.keys(item.options)
+                    .sort((a, b) => Number(a) - Number(b))
+                    .map(k => String(item.options[k]));
+            }
+
+            if (!qText || opts.length === 0) return null;
+
+            const rawAns = (typeof item.answer === 'number')
+                ? item.answer
+                : ((typeof item.ans === 'number') ? item.ans : Number(item.answer ?? item.ans ?? 0));
+            const validAns = (!Number.isNaN(rawAns) && rawAns >= 0 && rawAns < opts.length) ? rawAns : 0;
+
+            return {
+                q: qText,
+                options: opts,
+                ans: validAns,
+                explanation: typeof item.explanation === 'string' ? item.explanation : ''
+            };
+        }
+
+        window.setFirestoreQuestions = function (subjectKey, cloudQuestions) {
+            if (Array.isArray(cloudQuestions) && cloudQuestions.length > 0) {
+                firestoreQuestionBank[subjectKey] = cloudQuestions
+                    .map(normalizeFirestoreQuestion)
+                    .filter(Boolean);
+            } else {
+                firestoreQuestionBank[subjectKey] = [];
+            }
+        };
+
+        window.mergeFirestoreQuestions = function (subjectKey, cloudQuestions) {
+            window.setFirestoreQuestions(subjectKey, cloudQuestions);
+        };
+
+        function getSubjectQuestionPool(subjectKey) {
+            const list = firestoreQuestionBank[subjectKey];
+            return Array.isArray(list) ? list : [];
+        }
+
+        const subjectPlayedQuestionTexts = {};
+
+        function getQuizSetQuestions(subjectKey, setNumber) {
+            const basePool = getSubjectQuestionPool(subjectKey);
+            if (!basePool.length) {
+                return [];
+            }
+
+            if (!subjectPlayedQuestionTexts[subjectKey]) {
+                subjectPlayedQuestionTexts[subjectKey] = new Set();
+            }
+            const playedSet = subjectPlayedQuestionTexts[subjectKey];
+
+            const unplayedPool = basePool.filter(item => item && item.q && !playedSet.has(item.q));
+            const setQuestions = [];
+
+            for (let i = 0; i < unplayedPool.length && setQuestions.length < QUESTIONS_PER_SET; i++) {
+                const chosen = unplayedPool[i];
+                if (!Array.isArray(chosen.options) || !chosen.options.length) continue;
+                playedSet.add(chosen.q);
+                const validAns = (typeof chosen.ans === 'number' && chosen.ans >= 0 && chosen.ans < chosen.options.length) ? chosen.ans : 0;
+                setQuestions.push({
+                    q: chosen.q,
+                    options: [...chosen.options],
+                    ans: validAns
+                });
+            }
+
+            if (setQuestions.length === 0) {
+                playedSet.clear();
+                const offset = ((setNumber - 1) * 3) % basePool.length;
+                let idx = 0;
+                let attempts = 0;
+
+                while (setQuestions.length < QUESTIONS_PER_SET && attempts < basePool.length * 2) {
+                    const source = basePool[(idx + offset) % basePool.length];
+                    if (source && source.q && Array.isArray(source.options) && source.options.length) {
+                        const validAns = (typeof source.ans === 'number' && source.ans >= 0 && source.ans < source.options.length) ? source.ans : 0;
+                        playedSet.add(source.q);
+                        setQuestions.push({
+                            q: source.q,
+                            options: [...source.options],
+                            ans: validAns
+                        });
+                    }
+                    idx++;
+                    attempts++;
+                }
+            }
+
+            return setQuestions;
+        }
+
+        const firestoreReadingBookBank = {};
+
+        function normalizeBookQAItem(raw) {
+            if (!raw || typeof raw !== 'object') return null;
+            const qText = (typeof raw.question === 'string' && raw.question.trim())
+                ? raw.question.trim()
+                : ((typeof raw.q === 'string' && raw.q.trim()) ? raw.q.trim() : '');
+            const aText = (typeof raw.answer === 'string' && raw.answer.trim())
+                ? raw.answer.trim()
+                : ((typeof raw.a === 'string' && raw.a.trim()) ? raw.a.trim() : '');
+
+            if (!qText || !aText) return null;
+            return { q: qText, a: aText };
+        }
+
+        window.setFirestoreReadingBook = function (subjectKey, docData) {
+            if (!docData || typeof docData !== 'object') {
+                firestoreReadingBookBank[subjectKey] = [];
+                return;
+            }
+
+            if (Array.isArray(docData.sets) && docData.sets.length > 0) {
+                const normalizedSets = docData.sets
+                    .map((s, index) => {
+                        if (!s || typeof s !== 'object') return null;
+                        const rawItems = Array.isArray(s.items)
+                            ? s.items
+                            : (Array.isArray(s.questions) ? s.questions : []);
+                        const cleanItems = rawItems.map(normalizeBookQAItem).filter(Boolean);
+                        if (!cleanItems.length) return null;
+                        return {
+                            setName: (typeof s.setName === 'string' && s.setName.trim()) ? s.setName.trim() : `Set ${index + 1}`,
+                            subtitle: (typeof s.subtitle === 'string' && s.subtitle.trim()) ? s.subtitle.trim() : `${toNepaliNum(cleanItems.length)} प्रश्नोत्तर`,
+                            items: cleanItems
+                        };
+                    })
+                    .filter(Boolean);
+
+                firestoreReadingBookBank[subjectKey] = normalizedSets;
+                return;
+            }
+
+            const rawQuestions = Array.isArray(docData.bookQuestions)
+                ? docData.bookQuestions
+                : (Array.isArray(docData.items) ? docData.items : []);
+            const cleanItems = rawQuestions.map(normalizeBookQAItem).filter(Boolean);
+
+            if (cleanItems.length > 0) {
+                const sets = [];
+                for (let i = 0; i < cleanItems.length; i += 50) {
+                    const chunk = cleanItems.slice(i, i + 50);
+                    const setIdx = Math.floor(i / 50) + 1;
+                    sets.push({
+                        setName: `Set ${setIdx}`,
+                        subtitle: `${toNepaliNum(chunk.length)} प्रश्नोत्तर`,
+                        items: chunk
+                    });
+                }
+                firestoreReadingBookBank[subjectKey] = sets;
+            } else {
+                firestoreReadingBookBank[subjectKey] = [];
+            }
+        };
+
+        function getSubjectBookSets(subjectKey) {
+            const sets = firestoreReadingBookBank[subjectKey];
+            return Array.isArray(sets) ? sets : [];
+        }
+
+        const ADMIN_WHATSAPP = "9779800000000";
+        const firestorePdfBank = {};
+
+        window.setFirestorePdfs = function (subjectKey, cloudPdfs) {
+            firestorePdfBank[subjectKey] = Array.isArray(cloudPdfs) ? cloudPdfs : [];
+        };
+
+        window.mergeFirestorePdfs = function (subjectKey, cloudPdfs) {
+            window.setFirestorePdfs(subjectKey, cloudPdfs);
+        };
+
+        function getSubjectPdfs(subjectKey) {
+            return Array.isArray(firestorePdfBank[subjectKey]) ? firestorePdfBank[subjectKey] : [];
+        }
+
+        const subjectModal = document.getElementById('subjectModal');
+        const quizModal = document.getElementById('quizModal');
+        const nextSetModal = document.getElementById('nextSetModal');
+        const pdfConfirmModal = document.getElementById('pdfConfirmModal');
+        const modalSubjectTitle = document.getElementById('modalSubjectTitle');
+
+        let currentSubjectKey = 'loksewa';
+        let currentSubjectTitle = 'लोकसेवा सामान्य ज्ञान';
+        let currentQuizMode = 'test';
+        let currentSetNumber = 1;
+        let currentQuestions = [];
+        let currentQIndex = 0;
+        let correctScore = 0;
+        let wrongScore = 0;
+        let timerInterval = null;
+        let timeLeft = 25;
+        let isAnswered = false;
+        let activeQAList = [];
+        let selectedPaidPdf = null;
+        let pendingConfirmPdf = null;
+        let ignorePopstate = false;
+
+        function initStepHistory() {
+            if (!window.history.state || window.history.state.step !== 'home') {
+                window.history.replaceState({ step: 'home' }, '', window.location.href);
+            }
+        }
+
+        function pushStepState(stepName) {
+            window.history.pushState({ step: stepName }, '', window.location.href);
+        }
+
+        function popStepStateSilently() {
+            if (window.history.state && window.history.state.step !== 'home') {
+                ignorePopstate = true;
+                window.history.back();
+                setTimeout(() => { ignorePopstate = false; }, 50);
+            }
+        }
+
+        function getActiveTopStep() {
+            if (nextSetModal.classList.contains('active')) return 'nextSetModal';
+            if (document.getElementById('pdfPaymentModal').classList.contains('active')) return 'pdfPaymentModal';
+            if (pdfConfirmModal.classList.contains('active')) return 'pdfConfirmModal';
+            if (document.getElementById('fsPdfViewerScreen').classList.contains('active')) return 'fsPdfViewerScreen';
+            if (document.getElementById('fsReaderScreen').classList.contains('active')) return 'fsReaderScreen';
+            if (document.getElementById('fsSetsScreen').classList.contains('active')) return 'fsSetsScreen';
+            if (quizModal.classList.contains('active')) return 'quizModal';
+            if (subjectModal.classList.contains('active')) return 'subjectModal';
+            return 'home';
+        }
+
+        function handleStepBack() {
+            const topStep = getActiveTopStep();
+            if (topStep === 'nextSetModal') {
+                closeNextSetModal();
+            } else if (topStep === 'pdfPaymentModal') {
+                closePaymentModal();
+            } else if (topStep === 'pdfConfirmModal') {
+                closePdfConfirmModal();
+            } else if (topStep === 'fsPdfViewerScreen') {
+                closeFullScreenPdf();
+            } else if (topStep === 'fsReaderScreen') {
+                closeFullScreenReader();
+            } else if (topStep === 'fsSetsScreen') {
+                closeFullScreenSets();
+            } else if (topStep === 'quizModal') {
+                backToSubjectFromQuiz();
+            } else if (topStep === 'subjectModal') {
+                closeSubjectModal();
+            } else {
+                history.back();
+            }
+        }
+
+        window.addEventListener('popstate', () => {
+            if (ignorePopstate) return;
+            const topStep = getActiveTopStep();
+            if (topStep === 'nextSetModal') {
+                closeNextSetModal(false);
+            } else if (topStep === 'pdfPaymentModal') {
+                closePaymentModal(false);
+            } else if (topStep === 'pdfConfirmModal') {
+                closePdfConfirmModal(false);
+            } else if (topStep === 'fsPdfViewerScreen') {
+                closeFullScreenPdf(false);
+            } else if (topStep === 'fsReaderScreen') {
+                closeFullScreenReader(false);
+            } else if (topStep === 'fsSetsScreen') {
+                closeFullScreenSets(false);
+            } else if (topStep === 'quizModal') {
+                backToSubjectFromQuiz(false);
+            } else if (topStep === 'subjectModal') {
+                closeSubjectModal(false);
+            }
+        });
+
+        initStepHistory();
+
+        const nepaliDigits = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
+        function toNepaliNum(num) {
+            return String(num).split('').map(d => nepaliDigits[d] || d).join('');
+        }
+
+        function getUnlockMap() {
+            try {
+                const rawMap = JSON.parse(localStorage.getItem('ds_unlocked_pdf_records') || '{}');
+                const map = (rawMap && typeof rawMap === 'object') ? rawMap : {};
+                const legacyList = JSON.parse(localStorage.getItem('ds_unlocked_pdfs') || '[]');
+                if (Array.isArray(legacyList)) {
+                    legacyList.forEach(id => {
+                        if (id && !map[id]) {
+                            map[id] = { unlocked: true, codeVersion: 1 };
+                        }
+                    });
+                }
+                return map;
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function isPdfUnlocked(pdfOrId) {
+            const pdfId = typeof pdfOrId === 'string' ? pdfOrId : pdfOrId?.id;
+            if (!pdfId) return false;
+            const map = getUnlockMap();
+            const rec = map[pdfId];
+            if (rec && rec.unlocked === true) {
+                return true;
+            }
+            const legacyList = JSON.parse(localStorage.getItem('ds_unlocked_pdfs') || '[]');
+            return Array.isArray(legacyList) && legacyList.includes(pdfId);
+        }
+
+        function saveUnlockedPdf(pdfOrId, codeVersion = 1) {
+            const pdfId = typeof pdfOrId === 'string' ? pdfOrId : pdfOrId?.id;
+            if (!pdfId) return;
+            const ver = Number(codeVersion || (typeof pdfOrId === 'object' ? pdfOrId?.codeVersion : 1) || 1);
+
+            const map = getUnlockMap();
+            map[pdfId] = {
+                unlocked: true,
+                codeVersion: ver,
+                unlockedAt: Date.now()
+            };
+            localStorage.setItem('ds_unlocked_pdf_records', JSON.stringify(map));
+            localStorage.setItem(`dc_pdf_unlocked_${pdfId}`, 'true');
+            localStorage.setItem(`dc_pdf_unlock_v1_${pdfId}`, JSON.stringify({ unlocked: true, codeVersion: ver }));
+
+            const unlockedList = JSON.parse(localStorage.getItem('ds_unlocked_pdfs') || '[]');
+            if (!unlockedList.includes(pdfId)) {
+                unlockedList.push(pdfId);
+                localStorage.setItem('ds_unlocked_pdfs', JSON.stringify(unlockedList));
+            }
+        }
+
+        function openSubjectModal(title, subjectKey) {
+            currentSubjectTitle = title;
+            currentSubjectKey = subjectKey;
+            modalSubjectTitle.textContent = title;
+            if (window.dsFirebase && typeof window.dsFirebase.syncSubjectDataFromFirestore === 'function') {
+                window.dsFirebase.syncSubjectDataFromFirestore(subjectKey, currentQuizMode);
+            }
+            if (!subjectModal.classList.contains('active')) {
+                pushStepState('subjectModal');
+            }
+            subjectModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSubjectModal(syncHistory = true) {
+            subjectModal.classList.remove('active');
+            document.body.style.overflow = '';
+            if (syncHistory) popStepStateSilently();
+        }
+
+        function closeOnBackdrop(event, id) {
+            if (event.target.id === id) closeSubjectModal();
+        }
+
+        async function openFullScreenSets(type) {
+            subjectModal.classList.remove('active');
+            const fsSetsScreen = document.getElementById('fsSetsScreen');
+            const fsSetsHeading = document.getElementById('fsSetsHeading');
+            const fsSetsSubject = document.getElementById('fsSetsSubject');
+            const fsSetsContainer = document.getElementById('fsSetsContainer');
+
+            fsSetsSubject.textContent = currentSubjectTitle;
+            fsSetsContainer.innerHTML = '';
+
+            if (!fsSetsScreen.classList.contains('active')) {
+                pushStepState('fsSetsScreen');
+            }
+            fsSetsScreen.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            if (type === 'book') {
+                fsSetsHeading.textContent = 'Reading Book (Sets)';
+                fsSetsContainer.innerHTML = `<div class="empty-book-msg">केही समय प्रखिनुहोस्</div>`;
+
+                if (window.dsFirebase && typeof window.dsFirebase.syncSubjectDataFromFirestore === 'function') {
+                    await window.dsFirebase.syncSubjectDataFromFirestore(currentSubjectKey, currentQuizMode);
+                }
+
+                fsSetsContainer.innerHTML = '';
+                const sets = getSubjectBookSets(currentSubjectKey);
+
+                if (!sets.length) {
+                    fsSetsContainer.innerHTML = `<div class="empty-book-msg">केही समय प्रखिनुहोस्</div>`;
+                    return;
+                }
+
+                sets.forEach((setObj) => {
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = 'set-item-card';
+                    card.innerHTML = `
+                        <div class="set-item-left">
+                            <div class="set-badge-icon badge-book"><i class="fa-solid fa-book-open"></i></div>
+                            <div class="set-item-info">
+                                <h4>${setObj.setName}</h4>
+                                <p>${setObj.subtitle}</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right" style="color:#94a3b8;"></i>
+                    `;
+                    card.onclick = () => openReadingSetContent(setObj);
+                    fsSetsContainer.appendChild(card);
+                });
+
+            } else if (type === 'pdf') {
+                fsSetsHeading.textContent = 'PDF Notes (सूची)';
+                fsSetsContainer.innerHTML = `<div class="empty-book-msg">केही समय प्रखिनुहोस्</div>`;
+
+                if (window.dsFirebase && typeof window.dsFirebase.syncSubjectDataFromFirestore === 'function') {
+                    await window.dsFirebase.syncSubjectDataFromFirestore(currentSubjectKey, currentQuizMode);
+                }
+
+                fsSetsContainer.innerHTML = '';
+                const pdfs = getSubjectPdfs(currentSubjectKey);
+
+                if (!pdfs.length) {
+                    fsSetsContainer.innerHTML = `<div class="empty-book-msg">केही समय प्रखिनुहोस्</div>`;
+                    return;
+                }
+
+                pdfs.forEach((pdfObj) => {
+                    const isFree = Number(pdfObj.price || 0) === 0 || pdfObj.access === 'free';
+                    const unlocked = isFree || isPdfUnlocked(pdfObj);
+                    let badgeHtml = '';
+
+                    if (isFree) {
+                        badgeHtml = `<span class="price-pill pill-free">FREE</span>`;
+                    } else if (unlocked) {
+                        badgeHtml = `<span class="price-pill pill-unlocked"><i class="fa-solid fa-lock-open"></i> Unlocked</span>`;
+                    } else {
+                        badgeHtml = `<span class="price-pill pill-paid"><i class="fa-solid fa-lock"></i> रु. ${toNepaliNum(pdfObj.price)}</span>`;
+                    }
+
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = 'set-item-card';
+                    card.innerHTML = `
+                        <div class="set-item-left">
+                            <div class="set-badge-icon badge-pdf"><i class="fa-solid fa-file-pdf"></i></div>
+                            <div class="set-item-info">
+                                <h4>${pdfObj.title}</h4>
+                                <p>${pdfObj.subtitle}</p>
+                            </div>
+                        </div>
+                        ${badgeHtml}
+                    `;
+                    card.onclick = () => handlePdfClick(pdfObj);
+                    fsSetsContainer.appendChild(card);
+                });
+            }
+        }
+
+        function handlePdfClick(pdfObj) {
+            const isFree = Number(pdfObj.price || 0) === 0 || pdfObj.access === 'free';
+            if (isFree || isPdfUnlocked(pdfObj)) {
+                openPdfViewer(pdfObj);
+            } else {
+                openPaymentModal(pdfObj);
+            }
+        }
+
+        function closePdfConfirmModal(syncHistory = true) {
+            pdfConfirmModal.classList.remove('active');
+            pendingConfirmPdf = null;
+            if (syncHistory) popStepStateSilently();
+        }
+
+        function showQrPaymentModal(pdfObj) {
+            selectedPaidPdf = pdfObj;
+            document.getElementById('payPdfTitle').textContent = `${pdfObj.title} किन्नुहोस्`;
+            document.getElementById('payPdfPrice').textContent = `मूल्य: रु. ${toNepaliNum(pdfObj.price)}`;
+            document.getElementById('unlockCodeInput').value = '';
+            document.getElementById('unlockErrorMsg').style.display = 'none';
+            const btn = document.getElementById('unlockSubmitBtn');
+            if (btn) {
+                btn.disabled = false;
+                btn.textContent = 'Unlock';
+            }
+
+            const msg = encodeURIComponent(
+                `नमस्कार! मैले "${currentSubjectTitle} - ${pdfObj.title}" (रु. ${pdfObj.price}) को भुक्तानी गरेको छु। कृपया Unlock Code पठाइदिनुहोला।`
+            );
+            document.getElementById('whatsappReceiptBtn').href = `https://wa.me/${ADMIN_WHATSAPP}?text=${msg}`;
+
+            pushStepState('pdfPaymentModal');
+            document.getElementById('pdfPaymentModal').classList.add('active');
+        }
+
+        function openPaymentModal(pdfObj) {
+            pendingConfirmPdf = pdfObj;
+            const detailsEl = document.getElementById('confirmPdfDetails');
+            if (detailsEl) {
+                detailsEl.textContent = `"${pdfObj.title}" (रु. ${toNepaliNum(pdfObj.price)}) किन्ने भए OK गर्नुहोस्।`;
+            }
+            const okBtn = document.getElementById('confirmPdfOkBtn');
+            if (okBtn) {
+                okBtn.onclick = async () => {
+                    const targetPdf = pendingConfirmPdf;
+                    closePdfConfirmModal(false);
+                    if (window.dsFirebase && typeof window.dsFirebase.recordPdfPurchaseIntent === 'function') {
+                        await window.dsFirebase.recordPdfPurchaseIntent(targetPdf, currentSubjectTitle);
+                    }
+                    if (targetPdf) showQrPaymentModal(targetPdf);
+                };
+            }
+            pushStepState('pdfConfirmModal');
+            pdfConfirmModal.classList.add('active');
+        }
+
+        function closePaymentModal(syncHistory = true) {
+            document.getElementById('pdfPaymentModal').classList.remove('active');
+            if (syncHistory) popStepStateSilently();
+        }
+
+        async function verifyUnlockCode() {
+            if (!selectedPaidPdf) return;
+            const inputEl = document.getElementById('unlockCodeInput');
+            const errEl = document.getElementById('unlockErrorMsg');
+            const btnEl = document.getElementById('unlockSubmitBtn');
+
+            const enteredCode = inputEl.value.replace(/\s+/g, '').trim().toUpperCase();
+            errEl.style.display = 'none';
+
+            if (!enteredCode) {
+                playWrongSound();
+                errEl.style.display = 'block';
+                return;
+            }
+
+            if (btnEl) {
+                btnEl.disabled = true;
+                btnEl.textContent = '...';
+            }
+
+            const result = (window.dsFirebase && typeof window.dsFirebase.verifyAndRotatePdfCode === 'function')
+                ? await window.dsFirebase.verifyAndRotatePdfCode(selectedPaidPdf, enteredCode)
+                : { ok: false, codeVersion: Number(selectedPaidPdf.codeVersion || 1) };
+
+            if (btnEl) {
+                btnEl.disabled = false;
+                btnEl.textContent = 'Unlock';
+            }
+
+            if (result && result.ok) {
+                playCorrectSound();
+                saveUnlockedPdf(selectedPaidPdf, result.codeVersion);
+                closePaymentModal();
+                await openFullScreenSets('pdf');
+                openPdfViewer(selectedPaidPdf);
+            } else {
+                playWrongSound();
+                errEl.style.display = 'block';
+            }
+        }
+
+        function closeFullScreenSets(syncHistory = true) {
+            document.getElementById('fsSetsScreen').classList.remove('active');
+            subjectModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            if (syncHistory) popStepStateSilently();
+        }
+
+        function openReadingSetContent(setObj) {
+            const readerScreen = document.getElementById('fsReaderScreen');
+            const items = Array.isArray(setObj && setObj.items)
+                ? setObj.items.map(normalizeBookQAItem).filter(Boolean)
+                : [];
+
+            document.getElementById('fsReaderHeading').textContent = `${setObj.setName} (${toNepaliNum(items.length)} प्रश्नोत्तर)`;
+            document.getElementById('fsReaderSubject').textContent = currentSubjectTitle;
+            document.getElementById('qaSearchInput').value = '';
+
+            activeQAList = items;
+            renderQAList(activeQAList);
+            pushStepState('fsReaderScreen');
+            readerScreen.classList.add('active');
+        }
+
+        function renderQAList(items) {
+            const container = document.getElementById('qaListContainer');
+            container.innerHTML = '';
+            if (!Array.isArray(items) || !items.length) {
+                container.innerHTML = `<div class="empty-book-msg">केही समय प्रखिनुहोस्</div>`;
+                return;
+            }
+            items.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = 'qa-card';
+                div.innerHTML = `
+                    <div class="qa-q">${toNepaliNum(idx + 1)}. ${item.q}</div>
+                    <div class="qa-a">उत्तर: ${item.a}</div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function filterQA() {
+            const term = document.getElementById('qaSearchInput').value.toLowerCase().trim();
+            if (!term) return renderQAList(activeQAList);
+            const filtered = activeQAList.filter(i => i.q.toLowerCase().includes(term) || i.a.toLowerCase().includes(term));
+            renderQAList(filtered);
+        }
+
+        function closeFullScreenReader(syncHistory = true) {
+            document.getElementById('fsReaderScreen').classList.remove('active');
+            if (syncHistory) popStepStateSilently();
+        }
+
+        function openPdfViewer(pdfObj) {
+            const pdfScreen = document.getElementById('fsPdfViewerScreen');
+            document.getElementById('fsPdfHeading').textContent = pdfObj.title;
+            document.getElementById('fsPdfSubject').textContent = currentSubjectTitle;
+            document.getElementById('fsPdfDownloadBtn').href = pdfObj.url;
+
+            const viewerUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(pdfObj.url)}`;
+            document.getElementById('fsPdfFrame').src = viewerUrl;
+            pushStepState('fsPdfViewerScreen');
+            pdfScreen.classList.add('active');
+        }
+
+        function closeFullScreenPdf(syncHistory = true) {
+            document.getElementById('fsPdfViewerScreen').classList.remove('active');
+            document.getElementById('fsPdfFrame').src = '';
+            if (syncHistory) popStepStateSilently();
+        }
+
+        function renderEmptyFirebaseQuestionsState() {
+            clearInterval(timerInterval);
+            document.getElementById('liveTimerBadge').classList.remove('active');
+            document.getElementById('questionCounter').textContent = `प्रश्न: ० / ०`;
+            document.getElementById('questionText').textContent = `केही समय प्रखिनुहोस्`;
+            document.getElementById('optionsContainer').innerHTML = '';
+        }
+
+        async function startQuiz(mode, setNum = 1, resetCycle = false) {
+            ensureAudio();
+            currentQuizMode = mode;
+            const wasAlreadyInQuiz = quizModal.classList.contains('active');
+            subjectModal.classList.remove('active');
+
+            if (resetCycle) {
+                subjectPlayedQuestionTexts[currentSubjectKey] = new Set();
+                setNum = 1;
+            }
+
+            currentSetNumber = setNum;
+            correctScore = 0;
+            wrongScore = 0;
+            resetQuizBannerAd();
+
+            const modeLabel = mode === 'live' ? 'LIVE QUIZ' : 'TEST QUIZ';
+            document.getElementById('quizModeTitle').textContent = `${modeLabel} (Set ${currentSetNumber})`;
+            document.getElementById('quizSubjectName').textContent = currentSubjectTitle;
+            document.getElementById('quizPlayArea').style.display = 'block';
+            document.getElementById('quizResultArea').style.display = 'none';
+            updateScoreDisplay();
+
+            if (!wasAlreadyInQuiz) {
+                pushStepState('quizModal');
+            }
+            quizModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            updateQuizBannerAd(0, true);
+
+            document.getElementById('questionText').textContent = 'केही समय प्रखिनुहोस्';
+            document.getElementById('optionsContainer').innerHTML = '';
+
+            if (window.dsFirebase && typeof window.dsFirebase.syncSubjectDataFromFirestore === 'function') {
+                await window.dsFirebase.syncSubjectDataFromFirestore(currentSubjectKey, currentQuizMode);
+            }
+
+            currentQuestions = getQuizSetQuestions(currentSubjectKey, currentSetNumber);
+            currentQIndex = 0;
+
+            if (!currentQuestions.length) {
+                renderEmptyFirebaseQuestionsState();
+                return;
+            }
+
+            loadQuestion();
+        }
+
+        function backToSubjectFromQuiz(syncHistory = true) {
+            clearInterval(timerInterval);
+            resetQuizBannerAd();
+            nextSetModal.classList.remove('active');
+            quizModal.classList.remove('active');
+            modalSubjectTitle.textContent = currentSubjectTitle;
+            subjectModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            if (syncHistory) popStepStateSilently();
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('correctCount').textContent = toNepaliNum(correctScore);
+            document.getElementById('wrongCount').textContent = toNepaliNum(wrongScore);
+        }
+
+        function loadQuestion() {
+            clearInterval(timerInterval);
+            isAnswered = false;
+            if (!currentQuestions.length || currentQIndex >= currentQuestions.length) {
+                renderEmptyFirebaseQuestionsState();
+                return;
+            }
+
+            updateQuizBannerAd(currentQIndex, false);
+
+            const qData = currentQuestions[currentQIndex];
+            document.getElementById('questionCounter').textContent = `प्रश्न: ${currentQIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById('questionText').textContent = qData.q;
+
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            const letters = ['क', 'ख', 'ग', 'घ'];
+
+            qData.options.forEach((optText, index) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option-btn';
+                btn.innerHTML = `<span class="option-letter">${letters[index] || index + 1}</span><span class="option-text">${optText}</span>`;
+                btn.onclick = () => selectOption(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            const timerBadge = document.getElementById('liveTimerBadge');
+            const timerText = document.getElementById('timerText');
+
+            if (currentQuizMode === 'live') {
+                timeLeft = 25;
+                timerText.textContent = `${timeLeft}s`;
+                timerBadge.classList.add('active');
+                timerBadge.classList.remove('warning');
+
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    timerText.textContent = `${timeLeft}s`;
+                    if (timeLeft <= 5 && timeLeft > 0) {
+                        timerBadge.classList.add('warning');
+                        playTickSound(true);
+                    } else if (timeLeft > 5) {
+                        playTickSound(false);
+                    }
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        handleTimeOut();
+                    }
+                }, 1000);
+            } else {
+                timerBadge.classList.remove('active');
+            }
+        }
+
+        async function selectOption(selectedIndex, selectedBtn) {
+            if (isAnswered) return;
+            isAnswered = true;
+            clearInterval(timerInterval);
+            const qData = currentQuestions[currentQIndex];
+            const allBtns = document.querySelectorAll('#optionsContainer .option-btn');
+            allBtns.forEach(b => b.disabled = true);
+
+            if (selectedIndex === qData.ans) {
+                selectedBtn.classList.add('correct');
+                playCorrectSound();
+
+                // दिनभरि खेले पनि १ चोटि मात्र right गनिने नियम
+                const rightRes = (window.dsFirebase && typeof window.dsFirebase.claimDailySingleRight === 'function')
+                    ? await window.dsFirebase.claimDailySingleRight(currentSubjectKey, currentQuizMode, currentSetNumber)
+                    : { counted: correctScore === 0 };
+
+                if (rightRes && rightRes.counted) {
+                    correctScore = 1;
+                }
+            } else {
+                selectedBtn.classList.add('wrong');
+                if (allBtns[qData.ans]) allBtns[qData.ans].classList.add('correct');
+                wrongScore++;
+                playWrongSound();
+            }
+            updateScoreDisplay();
+            setTimeout(() => goToNextQuestion(), 1200);
+        }
+
+        function handleTimeOut() {
+            if (isAnswered) return;
+            isAnswered = true;
+            const qData = currentQuestions[currentQIndex];
+            const allBtns = document.querySelectorAll('#optionsContainer .option-btn');
+            allBtns.forEach(b => b.disabled = true);
+            if (allBtns[qData.ans]) allBtns[qData.ans].classList.add('correct');
+            wrongScore++;
+            playWrongSound();
+            updateScoreDisplay();
+            setTimeout(() => goToNextQuestion(), 1300);
+        }
+
+        function goToNextQuestion() {
+            currentQIndex++;
+            if (currentQIndex < currentQuestions.length) {
+                loadQuestion();
+            } else {
+                showQuizResult();
+                openNextSetPopup();
+            }
+        }
+
+        // quizResults मा धेरै write नहोस् भनेर कम्तीमा ५ प्रश्न खेलेको र दिनमा १ पटक मात्र सेभ हुने नियम
+        function canSaveQuizResultNow(subjectKey, mode) {
+            const totalAnswered = Number(correctScore || 0) + Number(wrongScore || 0);
+            if (totalAnswered < 5) return false;
+
+            const now = new Date();
+            const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+            const limitKey = `dc_quiz_res_logged_${subjectKey}_${mode}_${today}`;
+
+            if (localStorage.getItem(limitKey) === "1") {
+                return false;
+            }
+
+            localStorage.setItem(limitKey, "1");
+            return true;
+        }
+
+        function showQuizResult() {
+            clearInterval(timerInterval);
+            document.getElementById('quizPlayArea').style.display = 'none';
+            document.getElementById('quizResultArea').style.display = 'block';
+            document.getElementById('resultSubjectSub').textContent = `${currentSubjectTitle} - Set ${currentSetNumber}`;
+            document.getElementById('resTotal').textContent = toNepaliNum(currentQuestions.length);
+            document.getElementById('resCorrect').textContent = toNepaliNum(correctScore);
+            document.getElementById('resWrong').textContent = toNepaliNum(wrongScore);
+
+            if (
+                canSaveQuizResultNow(currentSubjectKey, currentQuizMode) &&
+                window.dsFirebase &&
+                typeof window.dsFirebase.saveQuizResultToFirestore === 'function'
+            ) {
+                window.dsFirebase.saveQuizResultToFirestore({
+                    subjectKey: currentSubjectKey,
+                    subjectTitle: currentSubjectTitle,
+                    mode: currentQuizMode,
+                    setNumber: currentSetNumber,
+                    total: currentQuestions.length,
+                    correct: correctScore,
+                    wrong: wrongScore
+                });
+            }
+        }
+
+        function hasMoreUniqueQuestions(subjectKey) {
+            const basePool = getSubjectQuestionPool(subjectKey);
+            const playedSet = subjectPlayedQuestionTexts[subjectKey] || new Set();
+            return basePool.some(item => item && item.q && !playedSet.has(item.q));
+        }
+
+        function openNextSetPopup() {
+            const hasNew = hasMoreUniqueQuestions(currentSubjectKey);
+            if (hasNew) {
+                const nextSetNum = currentSetNumber + 1;
+                document.getElementById('nextSetModalTitle').textContent = `अर्को सेट (Set ${nextSetNum})`;
+                document.getElementById('nextSetPromptMessage').textContent =
+                    `अर्को सेट खेल्ने भए OK गर्नुस्। (Set ${nextSetNum} - ५० प्रश्न)`;
+            } else {
+                document.getElementById('nextSetModalTitle').textContent = `नयाँ सेट छैन`;
+                document.getElementById('nextSetPromptMessage').textContent =
+                    `नयाँ सेट छैन, पुरानै सेट (Set 1) बाट खेल्ने भए OK गर्नुस्।`;
+            }
+            if (!nextSetModal.classList.contains('active')) {
+                pushStepState('nextSetModal');
+            }
+            nextSetModal.classList.add('active');
+        }
+
+        function closeNextSetModal(syncHistory = true) {
+            nextSetModal.classList.remove('active');
+            if (syncHistory) popStepStateSilently();
+        }
+
+        function confirmNextSet() {
+            closeNextSetModal(false);
+            const hasNew = hasMoreUniqueQuestions(currentSubjectKey);
+            if (hasNew) {
+                startQuiz(currentQuizMode, currentSetNumber + 1, false);
+            } else {
+                startQuiz(currentQuizMode, 1, true);
+            }
+        }
+
+        function restartCurrentQuiz() {
+            startQuiz(currentQuizMode, currentSetNumber, false);
+        }
+    </script>
+
+</body>
+</html>
