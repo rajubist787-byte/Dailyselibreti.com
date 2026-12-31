@@ -3,73 +3,53 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>समाचार कार्ड — २६ टेम्प्लेट + अक्षर रङ एडिटर</title>
+<title>समाचार कार्ड — ३३ टेम्प्लेट + अक्षर रङ एडिटर</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&family=Khand:wght@500;600;700&family=Mukta:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&family=Poppins:wght@500;700;800&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #0e0f12;
-    --surface: #16181d;
-    --surface2: #20232b;
-    --surface3: #282c36;
-    --border: #323744;
-    --crimson: #e52236;
-    --crimson-dark: #b91828;
-    --gold: #ffb800;
-    --text: #f6f7f9;
-    --muted: #a0a6b4;
-    --radius: 14px;
+    --bg: #0e0f12; --surface: #16181d; --surface2: #20232b; --surface3: #282c36;
+    --border: #323744; --crimson: #e52236; --crimson-dark: #b91828; --gold: #ffb800;
+    --text: #f6f7f9; --muted: #a0a6b4; --radius: 14px;
   }
-
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
   html, body {
-    margin: 0; padding: 0;
-    background: var(--bg); color: var(--text);
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
     font-family: "Noto Sans Devanagari", "Mukta", system-ui, sans-serif;
     min-height: 100vh; overflow-x: hidden;
   }
-
   button, input, textarea, select { font-family: inherit; color: inherit; }
 
   .topbar {
-    position: sticky; top: 0; z-index: 40;
-    background: var(--surface); border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 10px 14px; gap: 8px;
+    position: sticky; top: 0; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; gap: 8px;
   }
   .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .brand-badge {
     width: 38px; height: 38px; border-radius: 8px;
     background: linear-gradient(135deg, var(--crimson), #c41628);
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 16px; color: #fff; flex-shrink: 0;
-    letter-spacing: 0.5px;
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; color: #fff; flex-shrink: 0;
   }
   .brand-title { font-size: 17px; font-weight: 800; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .brand-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .top-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .count-pill {
-    background: rgba(229,34,54,0.18); color: #ff8c97;
-    border: 1px solid rgba(229,34,54,0.4); border-radius: 999px;
-    padding: 4px 10px; font-size: 11px; font-weight: 700; white-space: nowrap;
+    background: rgba(229,34,54,0.18); color: #ff8c97; border: 1px solid rgba(229,34,54,0.4);
+    border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; white-space: nowrap;
   }
   .lang-btn {
     background: var(--surface2); border: 1px solid var(--gold); color: var(--gold);
-    border-radius: 999px; padding: 5px 10px; font-size: 11.5px; font-weight: 800;
-    cursor: pointer; white-space: nowrap;
+    border-radius: 999px; padding: 5px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
   }
-
   .accent-line { display: flex; height: 3px; width: 100%; }
   .accent-line .left { width: 28%; background: var(--crimson); }
   .accent-line .right { width: 72%; background: var(--gold); }
 
   .btn {
-    border: none; border-radius: 10px; padding: 9px 14px;
-    font-size: 13px; font-weight: 700; cursor: pointer;
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    min-height: 40px; transition: transform 0.1s, opacity 0.15s, background 0.15s;
+    border: none; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px;
+    transition: transform 0.1s, opacity 0.15s, background 0.15s;
   }
   .btn:active { transform: scale(0.97); }
   .btn-primary { background: var(--crimson); color: #fff; }
@@ -83,271 +63,168 @@
   .view { display: none; }
   .view.active { display: block; }
 
-  /* सानो र सफा Banner Ad Strip */
-  .ad-strip {
+  /* ग्रिड भित्र हरेक २ टेम्प्लेट पछाडि स्वतः देखिने सानो Banner Ad */
+  .grid-ad-card {
+    grid-column: 1 / -1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px 6px;
     display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: center;
-    height: 42px;
-    max-height: 42px;
-    background: var(--surface);
-    border-top: 1px solid var(--border);
+    gap: 5px;
+    min-height: 38px;
+    max-height: 44px;
     overflow: hidden;
   }
-  .ad-strip-home {
-    position: fixed;
-    left: 0; right: 0;
-    bottom: 62px;
-    z-index: 35;
-  }
-  .ad-strip-editor {
-    width: 100%;
+  .grid-ad-label {
+    font-size: 8.5px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    text-transform: uppercase;
     flex-shrink: 0;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    height: 38px;
-    max-height: 38px;
   }
-  .ad-scale-box {
-    width: 320px;
-    height: 50px;
-    transform: scale(0.76);
-    transform-origin: center center;
+  .grid-ad-box {
+    width: auto;
+    max-width: 100%;
+    min-height: 32px;
+    height: 34px;
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
+    overflow: hidden;
   }
 
+  .ad-strip {
+    display: flex; align-items: center; justify-content: center; height: 38px; max-height: 38px;
+    background: var(--surface2); border: 1px solid var(--border); overflow: hidden; border-radius: 8px; padding: 2px 6px;
+  }
+  .ad-strip-editor-end { width: 100%; flex-shrink: 0; margin-top: 8px; }
+
   .bottom-nav {
-    position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
-    background: var(--surface); border-top: 1px solid var(--border);
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; background: var(--surface); border-top: 1px solid var(--border);
     display: flex; padding: 6px 10px max(8px, env(safe-area-inset-bottom)); gap: 8px;
   }
   .nav-btn {
-    flex: 1; border: none; background: transparent; color: var(--muted);
-    padding: 8px 6px; border-radius: 12px; cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; gap: 2px;
-    font-size: 12px; font-weight: 600;
+    flex: 1; border: none; background: transparent; color: var(--muted); padding: 8px 6px; border-radius: 12px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; font-weight: 600;
   }
   .nav-btn.active { background: var(--crimson); color: #fff; }
 
-  .chips {
-    display: flex; gap: 8px; overflow-x: auto;
-    padding: 12px 14px 4px; scrollbar-width: none;
-  }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 14px 4px; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
   .chip {
-    flex-shrink: 0; border: 1px solid var(--border); background: var(--surface2);
-    color: var(--muted); border-radius: 999px; padding: 8px 14px;
-    font-size: 12px; font-weight: 700; cursor: pointer;
+    flex-shrink: 0; border: 1px solid var(--border); background: var(--surface2); color: var(--muted);
+    border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
   }
   .chip.active { background: var(--crimson); border-color: var(--crimson); color: #fff; }
 
   .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
-    gap: 12px; padding: 12px 14px 124px;
-    max-width: 1220px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px; padding: 12px 14px 88px; max-width: 1220px; margin: 0 auto;
+  }
+  @media (min-width: 720px) {
+    .grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
   }
   .card-tile {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); overflow: hidden; cursor: pointer;
-    transition: border-color 0.15s, transform 0.12s;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; cursor: pointer; transition: border-color 0.15s, transform 0.12s;
   }
   .card-tile:hover { border-color: var(--crimson); transform: translateY(-2px); }
   .card-tile canvas { display: block; width: 100%; height: auto; background: #000; }
-  .card-tile-footer {
-    padding: 9px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
-  }
+  .card-tile-footer { padding: 9px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .card-tile-title { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .card-tile-meta { font-size: 10.5px; color: var(--muted); }
   .tile-actions { display: flex; gap: 6px; padding: 0 10px 10px; }
   .tile-actions .btn { flex: 1; padding: 6px; min-height: 34px; font-size: 11px; }
 
-  .empty-state { text-align: center; padding: 64px 24px 140px; color: var(--muted); }
-  .empty-icon {
-    width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 18px;
-    background: var(--surface2); display: flex; align-items: center; justify-content: center; font-size: 32px;
-  }
+  .empty-state { text-align: center; padding: 64px 24px 100px; color: var(--muted); }
+  .empty-icon { width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 18px; background: var(--surface2); display: flex; align-items: center; justify-content: center; font-size: 32px; }
   .empty-state h3 { color: var(--text); margin: 0 0 6px; font-size: 18px; }
   .empty-state p { margin: 0 0 18px; font-size: 13px; }
 
   .editor-shell { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
   .editor-top {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 8px 10px; background: var(--surface); border-bottom: 1px solid var(--border);
-    gap: 6px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: space-between; padding: 8px 10px;
+    background: var(--surface); border-bottom: 1px solid var(--border); gap: 6px; flex-shrink: 0;
   }
   .editor-top-left, .editor-top-right { display: flex; align-items: center; gap: 6px; }
-  .ratio-btn {
-    background: var(--surface2); border: 1px solid var(--border); color: var(--text);
-    border-radius: 10px; padding: 0 11px; height: 40px; font-size: 13px; font-weight: 700; cursor: pointer;
-  }
+  .ratio-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 0 11px; height: 40px; font-size: 13px; font-weight: 700; cursor: pointer; }
   .editor-body { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
 
   .stage-col {
-    flex: 0 0 40%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 8px 10px 6px;
-    gap: 5px;
-    background: radial-gradient(circle at center, #1b1e26, var(--bg));
-    overflow: hidden;
-    position: relative;
+    flex: 0 0 42%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 8px 10px 6px; gap: 5px; background: radial-gradient(circle at center, #1b1e26, var(--bg)); overflow: hidden; position: relative;
   }
-  .stage {
-    flex: 1;
-    width: 100%;
-    min-height: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-  }
-  #previewCanvas {
-    max-width: 100%; max-height: 100%;
-    border: 1px solid var(--border); border-radius: 6px;
-    box-shadow: 0 18px 40px rgba(0,0,0,0.55); touch-action: none; cursor: grab;
-  }
+  .stage { flex: 1; width: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; position: relative; }
+  #previewCanvas { max-width: 100%; max-height: 100%; border: 1px solid var(--border); border-radius: 6px; box-shadow: 0 18px 40px rgba(0,0,0,0.55); touch-action: none; cursor: grab; }
   #previewCanvas:active { cursor: grabbing; }
-  .stage-hint {
-    position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
-    font-size: 10px; color: rgba(255,255,255,0.68); background: rgba(0,0,0,0.55);
-    padding: 2px 10px; border-radius: 999px; pointer-events: none; white-space: nowrap;
-  }
+  .stage-hint { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); font-size: 10px; color: rgba(255,255,255,0.68); background: rgba(0,0,0,0.55); padding: 2px 10px; border-radius: 999px; pointer-events: none; white-space: nowrap; }
 
-  .panel {
-    flex: 1; background: var(--surface); border-top: 1px solid var(--border);
-    display: flex; flex-direction: column; min-height: 0;
-  }
-  .panel-tabs {
-    display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
-    padding: 6px 8px; border-bottom: 1px solid var(--border); flex-shrink: 0;
-  }
-  .ptab {
-    border: none; background: transparent; color: var(--muted); border-radius: 10px;
-    padding: 7px 3px; font-size: 11px; font-weight: 700; cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; gap: 2px;
-  }
+  .panel { flex: 1; background: var(--surface); border-top: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
+  .panel-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 6px 8px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+  .ptab { border: none; background: transparent; color: var(--muted); border-radius: 10px; padding: 7px 3px; font-size: 11px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
   .ptab.active { background: rgba(229,34,54,0.18); color: #fff; }
-
-  .panel-content {
-    flex: 1; overflow-y: auto; padding: 14px 16px 36px;
-    display: flex; flex-direction: column; gap: 14px;
-  }
+  .panel-content { flex: 1; overflow-y: auto; padding: 14px 16px 36px; display: flex; flex-direction: column; gap: 14px; }
   .tab-pane { display: none; flex-direction: column; gap: 13px; }
   .tab-pane.active { display: flex; }
 
-  .tpl-switcher-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-    gap: 8px;
-  }
-  .tpl-mini {
-    background: var(--surface2); border: 1.5px solid var(--border);
-    border-radius: 10px; overflow: hidden; cursor: pointer; text-align: left; padding: 0;
-  }
+  .tpl-switcher-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+  .tpl-mini { background: var(--surface2); border: 1.5px solid var(--border); border-radius: 10px; overflow: hidden; cursor: pointer; text-align: left; padding: 0; }
   .tpl-mini.active { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(255,184,0,0.25); }
   .tpl-mini canvas { width: 100%; height: auto; display: block; background: #000; }
   .tpl-mini-label { padding: 5px 6px; font-size: 10.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  .field-label {
-    font-size: 12px; font-weight: 700; color: var(--text);
-    margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center;
-  }
+  .field-label { font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center; }
   .field-label span.val { color: var(--muted); font-weight: 600; }
-
-  .color-box {
-    background: var(--surface2); border: 1px solid var(--border);
-    border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 10px;
-  }
+  .color-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 10px; }
   .word-chips { display: flex; flex-wrap: wrap; gap: 6px; max-height: 120px; overflow-y: auto; }
-  .word-chip {
-    border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
-    border-radius: 8px; padding: 5px 9px; font-size: 12.5px; font-weight: 700; cursor: pointer;
-  }
+  .word-chip { border: 1.5px solid var(--border); background: var(--surface); color: var(--text); border-radius: 8px; padding: 5px 9px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
   .helper-note { font-size: 11px; color: var(--muted); line-height: 1.4; }
 
-  input[type="text"], textarea {
-    width: 100%; background: var(--surface2); border: 1px solid var(--border);
-    border-radius: 11px; padding: 10px 12px; font-size: 14px; outline: none; resize: vertical;
+  .slot-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .slot-btn {
+    border: 1.5px solid var(--border); background: var(--surface2); color: var(--muted);
+    border-radius: 10px; padding: 8px 6px; font-size: 11.5px; font-weight: 800; cursor: pointer; text-align: center;
   }
-  input[type="text"]:focus, textarea:focus { border-color: var(--crimson); }
+  .slot-btn.active { border-color: var(--gold); background: rgba(255,184,0,0.16); color: var(--gold); }
 
+  input[type="text"], textarea { width: 100%; background: var(--surface2); border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; font-size: 14px; outline: none; resize: vertical; }
+  input[type="text"]:focus, textarea:focus { border-color: var(--crimson); }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
-  .toggle-row {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 3px 0; font-size: 13.5px; font-weight: 600;
-  }
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 3px 0; font-size: 13.5px; font-weight: 600; }
   .switch { position: relative; display: inline-block; width: 46px; height: 26px; flex-shrink: 0; }
   .switch input { opacity: 0; width: 0; height: 0; }
-  .slider-sw {
-    position: absolute; inset: 0; cursor: pointer; background: var(--surface3);
-    border-radius: 999px; transition: 0.2s; border: 1px solid var(--border);
-  }
-  .slider-sw:before {
-    content: ""; position: absolute; height: 20px; width: 20px; left: 2px; bottom: 2px;
-    background: #fff; border-radius: 50%; transition: 0.2s;
-  }
+  .slider-sw { position: absolute; inset: 0; cursor: pointer; background: var(--surface3); border-radius: 999px; transition: 0.2s; border: 1px solid var(--border); }
+  .slider-sw:before { content: ""; position: absolute; height: 20px; width: 20px; left: 2px; bottom: 2px; background: #fff; border-radius: 50%; transition: 0.2s; }
   .switch input:checked + .slider-sw { background: var(--crimson); border-color: var(--crimson); }
   .switch input:checked + .slider-sw:before { transform: translateX(20px); }
 
   input[type="range"] { width: 100%; accent-color: var(--crimson); height: 6px; cursor: pointer; }
-
   .swatches { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
-  .swatch {
-    width: 31px; height: 31px; border-radius: 50%; border: 2px solid var(--border);
-    cursor: pointer; position: relative; padding: 0;
-  }
-  .swatch.active {
-    border-color: var(--gold); transform: scale(1.12);
-    box-shadow: 0 0 0 2px rgba(255,184,0,0.35);
-  }
+  .swatch { width: 31px; height: 31px; border-radius: 50%; border: 2px solid var(--border); cursor: pointer; padding: 0; }
+  .swatch.active { border-color: var(--gold); transform: scale(1.12); box-shadow: 0 0 0 2px rgba(255,184,0,0.35); }
   .color-input { width: 34px; height: 32px; border: none; background: none; padding: 0; cursor: pointer; }
 
-  .seg-btn {
-    background: var(--surface2); border: 1px solid var(--border); color: var(--muted);
-    border-radius: 10px; padding: 8px 6px; font-size: 11.5px; font-weight: 700;
-    cursor: pointer; text-align: center;
-  }
+  .seg-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); border-radius: 10px; padding: 8px 6px; font-size: 11.5px; font-weight: 700; cursor: pointer; text-align: center; }
   .seg-btn.active { background: rgba(229,34,54,0.22); border-color: var(--crimson); color: #fff; }
-
   .font-grid { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
-  .font-btn {
-    flex-shrink: 0; background: var(--surface2); border: 1px solid var(--border);
-    border-radius: 10px; padding: 8px 13px; cursor: pointer; text-align: center;
-  }
+  .font-btn { flex-shrink: 0; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 13px; cursor: pointer; text-align: center; }
   .font-btn .sample { font-size: 15px; font-weight: 700; color: #fff; }
   .font-btn .name { font-size: 10.5px; color: var(--muted); }
   .font-btn.active { background: rgba(229,34,54,0.22); border-color: var(--crimson); }
-
   .divider-line { height: 1px; background: var(--border); margin: 2px 0; }
 
-  .toast {
-    position: fixed; left: 50%; bottom: 112px; transform: translateX(-50%) translateY(20px);
-    background: #232732; color: #fff; border: 1px solid var(--border);
-    padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
-    opacity: 0; pointer-events: none; transition: 0.25s; z-index: 99; white-space: nowrap;
-    box-shadow: 0 12px 28px rgba(0,0,0,0.45);
-  }
+  .toast { position: fixed; left: 50%; bottom: 82px; transform: translateX(-50%) translateY(20px); background: #232732; color: #fff; border: 1px solid var(--border); padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: 0.25s; z-index: 99; white-space: nowrap; }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.68); display: none;
-    align-items: flex-end; justify-content: center; z-index: 80;
-  }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.68); display: none; align-items: flex-end; justify-content: center; z-index: 80; }
   .modal-backdrop.show { display: flex; }
-  .modal {
-    width: 100%; max-width: 480px; background: var(--surface);
-    border-top-left-radius: 22px; border-top-right-radius: 22px;
-    border: 1px solid var(--border);
-    padding: 20px 20px max(24px, env(safe-area-inset-bottom));
-    display: flex; flex-direction: column; gap: 12px;
-  }
+  .modal { width: 100%; max-width: 480px; background: var(--surface); border-top-left-radius: 22px; border-top-right-radius: 22px; border: 1px solid var(--border); padding: 20px 20px max(24px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; }
   .modal h3 { margin: 0; font-size: 18px; }
   .modal p { margin: 0; font-size: 13px; color: var(--muted); }
 
@@ -362,7 +239,6 @@
 </head>
 <body>
 
-<!-- HOME VIEW -->
 <div id="homeView" class="view active">
   <header class="topbar">
     <div class="brand">
@@ -374,7 +250,7 @@
     </div>
     <div class="top-right">
       <button class="lang-btn" id="langBtnHome" onclick="toggleLanguage()">English</button>
-      <span class="count-pill" id="tplCountPill">26 टेम्प्लेट</span>
+      <span class="count-pill" id="tplCountPill">33 टेम्प्लेट</span>
     </div>
   </header>
   <div class="accent-line"><div class="left"></div><div class="right"></div></div>
@@ -392,24 +268,12 @@
     <div id="draftsContainer"></div>
   </div>
 
-  <!-- सानो Home Banner Ad -->
-  <div class="ad-strip ad-strip-home">
-    <div class="ad-scale-box" id="homeAdSlot"></div>
-  </div>
-
   <nav class="bottom-nav">
-    <button class="nav-btn active" id="navTemplatesBtn" onclick="switchHomeTab('templates')">
-      <span>🎨</span>
-      <span id="navTemplatesLabel">टेम्प्लेट</span>
-    </button>
-    <button class="nav-btn" id="navDraftsBtn" onclick="switchHomeTab('drafts')">
-      <span>🔖</span>
-      <span id="navDraftsLabel">मेरा कार्ड (0)</span>
-    </button>
+    <button class="nav-btn active" id="navTemplatesBtn" onclick="switchHomeTab('templates')"><span>🎨</span><span id="navTemplatesLabel">टेम्प्लेट</span></button>
+    <button class="nav-btn" id="navDraftsBtn" onclick="switchHomeTab('drafts')"><span>🔖</span><span id="navDraftsLabel">मेरा कार्ड (0)</span></button>
   </nav>
 </div>
 
-<!-- EDITOR VIEW -->
 <div id="editorView" class="view">
   <div class="editor-shell">
     <div class="editor-top">
@@ -431,10 +295,6 @@
         <div class="stage">
           <canvas id="previewCanvas" width="1080" height="1350"></canvas>
           <div class="stage-hint" id="stageHint">फोटो सार्न तानेर र जुम गर्न स्क्रोल गर्नुहोस्</div>
-        </div>
-        <!-- सानो Editor Banner Ad -->
-        <div class="ad-strip ad-strip-editor">
-          <div class="ad-scale-box" id="editorAdSlot"></div>
         </div>
       </div>
 
@@ -462,15 +322,12 @@
               <div class="field-label" id="lblHeadline">मुख्य हेडलाइन / उद्धरण</div>
               <textarea id="inpHeadline" rows="3" placeholder="यहाँ समाचार वा उद्धरण लेख्नुहोस्..."></textarea>
             </div>
-
             <div class="color-box">
               <div class="field-label" style="margin:0;">
                 <span id="lblWordColor">🌈 अक्षर / शब्दमा अलग रङ लगाउनुहोस्</span>
                 <button class="btn btn-outline btn-sm" id="btnClearWordColors" onclick="clearAllWordColors()">सबै हटाउनुहोस्</button>
               </div>
-              <div class="helper-note" id="lblWordHelp">
-                पहिले रङ छान्नुहोस्, अनि तलको शब्दमा ट्याप गर्नुहोस् — त्यो शब्द मात्र रंगीन हुन्छ!
-              </div>
+              <div class="helper-note" id="lblWordHelp">पहिले रङ छान्नुहोस्, अनि तलको शब्दमा ट्याप गर्नुहोस् — त्यो शब्द मात्र रंगीन हुन्छ!</div>
               <div class="swatches" id="activeWordColorSwatches"></div>
               <div class="row2">
                 <button class="btn btn-primary btn-sm" id="btnApplySelection" onclick="applyColorToSelection()">✦ छानेको टेक्स्टमा रङ</button>
@@ -478,102 +335,54 @@
               </div>
               <div class="word-chips" id="wordChips"></div>
             </div>
-
-            <div class="toggle-row">
-              <span id="lblTagToggle">माथि ट्याग (ब्रेकिङ / विशेष)</span>
-              <label class="switch"><input type="checkbox" id="chkTag" /><span class="slider-sw"></span></label>
-            </div>
+            <div class="toggle-row"><span id="lblTagToggle">माथि ट्याग (ब्रेकिङ / विशेष)</span><label class="switch"><input type="checkbox" id="chkTag" /><span class="slider-sw"></span></label></div>
             <div id="tagFields" style="display:none;flex-direction:column;gap:10px;">
               <input type="text" id="inpTagText" placeholder="ब्रेकिङ न्युज" />
-              <div>
-                <div class="field-label" id="lblTagColor">ट्याग रङ</div>
-                <div class="swatches" id="tagColorSwatches"></div>
-              </div>
+              <div><div class="field-label" id="lblTagColor">ट्याग रङ</div><div class="swatches" id="tagColorSwatches"></div></div>
             </div>
-
-            <div class="toggle-row">
-              <span id="lblQuoteToggle">ठूलो उद्धरण चिन्ह ( “ )</span>
-              <label class="switch"><input type="checkbox" id="chkQuoteMark" /><span class="slider-sw"></span></label>
-            </div>
+            <div class="toggle-row"><span id="lblQuoteToggle">ठूलो उद्धरण चिन्ह ( “ )</span><label class="switch"><input type="checkbox" id="chkQuoteMark" /><span class="slider-sw"></span></label></div>
             <div id="quoteFields" style="display:none;flex-direction:column;gap:10px;">
-              <div>
-                <div class="field-label" id="lblQuoteColor">चिन्हको रङ</div>
-                <div class="swatches" id="quoteColorSwatches"></div>
-              </div>
-              <div>
-                <div class="field-label"><span id="lblQuoteSize">चिन्हको साइज</span> <span class="val" id="valQuoteSize">100%</span></div>
-                <input type="range" id="rngQuoteSize" min="0.65" max="1.45" step="0.02" />
-              </div>
+              <div><div class="field-label" id="lblQuoteColor">चिन्हको रङ</div><div class="swatches" id="quoteColorSwatches"></div></div>
+              <div><div class="field-label"><span id="lblQuoteSize">चिन्हको साइज</span> <span class="val" id="valQuoteSize">100%</span></div><input type="range" id="rngQuoteSize" min="0.65" max="1.45" step="0.02" /></div>
             </div>
-
-            <div class="toggle-row">
-              <span id="lblAuthorToggle">लेखक / वक्ताको नाम र पद</span>
-              <label class="switch"><input type="checkbox" id="chkAuthor" /><span class="slider-sw"></span></label>
-            </div>
+            <div class="toggle-row"><span id="lblAuthorToggle">लेखक / वक्ताको नाम र पद</span><label class="switch"><input type="checkbox" id="chkAuthor" /><span class="slider-sw"></span></label></div>
             <div id="authorFields" class="row2" style="display:none;">
               <input type="text" id="inpAuthorName" placeholder="नाम" />
               <input type="text" id="inpAuthorRole" placeholder="पद" />
             </div>
-
-            <div class="toggle-row">
-              <span id="lblFooterToggle">तलको लिंक लाइन (कमेन्टमा)</span>
-              <label class="switch"><input type="checkbox" id="chkFooter" /><span class="slider-sw"></span></label>
-            </div>
+            <div class="toggle-row"><span id="lblFooterToggle">तलको लिंक लाइन (कमेन्टमा)</span><label class="switch"><input type="checkbox" id="chkFooter" /><span class="slider-sw"></span></label></div>
             <div id="footerFields" style="display:none;flex-direction:column;gap:10px;">
               <div class="row2">
                 <input type="text" id="inpFooterLeft" placeholder="समाचारको लिंक" />
                 <input type="text" id="inpFooterRight" placeholder="कमेन्टमा" />
               </div>
-              <div class="toggle-row">
-                <span id="lblFooterArrow">घुमाउरो वाण चिन्ह (⤳)</span>
-                <label class="switch"><input type="checkbox" id="chkFooterArrow" /><span class="slider-sw"></span></label>
-              </div>
+              <div class="toggle-row"><span id="lblFooterArrow">घुमाउरो वाण चिन्ह (⤳)</span><label class="switch"><input type="checkbox" id="chkFooterArrow" /><span class="slider-sw"></span></label></div>
             </div>
           </div>
 
           <div class="tab-pane" id="tab-photo">
+            <div id="multiSlotBox" style="display:none;flex-direction:column;gap:6px;">
+              <div class="field-label" id="lblPhotoSlot">मिलाउने / अपलोड गर्ने तस्बिर छान्नुहोस्</div>
+              <div class="slot-picker" id="photoSlotPicker"></div>
+              <div class="helper-note" id="lblMultiSlotHint">क्यानभासको कुनै पनि तस्बिरमा ट्याप गरेर हातले तान्दै मिलाउन सकिन्छ।</div>
+            </div>
             <div class="row2">
               <button class="btn btn-primary" id="btnPickPhoto" onclick="document.getElementById('photoFile').click()">📁 फोटो छान्नुहोस्</button>
               <button class="btn btn-outline" id="btnSwapSamplePhoto" onclick="cycleSamplePhoto()">🎲 अर्को मान्छेको फोटो</button>
             </div>
             <button class="btn btn-outline" id="btnResetPhoto" onclick="resetPhotoTransform()">↻ रिसेट फोटो पोजिसन</button>
             <input type="file" id="photoFile" accept="image/*" style="display:none;" />
-
-            <div>
-              <div class="field-label" id="lblSolidBg">सादा रङ / ग्रेडियन्ट ब्याकग्राउन्ड</div>
-              <div class="swatches" id="solidBgSwatches"></div>
-            </div>
-
+            <div><div class="field-label" id="lblSolidBg">सादा रङ / ग्रेडियन्ट ब्याकग्राउन्ड</div><div class="swatches" id="solidBgSwatches"></div></div>
             <div id="photoAdjustFields" style="display:flex;flex-direction:column;gap:12px;">
-              <div>
-                <div class="field-label"><span id="lblPhotoScale">फोटो जुम</span> <span class="val" id="valPhotoScale">100%</span></div>
-                <input type="range" id="rngPhotoScale" min="0.7" max="2.6" step="0.02" />
-              </div>
-              <div>
-                <div class="field-label"><span id="lblBrightness">उज्यालो (Brightness)</span> <span class="val" id="valBrightness">100%</span></div>
-                <input type="range" id="rngBrightness" min="0.45" max="1.35" step="0.02" />
-              </div>
+              <div><div class="field-label"><span id="lblPhotoScale">फोटो जुम</span> <span class="val" id="valPhotoScale">100%</span></div><input type="range" id="rngPhotoScale" min="0.7" max="2.6" step="0.02" /></div>
+              <div><div class="field-label"><span id="lblBrightness">उज्यालो (Brightness)</span> <span class="val" id="valBrightness">100%</span></div><input type="range" id="rngBrightness" min="0.45" max="1.35" step="0.02" /></div>
             </div>
-
             <div class="divider-line"></div>
-
-            <div class="toggle-row">
-              <span id="lblGradient">तलको सेड / ग्रेडियन्ट</span>
-              <label class="switch"><input type="checkbox" id="chkGradient" /><span class="slider-sw"></span></label>
-            </div>
+            <div class="toggle-row"><span id="lblGradient">तलको सेड / ग्रेडियन्ट</span><label class="switch"><input type="checkbox" id="chkGradient" /><span class="slider-sw"></span></label></div>
             <div id="gradientFields" style="display:flex;flex-direction:column;gap:12px;">
-              <div>
-                <div class="field-label" id="lblGradColor">सेड रङ</div>
-                <div class="swatches" id="gradColorSwatches"></div>
-              </div>
-              <div>
-                <div class="field-label"><span id="lblGradHeight">सेडको उचाइ</span> <span class="val" id="valGradHeight">55%</span></div>
-                <input type="range" id="rngGradHeight" min="0.18" max="0.88" step="0.01" />
-              </div>
-              <div>
-                <div class="field-label"><span id="lblGradOpacity">सेडको गाढापन</span> <span class="val" id="valGradOpacity">100%</span></div>
-                <input type="range" id="rngGradOpacity" min="0.1" max="1.0" step="0.02" />
-              </div>
+              <div><div class="field-label" id="lblGradColor">सेड रङ</div><div class="swatches" id="gradColorSwatches"></div></div>
+              <div><div class="field-label"><span id="lblGradHeight">सेडको उचाइ</span> <span class="val" id="valGradHeight">55%</span></div><input type="range" id="rngGradHeight" min="0.18" max="0.88" step="0.01" /></div>
+              <div><div class="field-label"><span id="lblGradOpacity">सेडको गाढापन</span> <span class="val" id="valGradOpacity">100%</span></div><input type="range" id="rngGradOpacity" min="0.1" max="1.0" step="0.02" /></div>
             </div>
           </div>
 
@@ -589,98 +398,34 @@
                 <button class="seg-btn" data-layout="top_bar" onclick="setLayout('top_bar')">माथि ब्यानर</button>
               </div>
             </div>
-
-            <div>
-              <div class="field-label" id="lblTheme">कार्ड थिम</div>
-              <div class="row2">
-                <button class="seg-btn" id="btnDarkPreset" onclick="applyThemePreset('dark')">🌙 डार्क मोड</button>
-                <button class="seg-btn" id="btnLightPreset" onclick="applyThemePreset('light')">☀️ लाइट मोड</button>
-              </div>
-            </div>
-
-            <div>
-              <div class="field-label" id="lblFont">फन्ट शैली</div>
-              <div class="font-grid" id="fontGrid"></div>
-            </div>
-
-            <div>
-              <div class="field-label" id="lblAlign">अक्षर अलाइनमेन्ट</div>
-              <div class="row3">
-                <button class="seg-btn" data-align="left" onclick="setAlign('left')">बायाँ</button>
-                <button class="seg-btn" data-align="center" onclick="setAlign('center')">बीच</button>
-                <button class="seg-btn" data-align="right" onclick="setAlign('right')">दायाँ</button>
-              </div>
-            </div>
-
-            <div>
-              <div class="field-label"><span id="lblHeadSize">हेडलाइन साइज</span> <span class="val" id="valHeadSize">100%</span></div>
-              <input type="range" id="rngHeadSize" min="0.65" max="1.45" step="0.02" />
-            </div>
-            <div>
-              <div class="field-label"><span id="lblLineHeight">लाइन ग्याप</span> <span class="val" id="valLineHeight">1.24x</span></div>
-              <input type="range" id="rngLineHeight" min="1.05" max="1.65" step="0.02" />
-            </div>
-            <div>
-              <div class="field-label"><span id="lblBottomPad">तलबाट उचाइ</span> <span class="val" id="valBottomPad">6%</span></div>
-              <input type="range" id="rngBottomPad" min="0.03" max="0.28" step="0.005" />
-            </div>
-
-            <div>
-              <div class="field-label" id="lblHeadColor">मुख्य हेडलाइन रङ</div>
-              <div class="swatches" id="headColorSwatches"></div>
-            </div>
-
-            <div class="toggle-row">
-              <span id="lblShadow">अक्षरको छायाँ (Shadow)</span>
-              <label class="switch"><input type="checkbox" id="chkShadow" /><span class="slider-sw"></span></label>
-            </div>
-
+            <div><div class="field-label" id="lblTheme">कार्ड थिम</div><div class="row2"><button class="seg-btn" id="btnDarkPreset" onclick="applyThemePreset('dark')">🌙 डार्क मोड</button><button class="seg-btn" id="btnLightPreset" onclick="applyThemePreset('light')">☀️ लाइट मोड</button></div></div>
+            <div><div class="field-label" id="lblFont">फन्ट शैली</div><div class="font-grid" id="fontGrid"></div></div>
+            <div><div class="field-label" id="lblAlign">अक्षर अलाइनमेन्ट</div><div class="row3"><button class="seg-btn" data-align="left" onclick="setAlign('left')">बायाँ</button><button class="seg-btn" data-align="center" onclick="setAlign('center')">बीच</button><button class="seg-btn" data-align="right" onclick="setAlign('right')">दायाँ</button></div></div>
+            <div><div class="field-label"><span id="lblHeadSize">हेडलाइन साइज</span> <span class="val" id="valHeadSize">100%</span></div><input type="range" id="rngHeadSize" min="0.65" max="1.45" step="0.02" /></div>
+            <div><div class="field-label"><span id="lblLineHeight">लाइन ग्याप</span> <span class="val" id="valLineHeight">1.24x</span></div><input type="range" id="rngLineHeight" min="1.05" max="1.65" step="0.02" /></div>
+            <div><div class="field-label"><span id="lblBottomPad">तलबाट उचाइ</span> <span class="val" id="valBottomPad">6%</span></div><input type="range" id="rngBottomPad" min="0.03" max="0.28" step="0.005" /></div>
+            <div><div class="field-label" id="lblHeadColor">मुख्य हेडलाइन रङ</div><div class="swatches" id="headColorSwatches"></div></div>
+            <div class="toggle-row"><span id="lblShadow">अक्षरको छायाँ (Shadow)</span><label class="switch"><input type="checkbox" id="chkShadow" /><span class="slider-sw"></span></label></div>
             <div class="divider-line"></div>
-
-            <div class="toggle-row">
-              <span id="lblDivider">दुई-रङे धर्का (Divider Bar)</span>
-              <label class="switch"><input type="checkbox" id="chkDivider" /><span class="slider-sw"></span></label>
-            </div>
-            <div id="dividerFields" style="display:flex;flex-direction:column;gap:12px;">
-              <div>
-                <div class="field-label" id="lblDivLeft">बायाँ रङ</div>
-                <div class="swatches" id="divLeftSwatches"></div>
-              </div>
-              <div>
-                <div class="field-label" id="lblDivRight">दायाँ रङ</div>
-                <div class="swatches" id="divRightSwatches"></div>
-              </div>
-              <div>
-                <div class="field-label"><span id="lblDivWidth">धर्काको लम्बाइ</span> <span class="val" id="valDivWidth">44%</span></div>
-                <input type="range" id="rngDivWidth" min="0.22" max="0.88" step="0.01" />
-              </div>
-              <div>
-                <div class="field-label"><span id="lblDivSplit">बायाँ भागको अनुपात</span> <span class="val" id="valDivSplit">28%</span></div>
-                <input type="range" id="rngDivSplit" min="0.10" max="0.90" step="0.01" />
-              </div>
-              <div>
-                <div class="field-label"><span id="lblDivThick">धर्काको मोटाइ</span> <span class="val" id="valDivThick">100%</span></div>
-                <input type="range" id="rngDivThick" min="0.55" max="2.0" step="0.05" />
-              </div>
+            <div class="toggle-row"><span id="lblDivider">दुई-रङे धर्का (Divider Bar)</span><label class="switch"><input type="checkbox" id="chkDivider" /><span class="slider-sw"></span></label></div>
+            <div id="dividerFields" style="display:none;flex-direction:column;gap:12px;">
+              <div><div class="field-label" id="lblDivLeft">बायाँ रङ</div><div class="swatches" id="divLeftSwatches"></div></div>
+              <div><div class="field-label" id="lblDivRight">दायाँ रङ</div><div class="swatches" id="divRightSwatches"></div></div>
+              <div><div class="field-label"><span id="lblDivWidth">धर्काको लम्बाइ</span> <span class="val" id="valDivWidth">44%</span></div><input type="range" id="rngDivWidth" min="0.22" max="0.88" step="0.01" /></div>
+              <div><div class="field-label"><span id="lblDivSplit">बायाँ भागको अनुपात</span> <span class="val" id="valDivSplit">28%</span></div><input type="range" id="rngDivSplit" min="0.10" max="0.90" step="0.01" /></div>
+              <div><div class="field-label"><span id="lblDivThick">धर्काको मोटाइ</span> <span class="val" id="valDivThick">100%</span></div><input type="range" id="rngDivThick" min="0.55" max="2.0" step="0.05" /></div>
             </div>
           </div>
 
           <div class="tab-pane" id="tab-logo">
-            <div class="toggle-row">
-              <span id="lblBadge">लोगो / ब्याच देखाउनुहोस्</span>
-              <label class="switch"><input type="checkbox" id="chkBadge" /><span class="slider-sw"></span></label>
-            </div>
-            <div id="logoFields" style="display:flex;flex-direction:column;gap:12px;">
-              <div>
-                <div class="field-label" id="lblBadgeText">लोगोको अक्षर (जस्तै: DS, N)</div>
-                <input type="text" id="inpBadgeText" maxlength="3" placeholder="DS" />
-              </div>
+            <div class="toggle-row"><span id="lblBadge">लोगो / ब्याच देखाउनुहोस्</span><label class="switch"><input type="checkbox" id="chkBadge" /><span class="slider-sw"></span></label></div>
+            <div id="logoFields" style="display:none;flex-direction:column;gap:12px;">
+              <div><div class="field-label" id="lblBadgeText">लोगोको अक्षर (जस्तै: DS, N)</div><input type="text" id="inpBadgeText" maxlength="3" placeholder="DS" /></div>
               <div class="row2">
                 <button class="btn btn-primary" id="btnPickLogo" onclick="document.getElementById('logoFile').click()">🖼 कस्टम लोगो राख्नुहोस्</button>
                 <button class="btn btn-danger" id="btnRemoveLogo" onclick="removeCustomLogo()">हटाउनुहोस्</button>
               </div>
               <input type="file" id="logoFile" accept="image/*" style="display:none;" />
-
               <div>
                 <div class="field-label" id="lblBadgePos">स्थान (Position)</div>
                 <div class="row2" style="gap:8px;">
@@ -690,7 +435,6 @@
                   <button class="seg-btn" data-pos="bottom_right" onclick="setBadgePos('bottom_right')">तल दायाँ</button>
                 </div>
               </div>
-
               <div>
                 <div class="field-label" id="lblBadgeShape">आकार (Shape)</div>
                 <div class="row3">
@@ -699,20 +443,14 @@
                   <button class="seg-btn" data-shape="circle" onclick="setBadgeShape('circle')">गोलो</button>
                 </div>
               </div>
-
-              <div>
-                <div class="field-label" id="lblBadgeBg">ब्याच ब्याकग्राउन्ड रङ</div>
-                <div class="swatches" id="badgeBgSwatches"></div>
-              </div>
-              <div>
-                <div class="field-label" id="lblBadgeFg">ब्याच अक्षर रङ</div>
-                <div class="swatches" id="badgeTextSwatches"></div>
-              </div>
-              <div>
-                <div class="field-label"><span id="lblBadgeSize">ब्याचको साइज</span> <span class="val" id="valBadgeSize">100%</span></div>
-                <input type="range" id="rngBadgeSize" min="0.65" max="1.45" step="0.02" />
-              </div>
+              <div><div class="field-label" id="lblBadgeBg">ब्याच ब्याकग्राउन्ड रङ</div><div class="swatches" id="badgeBgSwatches"></div></div>
+              <div><div class="field-label" id="lblBadgeFg">ब्याच अक्षर रङ</div><div class="swatches" id="badgeTextSwatches"></div></div>
+              <div><div class="field-label"><span id="lblBadgeSize">ब्याचको साइज</span> <span class="val" id="valBadgeSize">100%</span></div><input type="range" id="rngBadgeSize" min="0.65" max="1.45" step="0.02" /></div>
             </div>
+          </div>
+
+          <div class="ad-strip ad-strip-editor-end">
+            <div class="grid-ad-box" id="editorAdSlot"></div>
           </div>
         </div>
       </div>
@@ -720,7 +458,6 @@
   </div>
 </div>
 
-<!-- EXPORT MODAL -->
 <div class="modal-backdrop" id="exportModal" onclick="if(event.target===this) closeExportModal()">
   <div class="modal">
     <h3 id="expTitle">कार्ड सेभ / सेयर गर्नुहोस्</h3>
@@ -736,6 +473,7 @@
 <script>
 const BANNER_AD_KEY = "18b9f026b005828f47bdf40372a3c014";
 const BANNER_AD_SCRIPT = `https://www.highrevenueformat.com/${BANNER_AD_KEY}/invoke.js`;
+const AD_EVERY_N_TEMPLATES = 2; // हरेक २ टेम्प्लेट पछाडि banner ad
 
 function mountBannerAd(slotId) {
   const slot = document.getElementById(slotId);
@@ -743,22 +481,31 @@ function mountBannerAd(slotId) {
   if (location.protocol !== "http:" && location.protocol !== "https:") return;
   slot.dataset.loaded = "1";
 
-  window.atOptions = {
-    key: BANNER_AD_KEY,
-    format: "iframe",
-    height: 50,
-    width: 320,
-    params: {}
-  };
-  const s = document.createElement("script");
-  s.type = "text/javascript";
-  s.src = BANNER_AD_SCRIPT;
-  s.async = true;
-  slot.appendChild(s);
+  const iframe = document.createElement("iframe");
+  iframe.style.width = "320px";
+  iframe.style.height = "50px";
+  iframe.style.border = "0";
+  iframe.style.overflow = "hidden";
+  iframe.style.transform = "scale(0.68)";
+  iframe.style.transformOrigin = "center center";
+  iframe.style.margin = "-8px -51px";
+  iframe.setAttribute("scrolling", "no");
+  iframe.setAttribute("frameborder", "0");
+  iframe.setAttribute("loading", "lazy");
+  slot.appendChild(iframe);
+
+  const doc = iframe.contentDocument || iframe.contentWindow?.document;
+  if (!doc) return;
+  const closeScript = "<" + "/script>";
+  doc.open();
+  doc.write(`<!DOCTYPE html><html><body style="margin:0;padding:0;background:transparent;overflow:hidden;">
+    <script>window.atOptions={key:"${BANNER_AD_KEY}",format:"iframe",height:50,width:320,params:{}};${closeScript}
+    <script src="${BANNER_AD_SCRIPT}">${closeScript}
+  </body></html>`);
+  doc.close();
 }
 
 const STORAGE_KEY = "samachar_card_drafts_v3";
-
 const RATIOS = [
   { key: "4:5", w: 1080, h: 1350 },
   { key: "1:1", w: 1080, h: 1080 },
@@ -766,7 +513,7 @@ const RATIOS = [
 ];
 
 const CATEGORIES = [
-  { key: "all", ne: "सबै (26)", en: "All (26)" },
+  { key: "all", ne: "सबै", en: "All" },
   { key: "quote", ne: "उद्धरण", en: "Quotes" },
   { key: "news", ne: "समाचार", en: "News" },
   { key: "breaking", ne: "ब्रेकिङ", en: "Breaking" },
@@ -805,235 +552,101 @@ const REAL_PEOPLE_PHOTOS = [
 ];
 
 const PHRASE_MAP_NE_TO_EN = {
-  "समाचारको लिंक": "News Link",
-  "थप विवरण": "More Details",
-  "विस्तृत समाचार": "Full Story",
-  "पूरा स्कोर": "Full Scorecard",
-  "बजार विश्लेषण": "Market Analysis",
-  "लिंक": "Link",
-  "थप जानकारी": "More Info",
-  "प्रभावित क्षेत्र": "Affected Areas",
-  "ट्रेलर लिंक": "Trailer Link",
-  "रिपोर्ट पढ्नुहोस्": "Read Report",
-  "तालिका हेर्नुहोस्": "View Schedule",
-  "पूर्ण पाठ": "Full Text",
-  "विवरण": "Details",
-  "मौसम विवरण": "Weather Report",
-  "कमेन्टमा": "In Comments",
-  "ब्रेकिङ न्युज": "Breaking News",
-  "ब्रेकिङ न्युज • LIVE": "Breaking News • LIVE",
-  "ताजा अपडेट": "Latest Update",
-  "अर्थ / सेयर बजार अपडेट": "Economy / Stock Update",
-  "मुख्य समाचार": "Top Story",
-  "⚠ जरुरी सूचना": "⚠ Urgent Notice",
-  "मनोरञ्जन": "Entertainment",
-  "स्वास्थ्य टिप्स": "Health Tips",
-  "विशेष रिपोर्ट": "Special Report",
-  "आजको मुख्य समाचार": "Today's Top Story",
-  "राजनीति समाचार": "Politics News",
-  "टेक न्युज": "Tech News",
-  "हार्दिक शुभकामना": "Warm Greetings",
-  "ताजा खबर": "Fresh News",
-  "अभिनेत्री": "Actress",
-  "जनस्वास्थ्य विज्ञ": "Public Health Expert",
-  "आजको बोली": "Thought of the Day",
-  "विशेष उद्धरण": "Featured Quote",
-  "दैनिक जानकारी": "Daily Info",
-  "विचार स्तम्भ": "Opinion Column",
-  "पूर्व राष्ट्रपति, भारत": "Former President, India",
-  "सकारात्मक सोच": "Positive Mindset",
-  "क्लासिक संस्करण": "Classic Edition",
-  "काठमाडौँ, नेपाल": "Kathmandu, Nepal"
+  "समाचारको लिंक": "News Link", "थप विवरण": "More Details", "विस्तृत समाचार": "Full Story",
+  "पूरा स्कोर": "Full Scorecard", "बजार विश्लेषण": "Market Analysis", "लिंक": "Link",
+  "थप जानकारी": "More Info", "प्रभावित क्षेत्र": "Affected Areas", "ट्रेलर लिंक": "Trailer Link",
+  "रिपोर्ट पढ्नुहोस्": "Read Report", "तालिका हेर्नुहोस्": "View Schedule", "पूर्ण पाठ": "Full Text",
+  "विवरण": "Details", "मौसम विवरण": "Weather Report", "कमेन्टमा": "In Comments",
+  "ब्रेकिङ न्युज": "Breaking News", "ब्रेकिङ न्युज • LIVE": "Breaking News • LIVE",
+  "ताजा अपडेट": "Latest Update", "अर्थ / सेयर बजार अपडेट": "Economy / Stock Update",
+  "मुख्य समाचार": "Top Story", "⚠ जरुरी सूचना": "⚠ Urgent Notice", "मनोरञ्जन": "Entertainment",
+  "स्वास्थ्य टिप्स": "Health Tips", "विशेष रिपोर्ट": "Special Report", "आजको मुख्य समाचार": "Today's Top Story",
+  "राजनीति समाचार": "Politics News", "टेक न्युज": "Tech News", "हार्दिक शुभकामना": "Warm Greetings",
+  "ताजा खबर": "Fresh News", "अभिनेत्री": "Actress", "जनस्वास्थ्य विज्ञ": "Public Health Expert",
+  "आजको बोली": "Thought of the Day", "विशेष उद्धरण": "Featured Quote", "दैनिक जानकारी": "Daily Info",
+  "विचार स्तम्भ": "Opinion Column", "पूर्व राष्ट्रपति, भारत": "Former President, India",
+  "सकारात्मक सोच": "Positive Mindset", "क्लासिक संस्करण": "Classic Edition", "काठमाडौँ, नेपाल": "Kathmandu, Nepal"
 };
-
-const PHRASE_MAP_EN_TO_NE = Object.fromEntries(
-  Object.entries(PHRASE_MAP_NE_TO_EN).map(([ne, en]) => [en.toLowerCase(), ne])
-);
+const PHRASE_MAP_EN_TO_NE = Object.fromEntries(Object.entries(PHRASE_MAP_NE_TO_EN).map(([ne, en]) => [en.toLowerCase(), ne]));
 
 const I18N = {
   ne: {
-    brandTitle: "समाचार कार्ड",
-    brandSub: "फोटो, अक्षर रङ, फन्ट र लोगो सबै फेर्न मिल्ने",
-    langToggleHome: "English",
-    langToggleEditor: "EN",
-    tplCount: (n) => `${n} टेम्प्लेट`,
-    draftsTitle: "मेरा सेभ कार्डहरू",
-    draftsCount: (n) => `${n} वटा सुरक्षित डिजाइन`,
-    navTemplates: "टेम्प्लेट",
-    navDrafts: (n) => `मेरा कार्ड (${n})`,
-    save: "सेभ",
+    brandTitle: "समाचार कार्ड", brandSub: "फोटो, अक्षर रङ, फन्ट र लोगो सबै फेर्न मिल्ने",
+    langToggleHome: "English", langToggleEditor: "EN", tplCount: (n) => `${n} टेम्प्लेट`,
+    draftsTitle: "मेरा सेभ कार्डहरू", draftsCount: (n) => `${n} वटा सुरक्षित डिजाइन`,
+    navTemplates: "टेम्प्लेट", navDrafts: (n) => `मेरा कार्ड (${n})`, save: "सेभ",
     stageHint: "फोटो सार्न तानेर र जुम गर्न स्क्रोल गर्नुहोस्",
-    tabTemplates: "टेम्प्लेट",
-    tabText: "टेक्स्ट",
-    tabPhoto: "फोटो",
-    tabStyle: "डिजाइन",
-    tabLogo: "लोगो",
-    keepContent: "हालको टेक्स्ट जोगाएर चेन्ज",
-    tplSwitchHint: "कुनै पनि टेम्प्लेटमा ट्याप गरेर तुरुन्तै डिजाइन बदल्नुहोस्।",
-    headline: "मुख्य हेडलाइन / उद्धरण",
-    wordColor: "🌈 अक्षर / शब्दमा अलग रङ लगाउनुहोस्",
-    clearAll: "सबै हटाउनुहोस्",
-    wordHelp: "पहिले रङ छान्नुहोस्, अनि तलको शब्दमा ट्याप गर्नुहोस् — त्यो शब्द मात्र रंगीन हुन्छ!",
-    applySel: "✦ छानेको टेक्स्टमा रङ",
-    bgOn: "ब्याकग्राउन्ड हाइलाइट: चालु",
-    bgOff: "ब्याकग्राउन्ड हाइलाइट: बन्द",
-    tagToggle: "माथि ट्याग (ब्रेकिङ / विशेष)",
-    tagColor: "ट्याग रङ",
-    quoteToggle: "ठूलो उद्धरण चिन्ह ( “ )",
-    quoteColor: "चिन्हको रङ",
-    quoteSize: "चिन्हको साइज",
-    authorToggle: "लेखक / वक्ताको नाम र पद",
-    authorNamePh: "नाम",
-    authorRolePh: "पद",
-    footerToggle: "तलको लिंक लाइन (कमेन्टमा)",
-    footerLeftPh: "समाचारको लिंक",
-    footerRightPh: "कमेन्टमा",
-    footerArrow: "घुमाउरो वाण चिन्ह (⤳)",
-    pickPhoto: "📁 फोटो छान्नुहोस्",
-    swapSamplePhoto: "🎲 अर्को मान्छेको फोटो",
-    resetPhoto: "↻ रिसेट फोटो पोजिसन",
-    solidBg: "सादा रङ / ग्रेडियन्ट ब्याकग्राउन्ड",
-    photoScale: "फोटो जुम",
-    brightness: "उज्यालो (Brightness)",
-    gradient: "तलको सेड / ग्रेडियन्ट",
-    gradColor: "सेड रङ",
-    gradHeight: "सेडको उचाइ",
-    gradOpacity: "सेडको गाढापन",
-    layout: "लेआउट स्टाइल",
-    layouts: { classic: "क्लासिक", framed: "फ्रेम", glass: "ग्लास बक्स", side_stripe: "साइड धर्का", ticker: "टिभी ब्रेकिङ", top_bar: "माथि ब्यानर" },
-    theme: "कार्ड थिम",
-    darkPreset: "🌙 डार्क मोड",
-    lightPreset: "☀️ लाइट मोड",
-    font: "फन्ट शैली",
-    align: "अक्षर अलाइनमेन्ट",
-    aligns: { left: "बायाँ", center: "बीच", right: "दायाँ" },
-    headSize: "हेडलाइन साइज",
-    lineHeight: "लाइन ग्याप",
-    bottomPad: "तलबाट उचाइ",
-    headColor: "मुख्य हेडलाइन रङ",
-    shadow: "अक्षरको छायाँ (Shadow)",
-    divider: "दुई-रङे धर्का (Divider Bar)",
-    divLeft: "बायाँ रङ",
-    divRight: "दायाँ रङ",
-    divWidth: "धर्काको लम्बाइ",
-    divSplit: "बायाँ भागको अनुपात",
-    divThick: "धर्काको मोटाइ",
-    badge: "लोगो / ब्याच देखाउनुहोस्",
-    badgeText: "लोगोको अक्षर (जस्तै: DS, N)",
-    pickLogo: "🖼 कस्टम लोगो राख्नुहोस्",
-    removeLogo: "हटाउनुहोस्",
-    badgePos: "स्थान (Position)",
+    tabTemplates: "टेम्प्लेट", tabText: "टेक्स्ट", tabPhoto: "फोटो", tabStyle: "डिजाइन", tabLogo: "लोगो",
+    keepContent: "हालको टेक्स्ट जोगाएर चेन्ज", tplSwitchHint: "कुनै पनि टेम्प्लेटमा ट्याप गरेर तुरुन्तै डिजाइन बदल्नुहोस्।",
+    headline: "मुख्य हेडलाइन / उद्धरण", wordColor: "🌈 अक्षर / शब्दमा अलग रङ लगाउनुहोस्",
+    clearAll: "सबै हटाउनुहोस्", wordHelp: "पहिले रङ छान्नुहोस्, अनि तलको शब्दमा ट्याप गर्नुहोस् — त्यो शब्द मात्र रंगीन हुन्छ!",
+    applySel: "✦ छानेको टेक्स्टमा रङ", bgOn: "ब्याकग्राउन्ड हाइलाइट: चालु", bgOff: "ब्याकग्राउन्ड हाइलाइट: बन्द",
+    tagToggle: "माथि ट्याग (ब्रेकिङ / विशेष)", tagColor: "ट्याग रङ", quoteToggle: "ठूलो उद्धरण चिन्ह ( “ )",
+    quoteColor: "चिन्हको रङ", quoteSize: "चिन्हको साइज", authorToggle: "लेखक / वक्ताको नाम र पद",
+    authorNamePh: "नाम", authorRolePh: "पद", footerToggle: "तलको लिंक लाइन (कमेन्टमा)",
+    footerLeftPh: "समाचारको लिंक", footerRightPh: "कमेन्टमा", footerArrow: "घुमाउरो वाण चिन्ह (⤳)",
+    photoSlot: "मिलाउने / अपलोड गर्ने तस्बिर छान्नुहोस्",
+    multiSlotHint: "क्यानभासको कुनै पनि तस्बिरमा ट्याप गरेर हातले तान्दै मिलाउन सकिन्छ।",
+    slotLabel: (i) => `तस्बिर ${i + 1}`,
+    pickPhoto: "📁 फोटो छान्नुहोस्", swapSamplePhoto: "🎲 अर्को मान्छेको फोटो", resetPhoto: "↻ रिसेट फोटो पोजिसन",
+    solidBg: "सादा रङ / ग्रेडियन्ट ब्याकग्राउन्ड", photoScale: "फोटो जुम", brightness: "उज्यालो (Brightness)",
+    gradient: "तलको सेड / ग्रेडियन्ट", gradColor: "सेड रङ", gradHeight: "सेडको उचाइ", gradOpacity: "सेडको गाढापन",
+    layout: "लेआउट स्टाइल", layouts: { classic: "क्लासिक", framed: "फ्रेम", glass: "ग्लास बक्स", side_stripe: "साइड धर्का", ticker: "टिभी ब्रेकिङ", top_bar: "माथि ब्यानर" },
+    theme: "कार्ड थिम", darkPreset: "🌙 डार्क मोड", lightPreset: "☀️ लाइट मोड", font: "फन्ट शैली",
+    align: "अक्षर अलाइनमेन्ट", aligns: { left: "बायाँ", center: "बीच", right: "दायाँ" },
+    headSize: "हेडलाइन साइज", lineHeight: "लाइन ग्याप", bottomPad: "तलबाट उचाइ", headColor: "मुख्य हेडलाइन रङ",
+    shadow: "अक्षरको छायाँ (Shadow)", divider: "दुई-रङे धर्का (Divider Bar)", divLeft: "बायाँ रङ", divRight: "दायाँ रङ",
+    divWidth: "धर्काको लम्बाइ", divSplit: "बायाँ भागको अनुपात", divThick: "धर्काको मोटाइ",
+    badge: "लोगो / ब्याच देखाउनुहोस्", badgeText: "लोगोको अक्षर (जस्तै: DS, N)", pickLogo: "🖼 कस्टम लोगो राख्नुहोस्",
+    removeLogo: "हटाउनुहोस्", badgePos: "स्थान (Position)",
     positions: { top_left: "माथि बायाँ", top_right: "माथि दायाँ", bottom_left: "तल बायाँ", bottom_right: "तल दायाँ" },
-    badgeShape: "आकार (Shape)",
-    shapes: { square: "वर्ग", rounded: "गोल कुना", circle: "गोलो" },
-    badgeBg: "ब्याच ब्याकग्राउन्ड रङ",
-    badgeFg: "ब्याच अक्षर रङ",
-    badgeSize: "ब्याचको साइज",
-    expTitle: "कार्ड सेभ / सेयर गर्नुहोस्",
-    expRes: (w, h) => `उच्च गुणस्तर PNG (${w} × ${h} px)`,
-    dlPng: "⬇ ग्यालरीमा डाउनलोड (PNG)",
-    sharePng: "↗ सेयर गर्नुहोस्",
-    saveDraftModal: "🔖 ड्राफ्टमा सुरक्षित राख्नुहोस्",
-    emptyTitle: "अहिलेसम्म कुनै कार्ड सेभ छैन",
-    emptyDesc: "टेम्प्लेट छानेर आफ्नो समाचार वा उद्धरण कार्ड बनाउनुहोस् र सुरक्षित राख्नुहोस्।",
-    emptyBtn: "टेम्प्लेट हेर्नुहोस्",
-    copy: "कपी",
-    toastLangEn: "Converted to English (News Link / In Comments updated)",
-    toastLangNe: "नेपालीमा रूपान्तरण गरियो",
-    toastTplChanged: "टेम्प्लेट बदलियो",
-    toastPhotoSwapped: "नयाँ मान्छेको फोटो राखियो"
+    badgeShape: "आकार (Shape)", shapes: { square: "वर्ग", rounded: "गोल कुना", circle: "गोलो" },
+    badgeBg: "ब्याच ब्याकग्राउन्ड रङ", badgeFg: "ब्याच अक्षर रङ", badgeSize: "ब्याचको साइज",
+    expTitle: "कार्ड सेभ / सेयर गर्नुहोस्", expRes: (w, h) => `उच्च गुणस्तर PNG (${w} × ${h} px)`,
+    dlPng: "⬇ ग्यालरीमा डाउनलोड (PNG)", sharePng: "↗ सेयर गर्नुहोस्", saveDraftModal: "🔖 ड्राफ्टमा सुरक्षित राख्नुहोस्",
+    emptyTitle: "अहिलेसम्म कुनै कार्ड सेभ छैन", emptyDesc: "टेम्प्लेट छानेर आफ्नो समाचार वा उद्धरण कार्ड बनाउनुहोस् र सुरक्षित राख्नुहोस्।",
+    emptyBtn: "टेम्प्लेट हेर्नुहोस्", copy: "कपी", adLabel: "Ad",
+    toastLangEn: "Converted to English", toastLangNe: "नेपालीमा रूपान्तरण गरियो",
+    toastTplChanged: "टेम्प्लेट बदलियो", toastPhotoSwapped: "नयाँ मान्छेको फोटो राखियो"
   },
   en: {
-    brandTitle: "News Card Studio",
-    brandSub: "Photos, word colors, fonts & logos",
-    langToggleHome: "नेपाली",
-    langToggleEditor: "NE",
-    tplCount: (n) => `${n} Templates`,
-    draftsTitle: "Saved Cards",
-    draftsCount: (n) => `${n} saved designs`,
-    navTemplates: "Templates",
-    navDrafts: (n) => `My Cards (${n})`,
-    save: "Save",
+    brandTitle: "News Card Studio", brandSub: "Photos, word colors, fonts & logos",
+    langToggleHome: "नेपाली", langToggleEditor: "NE", tplCount: (n) => `${n} Templates`,
+    draftsTitle: "Saved Cards", draftsCount: (n) => `${n} saved designs`,
+    navTemplates: "Templates", navDrafts: (n) => `My Cards (${n})`, save: "Save",
     stageHint: "Drag to move photo, scroll to zoom",
-    tabTemplates: "Templates",
-    tabText: "Text",
-    tabPhoto: "Photo",
-    tabStyle: "Style",
-    tabLogo: "Logo",
-    keepContent: "Keep text when switching",
-    tplSwitchHint: "Tap any template to switch the design immediately.",
-    headline: "Headline / Quote",
-    wordColor: "🌈 Color individual words",
-    clearAll: "Clear all",
-    wordHelp: "Pick a color first, then tap a word below — only that word changes color.",
-    applySel: "✦ Color selected text",
-    bgOn: "BG Highlight: ON",
-    bgOff: "BG Highlight: OFF",
-    tagToggle: "Top Tag (Breaking / Special)",
-    tagColor: "Tag color",
-    quoteToggle: "Large Quote Mark ( “ )",
-    quoteColor: "Quote color",
-    quoteSize: "Quote size",
-    authorToggle: "Author / Speaker name & role",
-    authorNamePh: "Name",
-    authorRolePh: "Role",
-    footerToggle: "Footer link line (In Comments)",
-    footerLeftPh: "News Link",
-    footerRightPh: "In Comments",
-    footerArrow: "Curved arrow (⤳)",
-    pickPhoto: "📁 Choose photo",
-    swapSamplePhoto: "🎲 Another person photo",
-    resetPhoto: "↻ Reset photo position",
-    solidBg: "Solid / Gradient background",
-    photoScale: "Photo zoom",
-    brightness: "Brightness",
-    gradient: "Bottom gradient shade",
-    gradColor: "Shade color",
-    gradHeight: "Shade height",
-    gradOpacity: "Shade opacity",
-    layout: "Layout style",
-    layouts: { classic: "Classic", framed: "Framed", glass: "Glass Box", side_stripe: "Side Stripe", ticker: "TV Ticker", top_bar: "Top Banner" },
-    theme: "Card theme",
-    darkPreset: "🌙 Dark Mode",
-    lightPreset: "☀️ Light Mode",
-    font: "Font family",
-    align: "Text alignment",
-    aligns: { left: "Left", center: "Center", right: "Right" },
-    headSize: "Headline size",
-    lineHeight: "Line spacing",
-    bottomPad: "Bottom padding",
-    headColor: "Headline color",
-    shadow: "Text shadow",
-    divider: "Two-tone divider bar",
-    divLeft: "Left color",
-    divRight: "Right color",
-    divWidth: "Divider width",
-    divSplit: "Left split",
-    divThick: "Thickness",
-    badge: "Show logo / badge",
-    badgeText: "Badge letters (e.g. DS, N)",
-    pickLogo: "🖼 Upload custom logo",
-    removeLogo: "Remove",
-    badgePos: "Position",
+    tabTemplates: "Templates", tabText: "Text", tabPhoto: "Photo", tabStyle: "Style", tabLogo: "Logo",
+    keepContent: "Keep text when switching", tplSwitchHint: "Tap any template to switch the design immediately.",
+    headline: "Headline / Quote", wordColor: "🌈 Color individual words",
+    clearAll: "Clear all", wordHelp: "Pick a color first, then tap a word below — only that word changes color.",
+    applySel: "✦ Color selected text", bgOn: "BG Highlight: ON", bgOff: "BG Highlight: OFF",
+    tagToggle: "Top Tag (Breaking / Special)", tagColor: "Tag color", quoteToggle: "Large Quote Mark ( “ )",
+    quoteColor: "Quote color", quoteSize: "Quote size", authorToggle: "Author / Speaker name & role",
+    authorNamePh: "Name", authorRolePh: "Role", footerToggle: "Footer link line (In Comments)",
+    footerLeftPh: "News Link", footerRightPh: "In Comments", footerArrow: "Curved arrow (⤳)",
+    photoSlot: "Select photo slot to upload / adjust",
+    multiSlotHint: "Tap any photo slot on the canvas to drag & adjust it.",
+    slotLabel: (i) => `Photo ${i + 1}`,
+    pickPhoto: "📁 Choose photo", swapSamplePhoto: "🎲 Another person photo", resetPhoto: "↻ Reset photo position",
+    solidBg: "Solid / Gradient background", photoScale: "Photo zoom", brightness: "Brightness",
+    gradient: "Bottom gradient shade", gradColor: "Shade color", gradHeight: "Shade height", gradOpacity: "Shade opacity",
+    layout: "Layout style", layouts: { classic: "Classic", framed: "Framed", glass: "Glass Box", side_stripe: "Side Stripe", ticker: "TV Ticker", top_bar: "Top Banner" },
+    theme: "Card theme", darkPreset: "🌙 Dark Mode", lightPreset: "☀️ Light Mode", font: "Font family",
+    align: "Text alignment", aligns: { left: "Left", center: "Center", right: "Right" },
+    headSize: "Headline size", lineHeight: "Line spacing", bottomPad: "Bottom padding", headColor: "Headline color",
+    shadow: "Text shadow", divider: "Two-tone divider bar", divLeft: "Left color", divRight: "Right color",
+    divWidth: "Divider width", divSplit: "Left split", divThick: "Thickness",
+    badge: "Show logo / badge", badgeText: "Badge letters (e.g. DS, N)", pickLogo: "🖼 Upload custom logo",
+    removeLogo: "Remove", badgePos: "Position",
     positions: { top_left: "Top Left", top_right: "Top Right", bottom_left: "Bottom Left", bottom_right: "Bottom Right" },
-    badgeShape: "Shape",
-    shapes: { square: "Square", rounded: "Rounded", circle: "Circle" },
-    badgeBg: "Badge background",
-    badgeFg: "Badge text color",
-    badgeSize: "Badge size",
-    expTitle: "Save / Share Card",
-    expRes: (w, h) => `High-res PNG (${w} × ${h} px)`,
-    dlPng: "⬇ Download to Gallery (PNG)",
-    sharePng: "↗ Share",
-    saveDraftModal: "🔖 Save to Drafts",
-    emptyTitle: "No saved cards yet",
-    emptyDesc: "Pick a template, customize your news or quote card, and save it here.",
-    emptyBtn: "Browse Templates",
-    copy: "Copy",
-    toastLangEn: "Converted to English (News Link / In Comments updated)",
-    toastLangNe: "नेपालीमा रूपान्तरण गरियो",
-    toastTplChanged: "Template switched",
-    toastPhotoSwapped: "Swapped to another person photo"
+    badgeShape: "Shape", shapes: { square: "Square", rounded: "Rounded", circle: "Circle" },
+    badgeBg: "Badge background", badgeFg: "Badge text color", badgeSize: "Badge size",
+    expTitle: "Save / Share Card", expRes: (w, h) => `High-res PNG (${w} × ${h} px)`,
+    dlPng: "⬇ Download to Gallery (PNG)", sharePng: "↗ Share", saveDraftModal: "🔖 Save to Drafts",
+    emptyTitle: "No saved cards yet", emptyDesc: "Pick a template, customize your news or quote card, and save it here.",
+    emptyBtn: "Browse Templates", copy: "Copy", adLabel: "Ad",
+    toastLangEn: "Converted to English", toastLangNe: "नेपालीमा रूपान्तरण गरियो",
+    toastTplChanged: "Template switched", toastPhotoSwapped: "Swapped to another person photo"
   }
 };
 
@@ -1044,42 +657,36 @@ const FONTS = [
   { key: "Khand", label: "खण्ड", sample: "समाचार" },
   { key: "Poppins", label: "पोपिन्स", sample: "News" }
 ];
-
 const TEXT_COLORS = ["#ffffff","#111111","#ffb800","#e52236","#f4432c","#38bdf8","#22c55e","#ec4899","#d1d5db"];
 const ACCENT_COLORS = ["#e52236","#d61f26","#f4432c","#ffb800","#111111","#ffffff","#0f766e","#2563eb","#7c3aed","#ec4899"];
 const GRAD_COLORS = ["#000000","#ffffff","#0b2414","#0c1833","#3b0912","#1e2026","#f5f3ee","#1f1135"];
 const SOLID_BACKGROUNDS = [
-  ["#102a18", "#000000"],
-  ["#0e1b3a", "#050914"],
-  ["#5a0b18", "#140206"],
-  ["#3f3530", "#12100f"],
-  ["#e5e7eb", "#ffffff"],
-  ["#faf6ee", "#ebe3d5"],
-  ["#1d1145", "#090717"],
-  ["#0a363c", "#041417"]
+  ["#102a18", "#000000"], ["#0e1b3a", "#050914"], ["#5a0b18", "#140206"], ["#3f3530", "#12100f"],
+  ["#e5e7eb", "#ffffff"], ["#faf6ee", "#ebe3d5"], ["#1d1145", "#090717"], ["#0a363c", "#041417"]
 ];
+
+function mkSlot(url, scale = 1.05, ox = 0, oy = -0.05, br = 0.96) {
+  return { url, dataUrl: url, scale, offsetX: ox, offsetY: oy, brightness: br };
+}
 
 function mkTpl(index, overrides) {
   const photoUrl = overrides.photoUrl || REAL_PEOPLE_PHOTOS[index % REAL_PEOPLE_PHOTOS.length];
+  const photoCount = overrides.photoCount || 1;
+  const defaultSlots = Array.from({ length: photoCount }, (_, k) =>
+    mkSlot(REAL_PEOPLE_PHOTOS[(index + k * 3) % REAL_PEOPLE_PHOTOS.length], 1.05, 0, -0.05, 0.96)
+  );
   return {
-    layout: "classic",
-    frameColor: "#ffb800",
-    accentBarColor: "#e52236",
-    glassColor: "rgba(12,14,20,0.72)",
-    bannerText: "ब्रेकिङ न्युज",
-    isDark: true,
-    ratio: "4:5",
-    bgStart: "#153d21",
-    bgEnd: "#040805",
-    photoUrl,
-    photoDataUrl: photoUrl,
-    photoScale: 1.05, photoOffsetX: 0, photoOffsetY: -0.06, photoBrightness: 0.96,
+    layout: "classic", frameColor: "#ffb800", accentBarColor: "#e52236", glassColor: "rgba(12,14,20,0.72)",
+    bannerText: "ब्रेकिङ न्युज", isDark: true, ratio: "4:5", bgStart: "#153d21", bgEnd: "#040805",
+    photoCount, collageMode: overrides.collageMode || "split_h",
+    photoSlots: overrides.photoSlots || (photoCount > 1 ? defaultSlots : null),
+    photoUrl, photoDataUrl: photoUrl, photoScale: 1.05, photoOffsetX: 0, photoOffsetY: -0.06, photoBrightness: 0.96,
     showGradient: true, gradientColor: "#000000", gradientStart: 0.42, gradientOpacity: 0.98,
-    showBadge: true, badgeText: "DS", badgeImageDataUrl: null, badgePos: "top_left", badgeShape: "square", badgeBg: "#e52236", badgeTextColor: "#ffffff", badgeSize: 1,
+    showBadge: true, badgeText: "DS", badgeImageDataUrl: null, badgePos: "top_left", badgeShape: "square",
+    badgeBg: "#e52236", badgeTextColor: "#ffffff", badgeSize: 1,
     showTag: false, tagText: "ब्रेकिङ न्युज", tagBg: "#e52236", tagTextColor: "#ffffff",
     showQuoteMark: false, quoteColor: "#f4432c", quoteSize: 1,
-    headline: "मुख्य समाचार शीर्षक",
-    wordColors: {},
+    headline: "मुख्य समाचार शीर्षक", wordColors: {},
     font: "Noto Sans Devanagari", headSize: 0.98, lineHeight: 1.26, headColor: "#ffffff", align: "center", shadow: true, bottomPad: 0.055,
     showDivider: true, divLeft: "#d61f26", divRight: "#ffffff", divSplit: 0.30, divWidth: 0.70, divThick: 1.0,
     showAuthor: false, authorName: "", authorRole: "", authorNameColor: "#ffffff", authorRoleColor: "#dadce2",
@@ -1089,46 +696,50 @@ function mkTpl(index, overrides) {
 }
 
 const TEMPLATES = [
-  mkTpl(0, { id: "tpl_quote_dark", title: "उद्धरण • डार्क", titleEn: "Quote • Dark", category: "quote", isDark: true, ratio: "4:5", bgStart: "#4a433d", bgEnd: "#0d0c0b", gradientColor: "#000000", gradientStart: 0.45, gradientOpacity: 1, badgePos: "top_right", badgeShape: "square", badgeBg: "#e52236", badgeTextColor: "#ffffff", showQuoteMark: true, quoteColor: "#f4432c", quoteSize: 1.05, headline: "मङ्सिर लागे सङै हरेक दिन\nजोडी बाँधिने क्रम बढ्दो", headlineEn: "As November arrives, marriages\nare rising every single day", font: "Noto Sans Devanagari", headSize: 1.02, lineHeight: 1.24, headColor: "#ffffff", align: "center", shadow: true, bottomPad: 0.055, divLeft: "#d61f26", divRight: "#ffb800", divSplit: 0.25, divWidth: 0.44, divThick: 1.1, showAuthor: true, authorName: "सम्झना लम्साल", authorRole: "अभिनेत्री", authorNameColor: "#ffffff", authorRoleColor: "#e0e2e7", showFooter: false }),
-  mkTpl(1, { id: "tpl_news_light", title: "समाचार • लाइट", titleEn: "News • Light", category: "news", isDark: false, ratio: "4:5", bgStart: "#d5d8dc", bgEnd: "#f4f5f6", gradientColor: "#ffffff", gradientStart: 0.48, gradientOpacity: 0.98, badgePos: "top_left", badgeShape: "square", badgeBg: "#e52236", badgeTextColor: "#ffffff", headline: "नयाँ स्वास्थ्य कार्यक्रम अन्तर्गत\nनिःशुल्क परीक्षण सेवा सुरु हुने ।", headlineEn: "Free screening services to launch\nunder new health program.", font: "Noto Sans Devanagari", headSize: 0.96, lineHeight: 1.28, headColor: "#0a0a0c", align: "center", shadow: false, bottomPad: 0.055, divLeft: "#d61f26", divRight: "#0a0a0c", divSplit: 0.30, divWidth: 0.74, divThick: 1.0, showFooter: true, footerLeft: "समाचारको लिंक", footerRight: "कमेन्टमा", showFooterArrow: true, footerColor: "#141518" }),
-  mkTpl(2, { id: "tpl_news_dark", title: "समाचार • डार्क", titleEn: "News • Dark", category: "news", isDark: true, ratio: "4:5", bgStart: "#153d21", bgEnd: "#040805", gradientColor: "#000000", gradientStart: 0.46, gradientOpacity: 1, badgePos: "top_left", badgeShape: "square", badgeBg: "#e52236", badgeTextColor: "#ffffff", headline: "नयाँ स्वास्थ्य कार्यक्रम अन्तर्गत\nनिःशुल्क परीक्षण सेवा सुरु हुने ।", headlineEn: "Free screening services to launch\nunder new health program.", font: "Noto Sans Devanagari", headSize: 0.96, lineHeight: 1.28, headColor: "#ffffff", align: "center", shadow: true, bottomPad: 0.055, divLeft: "#c81d2a", divRight: "#ffffff", divSplit: 0.30, divWidth: 0.74, divThick: 1.0, showFooter: true, footerLeft: "समाचारको लिंक", footerRight: "कमेन्टमा", showFooterArrow: true, footerColor: "#ffffff" }),
-  mkTpl(3, { id: "tpl_quote_light", title: "उद्धरण • लाइट", titleEn: "Quote • Light", category: "quote", isDark: false, ratio: "4:5", bgStart: "#e3e1dc", bgEnd: "#faf6ee", gradientColor: "#f8f6f2", gradientStart: 0.46, gradientOpacity: 0.98, badgePos: "top_right", badgeShape: "rounded", badgeBg: "#e52236", badgeTextColor: "#ffffff", showQuoteMark: true, quoteColor: "#e52236", quoteSize: 0.95, headline: "शिक्षा र स्वास्थ्य नै\nसमृद्ध समाजको पहिलो आधार हो", headlineEn: "Education and health are the\nfirst pillars of a prosperous society", font: "Mukta", headSize: 0.98, lineHeight: 1.25, headColor: "#101114", align: "center", shadow: false, bottomPad: 0.055, divLeft: "#e52236", divRight: "#111111", divSplit: 0.30, divWidth: 0.44, divThick: 1.05, showAuthor: true, authorName: "डा. सरिता पौडेल", authorRole: "जनस्वास्थ्य विज्ञ", authorNameColor: "#101114", authorRoleColor: "#525660" }),
-  mkTpl(4, { id: "tpl_breaking_dark", title: "ब्रेकिङ न्युज", titleEn: "Breaking News", category: "breaking", isDark: true, ratio: "4:5", bgStart: "#2c1118", bgEnd: "#09090d", gradientColor: "#0a0a0e", gradientStart: 0.38, gradientOpacity: 1, badgePos: "top_left", badgeShape: "square", badgeBg: "#e52236", badgeTextColor: "#ffffff", showTag: true, tagText: "ब्रेकिङ न्युज", tagBg: "#e52236", tagTextColor: "#ffffff", headline: "देशभर डिजिटल स्वास्थ्य सेवा\nतुरुन्त विस्तार गर्ने घोषणा", headlineEn: "Nationwide expansion of digital\nhealth services announced", font: "Khand", headSize: 1.12, lineHeight: 1.18, headColor: "#ffffff", align: "center", shadow: true, bottomPad: 0.055, divLeft: "#e52236", divRight: "#ffb800", divSplit: 0.35, divWidth: 0.72, divThick: 1.1, showFooter: true, footerLeft: "समाचारको लिंक", footerRight: "कमेन्टमा", showFooterArrow: true, footerColor: "#ffffff" }),
-  mkTpl(5, { id: "tpl_poster_solid", title: "विशेष पोस्टर", titleEn: "Special Poster", category: "breaking", isDark: true, ratio: "1:1", bgStart: "#5a0b18", bgEnd: "#09090c", showGradient: true, gradientColor: "#240409", gradientStart: 0.35, gradientOpacity: 0.94, badgePos: "top_left", badgeShape: "square", badgeBg: "#ffffff", badgeTextColor: "#d61f26", showTag: true, tagText: "ताजा अपडेट", tagBg: "#ffb800", tagTextColor: "#101114", headline: "आजको मुख्य समाचार :\nतपाईंको शहरमा मौसम कस्तो रहनेछ ?", headlineEn: "Today's Top Story:\nWhat will the weather be in your city?", font: "Noto Sans Devanagari", headSize: 0.96, lineHeight: 1.30, headColor: "#ffffff", align: "center", shadow: true, bottomPad: 0.11, divLeft: "#ffb800", divRight: "#ffffff", divSplit: 0.32, divWidth: 0.65, divThick: 1.1, showFooter: true, footerLeft: "थप विवरण", footerRight: "कमेन्टमा", showFooterArrow: true, footerColor: "#f3f4f6" }),
-  mkTpl(6, { id: "tpl_07_tv_breaking", title: "७. टिभी ब्रेकिङ", titleEn: "7. TV Breaking", category: "breaking", layout: "ticker", bannerText: "ब्रेकिङ न्युज • LIVE", accentBarColor: "#e52236", bgStart: "#1a2234", bgEnd: "#06080f", badgePos: "top_right", badgeShape: "rounded", badgeBg: "#ffffff", badgeTextColor: "#d61f26", headline: "संसदबाट महत्वपूर्ण विधेयक\nबहुमतले पारित", headlineEn: "Key bill passed by\nmajority in Parliament", wordColors: { "महत्वपूर्ण": { color: "#ffb800", bg: false }, "Key": { color: "#ffb800", bg: false } }, font: "Khand", headSize: 1.08, lineHeight: 1.16, align: "left", showDivider: false, showFooter: true, footerLeft: "विस्तृत समाचार", footerRight: "कमेन्टमा", bottomPad: 0.08 }),
-  mkTpl(7, { id: "tpl_08_royal_gold", title: "८. रोयल गोल्ड फ्रेम", titleEn: "8. Royal Gold Frame", category: "quote", layout: "framed", frameColor: "#ffb800", bgStart: "#1e1a12", bgEnd: "#070604", badgePos: "top_right", badgeShape: "circle", badgeBg: "#ffb800", badgeTextColor: "#111111", showQuoteMark: true, quoteColor: "#ffb800", quoteSize: 0.92, headline: "मेहनत गर्ने मानिसलाई\nसमयले कहिल्यै धोका दिँदैन", headlineEn: "Time never betrays those\nwho work with dedication", wordColors: { "मेहनत": { color: "#ffb800", bg: false }, "dedication": { color: "#ffb800", bg: false } }, font: "Mukta", headSize: 1.0, divLeft: "#ffb800", divRight: "#ffffff", divWidth: 0.42, showAuthor: true, authorName: "प्रेरणादायक विचार", authorRole: "आजको बोली", bottomPad: 0.09 }),
-  mkTpl(8, { id: "tpl_09_sports_cyan", title: "९. खेलकुद विशेष", titleEn: "9. Sports Special", category: "sports", layout: "side_stripe", accentBarColor: "#38bdf8", bgStart: "#0c1e3c", bgEnd: "#030712", badgePos: "top_right", badgeShape: "square", badgeBg: "#38bdf8", badgeTextColor: "#0a0a0c", showTag: true, tagText: "खेलकुद", tagBg: "#38bdf8", tagTextColor: "#081224", headline: "नेपालले ऐतिहासिक जितसँगै\nसेमिफाइनलमा पक्का स्थान बनायो", headlineEn: "Nepal secures semifinal spot\nwith a historic victory", wordColors: { "ऐतिहासिक": { color: "#ffb800", bg: false }, "historic": { color: "#ffb800", bg: false } }, font: "Khand", headSize: 1.06, lineHeight: 1.18, align: "left", divLeft: "#38bdf8", divRight: "#ffb800", divWidth: 0.56, showFooter: true, footerLeft: "पूरा स्कोर", footerRight: "कमेन्टमा" }),
-  mkTpl(9, { id: "tpl_10_business_emerald", title: "१०. अर्थ र बजार", titleEn: "10. Business Market", category: "business", layout: "top_bar", bannerText: "अर्थ / सेयर बजार अपडेट", accentBarColor: "#0f766e", bgStart: "#092a26", bgEnd: "#030d0b", badgePos: "top_right", badgeShape: "rounded", badgeBg: "#ffb800", badgeTextColor: "#111111", headline: "नेप्से परिसूचकमा आज\nदोहोरो अङ्कको उत्साहजनक वृद्धि", headlineEn: "NEPSE posts strong double-digit\ngains in today's session", wordColors: { "वृद्धि": { color: "#ffb800", bg: false }, "gains": { color: "#ffb800", bg: false } }, font: "Noto Sans Devanagari", headSize: 0.96, align: "center", divLeft: "#22c55e", divRight: "#ffb800", divWidth: 0.62, showFooter: true, footerLeft: "बजार विश्लेषण", footerRight: "कमेन्टमा" }),
-  mkTpl(10, { id: "tpl_11_editorial_light_frame", title: "११. साहित्यिक फ्रेम", titleEn: "11. Editorial Frame", category: "quote", layout: "framed", isDark: false, frameColor: "#d61f26", bgStart: "#f9f6f0", bgEnd: "#efe8dc", showGradient: true, gradientColor: "#f8f6f2", gradientStart: 0.50, gradientOpacity: 0.96, badgePos: "top_left", badgeShape: "circle", badgeBg: "#d61f26", badgeTextColor: "#ffffff", showQuoteMark: true, quoteColor: "#d61f26", quoteSize: 0.88, headline: "शान्ति बाहिर होइन\nआफ्नै मनभित्र खोज्नुपर्छ", headlineEn: "Peace is not outside;\nit lives within your own mind", font: "Mukta", headSize: 1.0, headColor: "#111111", shadow: false, divLeft: "#d61f26", divRight: "#111111", divWidth: 0.40, showAuthor: true, authorName: "साहित्य दर्पण", authorRole: "विशेष उद्धरण", authorNameColor: "#111111", authorRoleColor: "#555555", bottomPad: 0.095 }),
-  mkTpl(11, { id: "tpl_12_glass_dark", title: "१२. ग्लास बक्स डार्क", titleEn: "12. Glass Box Dark", category: "news", layout: "glass", glassColor: "rgba(15,18,26,0.78)", bgStart: "#26334d", bgEnd: "#0b0e14", badgePos: "top_left", badgeShape: "rounded", badgeBg: "#e52236", badgeTextColor: "#ffffff", showTag: true, tagText: "मुख्य समाचार", tagBg: "#e52236", headline: "काठमाडौँमा सार्वजनिक यातायात\nपूर्ण डिजिटल प्रणालीमा जाँदै", headlineEn: "Kathmandu public transit moving\nto full digital ticketing", font: "Noto Sans Devanagari", headSize: 0.90, align: "center", divLeft: "#e52236", divRight: "#ffffff", divWidth: 0.58, showFooter: true, footerLeft: "लिंक", footerRight: "कमेन्टमा", bottomPad: 0.06 }),
-  mkTpl(12, { id: "tpl_13_glass_light", title: "१३. ग्लास बक्स लाइट", titleEn: "13. Glass Box Light", category: "news", layout: "glass", isDark: false, glassColor: "rgba(255,255,255,0.88)", bgStart: "#b8c7d9", bgEnd: "#eef2f6", showGradient: true, gradientColor: "#ffffff", gradientStart: 0.55, gradientOpacity: 0.85, badgePos: "top_right", badgeShape: "rounded", badgeBg: "#111111", badgeTextColor: "#ffffff", headline: "नयाँ पर्यटक वर्षको अवसरमा\nविशेष सहुलियत प्याकेज घोषणा", headlineEn: "Special discount packages unveiled\nfor the new tourism year", font: "Hind", headSize: 0.92, headColor: "#111111", shadow: false, divLeft: "#e52236", divRight: "#111111", divWidth: 0.56, showFooter: true, footerLeft: "थप जानकारी", footerRight: "कमेन्टमा", footerColor: "#111111", bottomPad: 0.06 }),
-  mkTpl(13, { id: "tpl_14_urgent_alert", title: "१४. तत्काल सूचना", titleEn: "14. Urgent Alert", category: "breaking", layout: "top_bar", bannerText: "⚠ जरुरी सूचना", accentBarColor: "#d61f26", bgStart: "#470b14", bgEnd: "#120205", showGradient: true, gradientColor: "#120205", gradientStart: 0.42, gradientOpacity: 0.96, badgePos: "top_right", badgeShape: "square", badgeBg: "#ffffff", badgeTextColor: "#d61f26", headline: "भोलि बिहान ७ बजेदेखि\nविद्युत सेवा अस्थायी रूपमा बन्द हुने", headlineEn: "Power supply temporarily paused\ntomorrow from 7:00 AM", font: "Noto Sans Devanagari", headSize: 0.96, align: "center", divLeft: "#ffb800", divRight: "#ffffff", divWidth: 0.65, showFooter: true, footerLeft: "प्रभावित क्षेत्र", footerRight: "कमेन्टमा" }),
-  mkTpl(14, { id: "tpl_15_cinema_purple", title: "१५. मनोरञ्जन डार्क", titleEn: "15. Cinema Dark", category: "special", layout: "classic", bgStart: "#3b1757", bgEnd: "#0b0512", gradientColor: "#0c0514", gradientStart: 0.42, badgePos: "top_right", badgeShape: "circle", badgeBg: "#ec4899", badgeTextColor: "#ffffff", showTag: true, tagText: "मनोरञ्जन", tagBg: "#ec4899", headline: "बहुप्रतीक्षित नेपाली चलचित्रको\nट्रेलर २४ घण्टामा १० लाख भ्युज", headlineEn: "Anticipated Nepali film trailer hits\n1M views in 24 hours", font: "Mukta", headSize: 1.0, divLeft: "#ec4899", divRight: "#ffb800", divWidth: 0.60, showFooter: true, footerLeft: "ट्रेलर लिंक", footerRight: "कमेन्टमा" }),
-  mkTpl(15, { id: "tpl_16_health_teal", title: "१६. स्वास्थ्य सन्देश", titleEn: "16. Health Tips", category: "special", layout: "side_stripe", isDark: false, accentBarColor: "#0f766e", bgStart: "#eefaf8", bgEnd: "#cfece7", showGradient: true, gradientColor: "#eefaf8", gradientStart: 0.50, gradientOpacity: 0.95, badgePos: "top_right", badgeShape: "circle", badgeBg: "#0f766e", badgeTextColor: "#ffffff", showTag: true, tagText: "स्वास्थ्य टिप्स", tagBg: "#0f766e", headline: "दैनिक ३० मिनेट हिँडाइले\nमुटु रोगको जोखिम ४०% घटाउँछ", headlineEn: "30 minutes of daily walking cuts\nheart risk by up to 40%", font: "Noto Sans Devanagari", headSize: 0.96, headColor: "#0e1f1c", shadow: false, align: "left", divLeft: "#0f766e", divRight: "#e52236", divWidth: 0.55, showAuthor: true, authorName: "स्वास्थ्य डेस्क", authorRole: "दैनिक जानकारी", authorNameColor: "#0e1f1c", authorRoleColor: "#33544e" }),
-  mkTpl(16, { id: "tpl_17_special_report_red", title: "१७. विशेष रिपोर्ट", titleEn: "17. Special Report", category: "news", layout: "side_stripe", accentBarColor: "#e52236", bgStart: "#1c1f26", bgEnd: "#08090c", badgePos: "top_right", badgeShape: "square", badgeBg: "#e52236", badgeTextColor: "#ffffff", showTag: true, tagText: "विशेष रिपोर्ट", tagBg: "#e52236", headline: "हिमाली क्षेत्रमा पर्यटन र\nपूर्वाधारको नयाँ सम्भावना", headlineEn: "New tourism and infrastructure\nopportunities in highland regions", font: "Noto Sans Devanagari", headSize: 1.0, align: "left", divLeft: "#e52236", divRight: "#ffffff", divWidth: 0.55, showFooter: true, footerLeft: "रिपोर्ट पढ्नुहोस्", footerRight: "कमेन्टमा" }),
-  mkTpl(17, { id: "tpl_18_analysis_gold", title: "१८. विश्लेषण विचार", titleEn: "18. Opinion Gold", category: "quote", layout: "side_stripe", accentBarColor: "#ffb800", bgStart: "#222428", bgEnd: "#0c0d10", badgePos: "top_right", badgeShape: "square", badgeBg: "#ffb800", badgeTextColor: "#111111", showQuoteMark: true, quoteColor: "#ffb800", quoteSize: 0.85, headline: "सही नीति र पारदर्शिता भएमा\nयुवा स्वरोजगार सम्भव छ", headlineEn: "Right policy and transparency\nmake youth enterprise possible", font: "Mukta", headSize: 0.98, align: "left", divLeft: "#ffb800", divRight: "#e52236", divWidth: 0.45, showAuthor: true, authorName: "अर्थ विश्लेषक", authorRole: "विचार स्तम्भ" }),
-  mkTpl(18, { id: "tpl_19_story_midnight", title: "१९. स्टोरी उद्धरण (9:16)", titleEn: "19. Story Quote (9:16)", category: "quote", ratio: "9:16", layout: "framed", frameColor: "#38bdf8", bgStart: "#0f2042", bgEnd: "#030712", badgePos: "top_left", badgeShape: "circle", badgeBg: "#38bdf8", badgeTextColor: "#061224", showQuoteMark: true, quoteColor: "#38bdf8", quoteSize: 1.05, headline: "सपना त्यो होइन जुन निदाउँदा देखिन्छ,\nसपना त्यो हो जसले निदाउन दिँदैन", headlineEn: "Dreams are not what you see in sleep;\nthey are things that keep you awake", font: "Mukta", headSize: 0.94, divLeft: "#38bdf8", divRight: "#ffb800", divWidth: 0.48, showAuthor: true, authorName: "ए.पी.जे. अब्दुल कलाम", authorRole: "पूर्व राष्ट्रपति, भारत", bottomPad: 0.14 }),
-  mkTpl(19, { id: "tpl_20_sunset_square", title: "२०. सन्सेट उद्धरण", titleEn: "20. Sunset Quote", category: "quote", ratio: "1:1", layout: "classic", bgStart: "#7c2d12", bgEnd: "#1a0602", gradientColor: "#140402", gradientStart: 0.35, badgePos: "top_right", badgeShape: "rounded", badgeBg: "#ffb800", badgeTextColor: "#111111", showQuoteMark: true, quoteColor: "#ffb800", quoteSize: 0.92, headline: "हरेक नयाँ बिहानले\nनयाँ अवसर लिएर आउँछ", headlineEn: "Every new morning brings\na fresh opportunity", font: "Hind", headSize: 1.0, divLeft: "#ffb800", divRight: "#f4432c", divWidth: 0.42, showAuthor: true, authorName: "शुभ प्रभात", authorRole: "सकारात्मक सोच", bottomPad: 0.10 }),
-  mkTpl(20, { id: "tpl_21_minimal_paper", title: "२१. मिनिमल पेपर", titleEn: "21. Minimal Paper", category: "news", isDark: false, layout: "top_bar", bannerText: "आजको मुख्य समाचार", accentBarColor: "#111111", bgStart: "#ffffff", bgEnd: "#f3f4f6", showGradient: true, gradientColor: "#ffffff", gradientStart: 0.52, gradientOpacity: 0.96, badgePos: "top_right", badgeShape: "square", badgeBg: "#e52236", badgeTextColor: "#ffffff", headline: "विद्यालयस्तरको परीक्षा तालिका\nसार्वजनिक, तयारी तीव्र", headlineEn: "School exam schedule published;\npreparations pick up pace", font: "Noto Sans Devanagari", headSize: 1.02, headColor: "#111111", shadow: false, divLeft: "#e52236", divRight: "#111111", divWidth: 0.68, showFooter: true, footerLeft: "तालिका हेर्नुहोस्", footerRight: "कमेन्टमा", footerColor: "#111111", bottomPad: 0.08 }),
-  mkTpl(21, { id: "tpl_22_politics_blue", title: "२२. राजनीति अपडेट", titleEn: "22. Politics Update", category: "news", layout: "ticker", bannerText: "राजनीति समाचार", accentBarColor: "#1d4ed8", bgStart: "#12214a", bgEnd: "#050918", badgePos: "top_left", badgeShape: "square", badgeBg: "#e52236", badgeTextColor: "#ffffff", headline: "प्रदेश सरकारद्वारा आगामी वर्षको\nप्राथमिकता र कार्यक्रम प्रस्तुत", headlineEn: "Provincial government unveils\nnext year's policy priorities", font: "Noto Sans Devanagari", headSize: 0.94, align: "left", showDivider: false, showFooter: true, footerLeft: "पूर्ण पाठ", footerRight: "कमेन्टमा", bottomPad: 0.08 }),
-  mkTpl(22, { id: "tpl_23_tech_cyber", title: "२३. प्रविधि र AI", titleEn: "23. Tech & AI", category: "special", layout: "glass", glassColor: "rgba(10,16,38,0.82)", bgStart: "#172554", bgEnd: "#020617", badgePos: "top_right", badgeShape: "rounded", badgeBg: "#22d3ee", badgeTextColor: "#04121b", showTag: true, tagText: "टेक न्युज", tagBg: "#22d3ee", tagTextColor: "#04121b", headline: "नेपालमा ५G परीक्षण र डिजिटल\nशिक्षाको तीव्र विस्तार हुँदै", headlineEn: "5G trials and digital education\nexpand rapidly in Nepal", font: "Khand", headSize: 1.04, align: "center", divLeft: "#22d3ee", divRight: "#e52236", divWidth: 0.58, showFooter: true, footerLeft: "विवरण", footerRight: "कमेन्टमा" }),
-  mkTpl(23, { id: "tpl_24_mono_classic", title: "२४. क्लासिक श्यामश्वेत", titleEn: "24. Mono Classic", category: "quote", layout: "framed", frameColor: "#ffffff", bgStart: "#1f1f1f", bgEnd: "#000000", photoBrightness: 0.75, badgePos: "top_left", badgeShape: "square", badgeBg: "#ffffff", badgeTextColor: "#000000", showQuoteMark: true, quoteColor: "#d1d5db", quoteSize: 0.95, headline: "सत्य बोल्न कहिल्यै\nडर मान्नु पर्दैन", headlineEn: "Never be afraid\nto speak the truth", font: "Mukta", headSize: 1.06, divLeft: "#ffffff", divRight: "#666666", divWidth: 0.42, showAuthor: true, authorName: "समाचार दर्पण", authorRole: "क्लासिक संस्करण", bottomPad: 0.095 }),
-  mkTpl(24, { id: "tpl_25_festival_maroon", title: "२५. शुभकामना कार्ड", titleEn: "25. Greetings Card", category: "special", ratio: "1:1", layout: "framed", frameColor: "#ffb800", bgStart: "#630d1e", bgEnd: "#240309", showGradient: true, gradientColor: "#240309", gradientStart: 0.36, gradientOpacity: 0.95, badgePos: "top_right", badgeShape: "circle", badgeBg: "#ffb800", badgeTextColor: "#3b0710", showTag: true, tagText: "हार्दिक शुभकामना", tagBg: "#ffb800", tagTextColor: "#3b0710", headline: "सुख, शान्ति र समृद्धिको\nहार्दिक मङ्गलमय शुभकामना !", headlineEn: "Warmest wishes for peace,\nhappiness and prosperity!", font: "Mukta", headSize: 1.04, divLeft: "#ffb800", divRight: "#ffffff", divWidth: 0.50, showAuthor: true, authorName: "तपाईंको परिवार / संस्थाको नाम", authorRole: "काठमाडौँ, नेपाल", bottomPad: 0.11 }),
-  mkTpl(25, { id: "tpl_26_square_yellow", title: "२६. फेसबुक स्क्वायर न्युज", titleEn: "26. Square News", category: "news", ratio: "1:1", layout: "side_stripe", accentBarColor: "#ffb800", bgStart: "#14181f", bgEnd: "#07090c", badgePos: "top_right", badgeShape: "square", badgeBg: "#ffb800", badgeTextColor: "#111111", showTag: true, tagText: "ताजा खबर", tagBg: "#e52236", headline: "आज देशका अधिकांश स्थानमा\nहल्का वर्षा र बदलीको सम्भावना", headlineEn: "Light rain and cloudy skies likely\nacross most parts today", font: "Noto Sans Devanagari", headSize: 0.96, align: "left", divLeft: "#ffb800", divRight: "#e52236", divWidth: 0.60, showFooter: true, footerLeft: "मौसम विवरण", footerRight: "कमेन्टमा", bottomPad: 0.08 })
+  mkTpl(0, { id: "tpl_quote_dark", title: "उद्धरण • डार्क", titleEn: "Quote • Dark", category: "quote", bgStart: "#4a433d", bgEnd: "#0d0c0b", gradientStart: 0.45, badgePos: "top_right", showQuoteMark: true, quoteSize: 1.05, headline: "मङ्सिर लागे सङै हरेक दिन\nजोडी बाँधिने क्रम बढ्दो", headlineEn: "As November arrives, marriages\nare rising every single day", divRight: "#ffb800", divSplit: 0.25, divWidth: 0.44, showAuthor: true, authorName: "सम्झना लम्साल", authorRole: "अभिनेत्री" }),
+  mkTpl(1, { id: "tpl_news_light", title: "समाचार • लाइट", titleEn: "News • Light", category: "news", isDark: false, bgStart: "#d5d8dc", bgEnd: "#f4f5f6", gradientColor: "#ffffff", gradientStart: 0.48, headline: "नयाँ स्वास्थ्य कार्यक्रम अन्तर्गत\nनिःशुल्क परीक्षण सेवा सुरु हुने ।", headlineEn: "Free screening services to launch\nunder new health program.", headColor: "#0a0a0c", shadow: false, divRight: "#0a0a0c", divWidth: 0.74, showFooter: true, footerColor: "#141518" }),
+  mkTpl(2, { id: "tpl_news_dark", title: "समाचार • डार्क", titleEn: "News • Dark", category: "news", bgStart: "#153d21", bgEnd: "#040805", gradientStart: 0.46, headline: "नयाँ स्वास्थ्य कार्यक्रम अन्तर्गत\nनिःशुल्क परीक्षण सेवा सुरु हुने ।", headlineEn: "Free screening services to launch\nunder new health program.", divWidth: 0.74, showFooter: true }),
+  mkTpl(3, { id: "tpl_quote_light", title: "उद्धरण • लाइट", titleEn: "Quote • Light", category: "quote", isDark: false, bgStart: "#e3e1dc", bgEnd: "#faf6ee", gradientColor: "#f8f6f2", gradientStart: 0.46, badgePos: "top_right", badgeShape: "rounded", showQuoteMark: true, quoteSize: 0.95, headline: "शिक्षा र स्वास्थ्य नै\nसमृद्ध समाजको पहिलो आधार हो", headlineEn: "Education and health are the\nfirst pillars of a prosperous society", font: "Mukta", headColor: "#101114", shadow: false, divRight: "#111111", divWidth: 0.44, showAuthor: true, authorName: "डा. सरिता पौडेल", authorRole: "जनस्वास्थ्य विज्ञ", authorNameColor: "#101114", authorRoleColor: "#525660" }),
+  mkTpl(4, { id: "tpl_breaking_dark", title: "ब्रेकिङ न्युज", titleEn: "Breaking News", category: "breaking", bgStart: "#2c1118", bgEnd: "#09090d", gradientStart: 0.38, showTag: true, headline: "देशभर डिजिटल स्वास्थ्य सेवा\nतुरुन्त विस्तार गर्ने घोषणा", headlineEn: "Nationwide expansion of digital\nhealth services announced", font: "Khand", headSize: 1.12, divRight: "#ffb800", showFooter: true }),
+  mkTpl(5, { id: "tpl_poster_solid", title: "विशेष पोस्टर", titleEn: "Special Poster", category: "breaking", ratio: "1:1", bgStart: "#5a0b18", bgEnd: "#09090c", gradientColor: "#240409", gradientStart: 0.35, badgeBg: "#ffffff", badgeTextColor: "#d61f26", showTag: true, tagText: "ताजा अपडेट", tagBg: "#ffb800", tagTextColor: "#101114", headline: "आजको मुख्य समाचार :\nतपाईंको शहरमा मौसम कस्तो रहनेछ ?", headlineEn: "Today's Top Story:\nWhat will the weather be in your city?", bottomPad: 0.11, divLeft: "#ffb800", divWidth: 0.65, showFooter: true, footerLeft: "थप विवरण" }),
+  mkTpl(6, { id: "tpl_07_tv_breaking", title: "७. टिभी ब्रेकिङ", titleEn: "7. TV Breaking", category: "breaking", layout: "ticker", bannerText: "ब्रेकिङ न्युज • LIVE", bgStart: "#1a2234", bgEnd: "#06080f", badgePos: "top_right", badgeShape: "rounded", badgeBg: "#ffffff", badgeTextColor: "#d61f26", headline: "संसदबाट महत्वपूर्ण विधेयक\nबहुमतले पारित", headlineEn: "Key bill passed by\nmajority in Parliament", wordColors: { "महत्वपूर्ण": { color: "#ffb800", bg: false } }, font: "Khand", align: "left", showDivider: false, showFooter: true, footerLeft: "विस्तृत समाचार", bottomPad: 0.08 }),
+  mkTpl(7, { id: "tpl_08_royal_gold", title: "८. रोयल गोल्ड फ्रेम", titleEn: "8. Royal Gold Frame", category: "quote", layout: "framed", bgStart: "#1e1a12", bgEnd: "#070604", badgePos: "top_right", badgeShape: "circle", badgeBg: "#ffb800", badgeTextColor: "#111111", showQuoteMark: true, quoteColor: "#ffb800", headline: "मेहनत गर्ने मानिसलाई\nसमयले कहिल्यै धोका दिँदैन", headlineEn: "Time never betrays those\nwho work with dedication", wordColors: { "मेहनत": { color: "#ffb800", bg: false } }, font: "Mukta", divLeft: "#ffb800", divWidth: 0.42, showAuthor: true, authorName: "प्रेरणादायक विचार", authorRole: "आजको बोली", bottomPad: 0.09 }),
+  mkTpl(8, { id: "tpl_09_sports_cyan", title: "९. खेलकुद विशेष", titleEn: "9. Sports Special", category: "sports", layout: "side_stripe", accentBarColor: "#38bdf8", bgStart: "#0c1e3c", bgEnd: "#030712", badgePos: "top_right", badgeBg: "#38bdf8", badgeTextColor: "#0a0a0c", showTag: true, tagText: "खेलकुद", tagBg: "#38bdf8", tagTextColor: "#081224", headline: "नेपालले ऐतिहासिक जितसँगै\nसेमिफाइनलमा पक्का स्थान बनायो", headlineEn: "Nepal secures semifinal spot\nwith a historic victory", font: "Khand", align: "left", divLeft: "#38bdf8", divRight: "#ffb800", divWidth: 0.56, showFooter: true, footerLeft: "पूरा स्कोर" }),
+  mkTpl(9, { id: "tpl_10_business_emerald", title: "१०. अर्थ र बजार", titleEn: "10. Business Market", category: "business", layout: "top_bar", bannerText: "अर्थ / सेयर बजार अपडेट", accentBarColor: "#0f766e", bgStart: "#092a26", bgEnd: "#030d0b", badgePos: "top_right", badgeShape: "rounded", badgeBg: "#ffb800", badgeTextColor: "#111111", headline: "नेप्से परिसूचकमा आज\nदोहोरो अङ्कको उत्साहजनक वृद्धि", headlineEn: "NEPSE posts strong double-digit\ngains in today's session", divLeft: "#22c55e", divRight: "#ffb800", divWidth: 0.62, showFooter: true, footerLeft: "बजार विश्लेषण" }),
+  mkTpl(10, { id: "tpl_11_editorial_light_frame", title: "११. साहित्यिक फ्रेम", titleEn: "11. Editorial Frame", category: "quote", layout: "framed", isDark: false, frameColor: "#d61f26", bgStart: "#f9f6f0", bgEnd: "#efe8dc", gradientColor: "#f8f6f2", badgeShape: "circle", showQuoteMark: true, headline: "शान्ति बाहिर होइन\nआफ्नै मनभित्र खोज्नुपर्छ", headlineEn: "Peace is not outside;\nit lives within your own mind", font: "Mukta", headColor: "#111111", shadow: false, divRight: "#111111", divWidth: 0.40, showAuthor: true, authorName: "साहित्य दर्पण", authorRole: "विशेष उद्धरण", authorNameColor: "#111111", authorRoleColor: "#555555", bottomPad: 0.095 }),
+  mkTpl(11, { id: "tpl_12_glass_dark", title: "१२. ग्लास बक्स डार्क", titleEn: "12. Glass Box Dark", category: "news", layout: "glass", bgStart: "#26334d", bgEnd: "#0b0e14", badgeShape: "rounded", showTag: true, tagText: "मुख्य समाचार", headline: "काठमाडौँमा सार्वजनिक यातायात\nपूर्ण डिजिटल प्रणालीमा जाँदै", headlineEn: "Kathmandu public transit moving\nto full digital ticketing", headSize: 0.90, divWidth: 0.58, showFooter: true, footerLeft: "लिंक", bottomPad: 0.06 }),
+  mkTpl(12, { id: "tpl_13_glass_light", title: "१३. ग्लास बक्स लाइट", titleEn: "13. Glass Box Light", category: "news", layout: "glass", isDark: false, glassColor: "rgba(255,255,255,0.88)", bgStart: "#b8c7d9", bgEnd: "#eef2f6", gradientColor: "#ffffff", badgePos: "top_right", badgeShape: "rounded", badgeBg: "#111111", headline: "नयाँ पर्यटक वर्षको अवसरमा\nविशेष सहुलियत प्याकेज घोषणा", headlineEn: "Special discount packages unveiled\nfor the new tourism year", font: "Hind", headColor: "#111111", shadow: false, divRight: "#111111", divWidth: 0.56, showFooter: true, footerLeft: "थप जानकारी", footerColor: "#111111", bottomPad: 0.06 }),
+  mkTpl(13, { id: "tpl_14_urgent_alert", title: "१४. तत्काल सूचना", titleEn: "14. Urgent Alert", category: "breaking", layout: "top_bar", bannerText: "⚠ जरुरी सूचना", accentBarColor: "#d61f26", bgStart: "#470b14", bgEnd: "#120205", badgePos: "top_right", badgeBg: "#ffffff", badgeTextColor: "#d61f26", headline: "भोलि बिहान ७ बजेदेखि\nविद्युत सेवा अस्थायी रूपमा बन्द हुने", headlineEn: "Power supply temporarily paused\ntomorrow from 7:00 AM", divLeft: "#ffb800", divWidth: 0.65, showFooter: true, footerLeft: "प्रभावित क्षेत्र" }),
+  mkTpl(14, { id: "tpl_15_cinema_purple", title: "१५. मनोरञ्जन डार्क", titleEn: "15. Cinema Dark", category: "special", bgStart: "#3b1757", bgEnd: "#0b0512", badgePos: "top_right", badgeShape: "circle", badgeBg: "#ec4899", showTag: true, tagText: "मनोरञ्जन", tagBg: "#ec4899", headline: "बहुप्रतीक्षित नेपाली चलचित्रको\nट्रेलर २४ घण्टामा १० लाख भ्युज", headlineEn: "Anticipated Nepali film trailer hits\n1M views in 24 hours", font: "Mukta", divLeft: "#ec4899", divRight: "#ffb800", divWidth: 0.60, showFooter: true, footerLeft: "ट्रेलर लिंक" }),
+  mkTpl(15, { id: "tpl_16_health_teal", title: "१६. स्वास्थ्य सन्देश", titleEn: "16. Health Tips", category: "special", layout: "side_stripe", isDark: false, accentBarColor: "#0f766e", bgStart: "#eefaf8", bgEnd: "#cfece7", gradientColor: "#eefaf8", badgePos: "top_right", badgeShape: "circle", badgeBg: "#0f766e", showTag: true, tagText: "स्वास्थ्य टिप्स", tagBg: "#0f766e", headline: "दैनिक ३० मिनेट हिँडाइले\nमुटु रोगको जोखिम ४०% घटाउँछ", headlineEn: "30 minutes of daily walking cuts\nheart risk by up to 40%", headColor: "#0e1f1c", shadow: false, align: "left", divLeft: "#0f766e", divRight: "#e52236", divWidth: 0.55, showAuthor: true, authorName: "स्वास्थ्य डेस्क", authorRole: "दैनिक जानकारी", authorNameColor: "#0e1f1c", authorRoleColor: "#33544e" }),
+  mkTpl(16, { id: "tpl_17_special_report_red", title: "१७. विशेष रिपोर्ट", titleEn: "17. Special Report", category: "news", layout: "side_stripe", bgStart: "#1c1f26", bgEnd: "#08090c", badgePos: "top_right", showTag: true, tagText: "विशेष रिपोर्ट", headline: "हिमाली क्षेत्रमा पर्यटन र\nपूर्वाधारको नयाँ सम्भावना", headlineEn: "New tourism and infrastructure\nopportunities in highland regions", align: "left", divWidth: 0.55, showFooter: true, footerLeft: "रिपोर्ट पढ्नुहोस्" }),
+  mkTpl(17, { id: "tpl_18_analysis_gold", title: "१८. विश्लेषण विचार", titleEn: "18. Opinion Gold", category: "quote", layout: "side_stripe", accentBarColor: "#ffb800", bgStart: "#222428", bgEnd: "#0c0d10", badgePos: "top_right", badgeBg: "#ffb800", badgeTextColor: "#111111", showQuoteMark: true, quoteColor: "#ffb800", headline: "सही नीति र पारदर्शिता भएमा\nयुवा स्वरोजगार सम्भव छ", headlineEn: "Right policy and transparency\nmake youth enterprise possible", font: "Mukta", align: "left", divLeft: "#ffb800", divRight: "#e52236", divWidth: 0.45, showAuthor: true, authorName: "अर्थ विश्लेषक", authorRole: "विचार स्तम्भ" }),
+  mkTpl(18, { id: "tpl_19_story_midnight", title: "१९. स्टोरी उद्धरण (9:16)", titleEn: "19. Story Quote (9:16)", category: "quote", ratio: "9:16", layout: "framed", frameColor: "#38bdf8", bgStart: "#0f2042", bgEnd: "#030712", badgeShape: "circle", badgeBg: "#38bdf8", badgeTextColor: "#061224", showQuoteMark: true, quoteColor: "#38bdf8", headline: "सपना त्यो होइन जुन निदाउँदा देखिन्छ,\nसपना त्यो हो जसले निदाउन दिँदैन", headlineEn: "Dreams are not what you see in sleep;\nthey are things that keep you awake", font: "Mukta", divLeft: "#38bdf8", divRight: "#ffb800", divWidth: 0.48, showAuthor: true, authorName: "ए.पी.जे. अब्दुल कलाम", authorRole: "पूर्व राष्ट्रपति, भारत", bottomPad: 0.14 }),
+  mkTpl(19, { id: "tpl_20_sunset_square", title: "२०. सन्सेट उद्धरण", titleEn: "20. Sunset Quote", category: "quote", ratio: "1:1", bgStart: "#7c2d12", bgEnd: "#1a0602", badgePos: "top_right", badgeShape: "rounded", badgeBg: "#ffb800", badgeTextColor: "#111111", showQuoteMark: true, quoteColor: "#ffb800", headline: "हरेक नयाँ बिहानले\nनयाँ अवसर लिएर आउँछ", headlineEn: "Every new morning brings\na fresh opportunity", font: "Hind", divLeft: "#ffb800", divRight: "#f4432c", divWidth: 0.42, showAuthor: true, authorName: "शुभ प्रभात", authorRole: "सकारात्मक सोच", bottomPad: 0.10 }),
+  mkTpl(20, { id: "tpl_21_minimal_paper", title: "२१. मिनिमल पेपर", titleEn: "21. Minimal Paper", category: "news", isDark: false, layout: "top_bar", bannerText: "आजको मुख्य समाचार", accentBarColor: "#111111", bgStart: "#ffffff", bgEnd: "#f3f4f6", gradientColor: "#ffffff", badgePos: "top_right", headline: "विद्यालयस्तरको परीक्षा तालिका\nसार्वजनिक, तयारी तीव्र", headlineEn: "School exam schedule published;\npreparations pick up pace", headColor: "#111111", shadow: false, divRight: "#111111", divWidth: 0.68, showFooter: true, footerLeft: "तालिका हेर्नुहोस्", footerColor: "#111111", bottomPad: 0.08 }),
+  mkTpl(21, { id: "tpl_22_politics_blue", title: "२२. राजनीति अपडेट", titleEn: "22. Politics Update", category: "news", layout: "ticker", bannerText: "राजनीति समाचार", accentBarColor: "#1d4ed8", bgStart: "#12214a", bgEnd: "#050918", headline: "प्रदेश सरकारद्वारा आगामी वर्षको\nप्राथमिकता र कार्यक्रम प्रस्तुत", headlineEn: "Provincial government unveils\nnext year's policy priorities", align: "left", showDivider: false, showFooter: true, footerLeft: "पूर्ण पाठ", bottomPad: 0.08 }),
+  mkTpl(22, { id: "tpl_23_tech_cyber", title: "२३. प्रविधि र AI", titleEn: "23. Tech & AI", category: "special", layout: "glass", glassColor: "rgba(10,16,38,0.82)", bgStart: "#172554", bgEnd: "#020617", badgePos: "top_right", badgeShape: "rounded", badgeBg: "#22d3ee", badgeTextColor: "#04121b", showTag: true, tagText: "टेक न्युज", tagBg: "#22d3ee", tagTextColor: "#04121b", headline: "नेपालमा ५G परीक्षण र डिजिटल\nशिक्षाको तीव्र विस्तार हुँदै", headlineEn: "5G trials and digital education\nexpand rapidly in Nepal", font: "Khand", divLeft: "#22d3ee", divWidth: 0.58, showFooter: true, footerLeft: "विवरण" }),
+  mkTpl(23, { id: "tpl_24_mono_classic", title: "२४. क्लासिक श्यामश्वेत", titleEn: "24. Mono Classic", category: "quote", layout: "framed", frameColor: "#ffffff", bgStart: "#1f1f1f", bgEnd: "#000000", photoBrightness: 0.75, badgeBg: "#ffffff", badgeTextColor: "#000000", showQuoteMark: true, quoteColor: "#d1d5db", headline: "सत्य बोल्न कहिल्यै\nडर मान्नु पर्दैन", headlineEn: "Never be afraid\nto speak the truth", font: "Mukta", divLeft: "#ffffff", divRight: "#666666", divWidth: 0.42, showAuthor: true, authorName: "समाचार दर्पण", authorRole: "क्लासिक संस्करण", bottomPad: 0.095 }),
+  mkTpl(24, { id: "tpl_25_festival_maroon", title: "२५. शुभकामना कार्ड", titleEn: "25. Greetings Card", category: "special", ratio: "1:1", layout: "framed", bgStart: "#630d1e", bgEnd: "#240309", badgePos: "top_right", badgeShape: "circle", badgeBg: "#ffb800", badgeTextColor: "#3b0710", showTag: true, tagText: "हार्दिक शुभकामना", tagBg: "#ffb800", tagTextColor: "#3b0710", headline: "सुख, शान्ति र समृद्धिको\nहार्दिक मङ्गलमय शुभकामना !", headlineEn: "Warmest wishes for peace,\nhappiness and prosperity!", font: "Mukta", divLeft: "#ffb800", divWidth: 0.50, showAuthor: true, authorName: "तपाईंको परिवार / संस्थाको नाम", authorRole: "काठमाडौँ, नेपाल", bottomPad: 0.11 }),
+  mkTpl(25, { id: "tpl_26_square_yellow", title: "२६. फेसबुक स्क्वायर न्युज", titleEn: "26. Square News", category: "news", ratio: "1:1", layout: "side_stripe", accentBarColor: "#ffb800", bgStart: "#14181f", bgEnd: "#07090c", badgePos: "top_right", badgeBg: "#ffb800", badgeTextColor: "#111111", showTag: true, tagText: "ताजा खबर", headline: "आज देशका अधिकांश स्थानमा\nहल्का वर्षा र बदलीको सम्भावना", headlineEn: "Light rain and cloudy skies likely\nacross most parts today", align: "left", divLeft: "#ffb800", divWidth: 0.60, showFooter: true, footerLeft: "मौसम विवरण", bottomPad: 0.08 }),
+
+  // ४ वटा नयाँ २-तस्बिर कोलाज टेम्प्लेट
+  mkTpl(26, { id: "tpl_27_dual_h", title: "२७. दुई फोटो (दायाँ-बायाँ)", titleEn: "27. Dual Side-by-Side", category: "news", photoCount: 2, collageMode: "split_h", badgePos: "top_right", gradientStart: 0.45, headline: "दुई नेताको भेटवार्तापछि\nनयाँ सहमति बन्ने संकेत", headlineEn: "Signs of new consensus after\nmeeting between two leaders", divRight: "#ffb800", showFooter: true }),
+  mkTpl(27, { id: "tpl_28_dual_v", title: "२८. दुई फोटो (माथि-तल)", titleEn: "28. Dual Top-Bottom", category: "breaking", photoCount: 2, collageMode: "split_v", showTag: true, tagText: "ब्रेकिङ न्युज", gradientStart: 0.52, headline: "अघिल्लो र वर्तमान अवस्था :\nपरिवर्तनको ठोस सुरुवात", headlineEn: "Before & after:\nA concrete start to change", divRight: "#ffb800", showFooter: true }),
+  mkTpl(28, { id: "tpl_29_dual_diag", title: "२९. दुई फोटो (डायगोनल)", titleEn: "29. Dual Diagonal", category: "sports", layout: "framed", photoCount: 2, collageMode: "diag", badgePos: "top_right", gradientStart: 0.48, headline: "दुवै टिमको कडा भिडन्त,\nअन्तिम ओभरमा रोचक मोड", headlineEn: "Intense clash between both sides,\nthriller in the final over", divLeft: "#38bdf8", divRight: "#ffb800", showFooter: true }),
+  mkTpl(29, { id: "tpl_30_dual_pip", title: "३०. दुई फोटो (मुख्य + inset)", titleEn: "30. Dual Main + Inset", category: "quote", photoCount: 2, collageMode: "pip", badgePos: "top_right", showQuoteMark: true, quoteColor: "#ffb800", gradientStart: 0.45, headline: "संवाद र सहकार्यले नै\nठूला समस्याको समाधान दिन्छ", headlineEn: "Dialogue and cooperation solve\neven the biggest challenges", divRight: "#ffb800", showAuthor: true, authorName: "संयुक्त धारणा", authorRole: "विशेष उद्धरण" }),
+
+  // ३ वटा नयाँ ३-तस्बिर कोलाज टेम्प्लेट
+  mkTpl(30, { id: "tpl_31_triple_cols", title: "३१. तीन फोटो (३ स्तम्भ)", titleEn: "31. Triple Columns", category: "news", photoCount: 3, collageMode: "triple_cols", badgePos: "top_right", showTag: true, tagText: "विशेष रिपोर्ट", gradientStart: 0.48, headline: "तीन फरक क्षेत्रबाट\nआजका प्रमुख तीन अपडेट", headlineEn: "Three major updates from\nthree different regions today", divRight: "#ffb800", showFooter: true }),
+  mkTpl(31, { id: "tpl_32_triple_top_two", title: "३२. तीन फोटो (माथि २, तल १)", titleEn: "32. Triple 2+1 Grid", category: "breaking", layout: "framed", photoCount: 3, collageMode: "triple_top2", badgePos: "top_right", gradientStart: 0.50, headline: "देशभरका प्रमुख घटनाक्रम\nएकै फ्रेममा संकलित", headlineEn: "Key developments across the country\ncaptured in one frame", divLeft: "#ffb800", divRight: "#ffffff", showFooter: true }),
+  mkTpl(32, { id: "tpl_33_triple_hero_side", title: "३३. तीन फोटो (१ ठूलो + २ सानो)", titleEn: "33. Triple Hero + 2", category: "special", photoCount: 3, collageMode: "triple_hero", badgePos: "top_right", showTag: true, tagText: "ताजा खबर", tagBg: "#ffb800", tagTextColor: "#111111", gradientStart: 0.46, headline: "मुख्य दृश्यसँगै अन्य दुई\nमहत्वपूर्ण झलकहरू", headlineEn: "Main spotlight alongside two\nother key moments", divLeft: "#ffb800", showFooter: true })
 ];
 
 let state = {
-  lang: "ne",
-  homeTab: "templates",
-  category: "all",
-  drafts: [],
-  config: null,
-  original: null,
-  undoStack: [],
-  activeEditorTab: "templates",
-  activeWordColor: "#ffb800",
-  wordHighlightBgMode: false,
-  samplePhotoIdx: 0
+  lang: "ne", homeTab: "templates", category: "all", drafts: [],
+  config: null, original: null, undoStack: [], activeEditorTab: "templates",
+  activeWordColor: "#ffb800", wordHighlightBgMode: false, samplePhotoIdx: 0,
+  activePhotoSlot: 0
 };
 
 const imageCache = new Map();
@@ -1141,16 +752,21 @@ function scheduleCachedCanvasRedraw(src) {
   _redrawTimer = setTimeout(() => {
     const targets = canvasRenderTargets.get(src);
     if (targets) {
-      targets.forEach(item => {
-        if (item.canvas.isConnected) {
-          drawCard(item.canvas, item.cfg, item.maxW);
-        }
-      });
+      targets.forEach(item => { if (item.canvas.isConnected) drawCard(item.canvas, item.cfg, item.maxW); });
     }
-    if (state.config && (state.config.photoDataUrl === src || state.config.photoUrl === src || state.config.badgeImageDataUrl === src)) {
+    if (state.config && isConfigUsingSrc(state.config, src)) {
       renderPreview();
     }
   }, 140);
+}
+
+function isConfigUsingSrc(cfg, src) {
+  if (!cfg || !src) return false;
+  if (cfg.photoDataUrl === src || cfg.photoUrl === src || cfg.badgeImageDataUrl === src) return true;
+  if (Array.isArray(cfg.photoSlots)) {
+    return cfg.photoSlots.some(s => s && (s.dataUrl === src || s.url === src));
+  }
+  return false;
 }
 
 function registerCanvasTarget(src, canvas, cfg, maxW) {
@@ -1174,10 +790,7 @@ function getLoadedImage(src, targetInfo = null) {
   img.onerror = () => {
     failedUrls.add(src);
     const fallback = new Image();
-    fallback.onload = () => {
-      imageCache.set(src, fallback);
-      scheduleCachedCanvasRedraw(src);
-    };
+    fallback.onload = () => { imageCache.set(src, fallback); scheduleCachedCanvasRedraw(src); };
     fallback.src = src;
   };
   img.src = src;
@@ -1188,48 +801,114 @@ function getLoadedImage(src, targetInfo = null) {
 function deepClone(o) { return JSON.parse(JSON.stringify(o)); }
 function t() { return I18N[state.lang] || I18N.ne; }
 
+function ensurePhotoSlots(cfg) {
+  const count = cfg.photoCount || 1;
+  if (count <= 1) return null;
+  if (!Array.isArray(cfg.photoSlots) || cfg.photoSlots.length < count) {
+    const prev = Array.isArray(cfg.photoSlots) ? cfg.photoSlots : [];
+    cfg.photoSlots = Array.from({ length: count }, (_, i) => {
+      if (prev[i]) return prev[i];
+      const u = cfg.photoDataUrl || cfg.photoUrl || REAL_PEOPLE_PHOTOS[i % REAL_PEOPLE_PHOTOS.length];
+      return mkSlot(u, cfg.photoScale || 1.05, cfg.photoOffsetX || 0, cfg.photoOffsetY || -0.05, cfg.photoBrightness ?? 0.96);
+    });
+  }
+  return cfg.photoSlots;
+}
+
+function getCollageRects(cfg, w, h) {
+  const count = cfg.photoCount || 1;
+  const mode = cfg.collageMode || "split_h";
+  const gap = Math.max(4, Math.round(w * 0.008));
+  if (count === 2) {
+    if (mode === "split_v") {
+      const h1 = Math.round((h - gap) * 0.52);
+      return [
+        { x: 0, y: 0, w, h: h1 },
+        { x: 0, y: h1 + gap, w, h: h - h1 - gap }
+      ];
+    }
+    if (mode === "pip") {
+      const pw = Math.round(w * 0.34), ph = Math.round(h * 0.25);
+      return [
+        { x: 0, y: 0, w, h },
+        { x: w - pw - Math.round(w * 0.055), y: Math.round(h * 0.14), w: pw, h: ph, isInset: true }
+      ];
+    }
+    if (mode === "diag") {
+      const half = Math.round(w * 0.5);
+      return [
+        { x: 0, y: 0, w: half + gap * 2, h, clipPoly: [[0, 0], [half + gap * 3, 0], [half - gap * 3, h], [0, h]] },
+        { x: half - gap * 2, y: 0, w: w - half + gap * 2, h, clipPoly: [[half + gap * 3, 0], [w, 0], [w, h], [half - gap * 3, h]] }
+      ];
+    }
+    const w1 = Math.round((w - gap) * 0.5);
+    return [
+      { x: 0, y: 0, w: w1, h },
+      { x: w1 + gap, y: 0, w: w - w1 - gap, h }
+    ];
+  }
+  if (count === 3) {
+    if (mode === "triple_top2") {
+      const topH = Math.round(h * 0.46), w1 = Math.round((w - gap) * 0.5);
+      return [
+        { x: 0, y: 0, w: w1, h: topH },
+        { x: w1 + gap, y: 0, w: w - w1 - gap, h: topH },
+        { x: 0, y: topH + gap, w, h: h - topH - gap }
+      ];
+    }
+    if (mode === "triple_hero") {
+      const mainW = Math.round(w * 0.62), sideW = w - mainW - gap, sideH = Math.round((h - gap) * 0.5);
+      return [
+        { x: 0, y: 0, w: mainW, h },
+        { x: mainW + gap, y: 0, w: sideW, h: sideH },
+        { x: mainW + gap, y: sideH + gap, w: sideW, h: h - sideH - gap }
+      ];
+    }
+    const w1 = Math.round((w - gap * 2) / 3);
+    return [
+      { x: 0, y: 0, w: w1, h },
+      { x: w1 + gap, y: 0, w: w1, h },
+      { x: (w1 + gap) * 2, y: 0, w: w - (w1 + gap) * 2, h }
+    ];
+  }
+  return [{ x: 0, y: 0, w, h }];
+}
+
 function translatePhrase(str, targetLang) {
   const s = (str || "").trim();
   if (!s) return str;
   if (targetLang === "en") {
     if (PHRASE_MAP_NE_TO_EN[s]) return PHRASE_MAP_NE_TO_EN[s];
     let out = str;
-    for (const [ne, en] of Object.entries(PHRASE_MAP_NE_TO_EN)) {
-      if (out.includes(ne)) out = out.split(ne).join(en);
-    }
-    return out;
-  } else {
-    const hit = PHRASE_MAP_EN_TO_NE[s.toLowerCase()];
-    if (hit) return hit;
-    let out = str;
-    for (const [enLow, ne] of Object.entries(PHRASE_MAP_EN_TO_NE)) {
-      const re = new RegExp(enLow.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
-      out = out.replace(re, ne);
-    }
+    for (const [ne, en] of Object.entries(PHRASE_MAP_NE_TO_EN)) if (out.includes(ne)) out = out.split(ne).join(en);
     return out;
   }
+  const hit = PHRASE_MAP_EN_TO_NE[s.toLowerCase()];
+  if (hit) return hit;
+  let out = str;
+  for (const [enLow, ne] of Object.entries(PHRASE_MAP_EN_TO_NE)) {
+    const re = new RegExp(enLow.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+    out = out.replace(re, ne);
+  }
+  return out;
 }
 
 function convertConfigLanguage(cfg, targetLang) {
   const tplMatch = TEMPLATES.find(x => x.id === cfg.templateId || x.headline === cfg.headline || x.headlineEn === cfg.headline);
   if (targetLang === "en") {
-    if (tplMatch && tplMatch.headlineEn && cfg.headline === tplMatch.headline) cfg.headline = tplMatch.headlineEn;
-    else cfg.headline = translatePhrase(cfg.headline, "en");
+    cfg.headline = (tplMatch && tplMatch.headlineEn && cfg.headline === tplMatch.headline) ? tplMatch.headlineEn : translatePhrase(cfg.headline, "en");
     cfg.tagText = translatePhrase(cfg.tagText, "en");
     cfg.bannerText = translatePhrase(cfg.bannerText, "en");
     cfg.authorRole = translatePhrase(cfg.authorRole, "en");
     cfg.footerLeft = translatePhrase(cfg.footerLeft, "en");
     cfg.footerRight = translatePhrase(cfg.footerRight, "en");
-    if (cfg.badgeText === "अ") cfg.badgeText = "DS";
   } else {
-    if (tplMatch && tplMatch.headline && cfg.headline === tplMatch.headlineEn) cfg.headline = tplMatch.headline;
-    else cfg.headline = translatePhrase(cfg.headline, "ne");
+    cfg.headline = (tplMatch && tplMatch.headline && cfg.headline === tplMatch.headlineEn) ? tplMatch.headline : translatePhrase(cfg.headline, "ne");
     cfg.tagText = translatePhrase(cfg.tagText, "ne");
     cfg.bannerText = translatePhrase(cfg.bannerText, "ne");
     cfg.authorRole = translatePhrase(cfg.authorRole, "ne");
     cfg.footerLeft = translatePhrase(cfg.footerLeft, "ne");
     cfg.footerRight = translatePhrase(cfg.footerRight, "ne");
-    if (cfg.badgeText === "N") cfg.badgeText = "DS";
   }
 }
 
@@ -1282,6 +961,8 @@ function applyStaticTranslations() {
   document.getElementById("inpFooterLeft").placeholder = L.footerLeftPh;
   document.getElementById("inpFooterRight").placeholder = L.footerRightPh;
   document.getElementById("lblFooterArrow").textContent = L.footerArrow;
+  document.getElementById("lblPhotoSlot").textContent = L.photoSlot;
+  document.getElementById("lblMultiSlotHint").textContent = L.multiSlotHint;
   document.getElementById("btnPickPhoto").textContent = L.pickPhoto;
   document.getElementById("btnSwapSamplePhoto").textContent = L.swapSamplePhoto;
   document.getElementById("btnResetPhoto").textContent = L.resetPhoto;
@@ -1329,73 +1010,52 @@ function applyStaticTranslations() {
   updateDraftsBadge();
 }
 
-function getTplTitle(tpl) {
-  return state.lang === "en" && tpl.titleEn ? tpl.titleEn : tpl.title;
-}
+function getTplTitle(tpl) { return state.lang === "en" && tpl.titleEn ? tpl.titleEn : tpl.title; }
 
 function loadDrafts() {
-  try { state.drafts = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
-  catch { state.drafts = []; }
+  try { state.drafts = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { state.drafts = []; }
   updateDraftsBadge();
 }
-
 function persistDrafts() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.drafts)); }
-  catch { showToast("Storage full"); }
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.drafts)); } catch { showToast("Storage full"); }
   updateDraftsBadge();
 }
-
 function updateDraftsBadge() {
   const L = t();
   document.getElementById("navDraftsLabel").textContent = L.navDrafts(state.drafts.length);
   document.getElementById("draftsCount").textContent = L.draftsCount(state.drafts.length);
 }
-
 function showToast(msg) {
   const el = document.getElementById("toast");
-  el.textContent = msg;
-  el.classList.add("show");
+  el.textContent = msg; el.classList.add("show");
   clearTimeout(showToast._t);
   showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
 }
-
 function hexToRgb(hex) {
   const h = (hex || "#000000").replace("#", "");
   const full = h.length === 3 ? h.split("").map(c => c + c).join("") : h;
   const n = parseInt(full, 16) || 0;
   return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
 }
-
 function getRatioDims(key) { return RATIOS.find(r => r.key === key) || RATIOS[0]; }
 function escHtml(s) { return (s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
 function drawRoundedRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
-  ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y);
-  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-  ctx.lineTo(x + w, y + h - r);
-  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-  ctx.lineTo(x + r, y + h);
-  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-  ctx.lineTo(x, y + r);
-  ctx.quadraticCurveTo(x, y, x + r, y);
-  ctx.closePath();
+  ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
 }
 
 function wrapText(ctx, text, maxWidth) {
-  const rawLines = (text || "").split("\n");
   const lines = [];
-  rawLines.forEach(raw => {
-    const words = raw.split(" ");
+  (text || "").split("\n").forEach(raw => {
     let line = "";
-    words.forEach(w => {
+    raw.split(" ").forEach(w => {
       const test = line ? `${line} ${w}` : w;
-      if (ctx.measureText(test).width > maxWidth && line) {
-        lines.push(line);
-        line = w;
-      } else {
-        line = test;
-      }
+      if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = w; }
+      else line = test;
     });
     lines.push(line);
   });
@@ -1407,27 +1067,16 @@ function drawRichLine(ctx, lineText, textX, y, align, baseColor, wordColors, fon
   const tokens = lineText.split(/(\s+)/);
   const widths = tokens.map(t => ctx.measureText(t).width);
   const totalW = widths.reduce((a, b) => a + b, 0);
-
-  let cursorX = textX;
-  if (align === "center") cursorX = textX - totalW * 0.5;
-  else if (align === "right") cursorX = textX - totalW;
-
+  let cursorX = align === "center" ? textX - totalW * 0.5 : align === "right" ? textX - totalW : textX;
   ctx.textAlign = "left";
   tokens.forEach((tok, i) => {
-    const tw = widths[i];
-    const clean = tok.trim();
-    const style = clean && wc[clean] ? wc[clean] : null;
-
+    const tw = widths[i], clean = tok.trim(), style = clean && wc[clean] ? wc[clean] : null;
     if (style && style.bg) {
-      ctx.save();
-      ctx.shadowColor = "transparent"; ctx.shadowBlur = 0;
+      ctx.save(); ctx.shadowColor = "transparent"; ctx.shadowBlur = 0;
       ctx.fillStyle = style.bgColor || "#e52236";
-      const padX = fontPx * 0.14, padY = fontPx * 0.08;
-      drawRoundedRect(ctx, cursorX - padX, y - padY * 0.5, tw + padX * 2, fontPx * 1.12, fontPx * 0.12);
-      ctx.fill();
-      ctx.restore();
+      drawRoundedRect(ctx, cursorX - fontPx * 0.14, y - fontPx * 0.04, tw + fontPx * 0.28, fontPx * 1.12, fontPx * 0.12);
+      ctx.fill(); ctx.restore();
     }
-
     ctx.fillStyle = style ? style.color : baseColor;
     ctx.fillText(tok, cursorX, y);
     cursorX += tw;
@@ -1436,10 +1085,7 @@ function drawRichLine(ctx, lineText, textX, y, align, baseColor, wordColors, fon
 
 function drawQuoteMarks(ctx, cfg, w, topY, height, hPad) {
   const markW = height * 0.62, gap = height * 0.24, totalW = markW * 2 + gap;
-  let startX = (w - totalW) * 0.5;
-  if (cfg.align === "left") startX = hPad;
-  if (cfg.align === "right") startX = w - hPad - totalW;
-
+  let startX = cfg.align === "left" ? hPad : cfg.align === "right" ? w - hPad - totalW : (w - totalW) * 0.5;
   ctx.fillStyle = cfg.quoteColor;
   for (let i = 0; i < 2; i++) {
     const ox = startX + i * (markW + gap), oy = topY;
@@ -1448,19 +1094,14 @@ function drawQuoteMarks(ctx, cfg, w, topY, height, hPad) {
     ctx.bezierCurveTo(ox, oy + height * 0.14, ox + markW * 0.24, oy, ox + markW * 0.78, oy);
     ctx.lineTo(ox + markW * 0.85, oy + height * 0.22);
     ctx.bezierCurveTo(ox + markW * 0.55, oy + height * 0.25, ox + markW * 0.42, oy + height * 0.36, ox + markW * 0.42, oy + height * 0.50);
-    ctx.lineTo(ox + markW * 0.96, oy + height * 0.50);
-    ctx.lineTo(ox + markW * 0.96, oy + height * 0.98);
-    ctx.lineTo(ox, oy + height * 0.98);
-    ctx.closePath();
-    ctx.fill();
+    ctx.lineTo(ox + markW * 0.96, oy + height * 0.50); ctx.lineTo(ox + markW * 0.96, oy + height * 0.98);
+    ctx.lineTo(ox, oy + height * 0.98); ctx.closePath(); ctx.fill();
   }
 }
 
 function drawSquigglyArrow(ctx, startX, endX, centerY, color, strokeWidth) {
   const len = endX - startX, amp = len * 0.14;
-  ctx.save();
-  ctx.strokeStyle = color; ctx.lineWidth = strokeWidth;
-  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = strokeWidth; ctx.lineCap = "round"; ctx.lineJoin = "round";
   ctx.beginPath();
   ctx.moveTo(startX, centerY + amp * 0.2);
   ctx.bezierCurveTo(startX + len * 0.22, centerY - amp * 1.4, startX + len * 0.34, centerY + amp * 1.4, startX + len * 0.54, centerY + amp * 0.1);
@@ -1471,47 +1112,94 @@ function drawSquigglyArrow(ctx, startX, endX, centerY, color, strokeWidth) {
   ctx.moveTo(endX - hs * 1.05, centerY - hs * 0.72);
   ctx.lineTo(endX - len * 0.02, centerY - amp * 0.05);
   ctx.lineTo(endX - hs * 0.98, centerY + hs * 0.70);
-  ctx.stroke();
+  ctx.stroke(); ctx.restore();
+}
+
+function drawSlotIntoRect(ctx, slot, rect, canvas, cfg, maxRenderW, showActiveOutline = false, isActive = false) {
+  ctx.save();
+  if (rect.clipPoly && rect.clipPoly.length) {
+    ctx.beginPath();
+    rect.clipPoly.forEach(([px, py], idx) => idx === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py));
+    ctx.closePath();
+    ctx.clip();
+  } else if (rect.isInset) {
+    drawRoundedRect(ctx, rect.x, rect.y, rect.w, rect.h, rect.w * 0.08);
+    ctx.clip();
+  } else {
+    ctx.beginPath();
+    ctx.rect(rect.x, rect.y, rect.w, rect.h);
+    ctx.clip();
+  }
+
+  const src = slot ? (slot.dataUrl || slot.url) : null;
+  const img = getLoadedImage(src, { canvas, cfg, maxW: maxRenderW });
+  if (img) {
+    const baseScale = Math.max(rect.w / img.naturalWidth, rect.h / img.naturalHeight);
+    const scale = baseScale * (slot.scale || 1);
+    const dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
+    const dx = rect.x + (rect.w - dw) * 0.5 + (slot.offsetX || 0) * rect.w * 0.5;
+    const dy = rect.y + (rect.h - dh) * 0.5 + (slot.offsetY || 0) * rect.h * 0.5;
+    const br = slot.brightness ?? 1;
+    if (Math.abs(br - 1) > 0.02 && !maxRenderW) ctx.filter = `brightness(${br})`;
+    ctx.drawImage(img, dx, dy, dw, dh);
+    if (maxRenderW && Math.abs(br - 1) > 0.02) {
+      ctx.fillStyle = br < 1 ? `rgba(0,0,0,${Math.min(0.55, (1 - br) * 0.8)})` : `rgba(255,255,255,${Math.min(0.35, (br - 1) * 0.7)})`;
+      ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
+    }
+  }
+  if (rect.isInset) {
+    ctx.strokeStyle = "#ffb800";
+    ctx.lineWidth = Math.max(3, rect.w * 0.025);
+    drawRoundedRect(ctx, rect.x, rect.y, rect.w, rect.h, rect.w * 0.08);
+    ctx.stroke();
+  }
+  if (showActiveOutline && isActive && !maxRenderW) {
+    ctx.strokeStyle = "#ffb800";
+    ctx.lineWidth = Math.max(6, rect.w * 0.014);
+    ctx.strokeRect(rect.x + 3, rect.y + 3, rect.w - 6, rect.h - 6);
+  }
   ctx.restore();
 }
 
 function drawCard(canvas, cfg, maxRenderW = null) {
   const dims = getRatioDims(cfg.ratio);
   let w = dims.w, h = dims.h;
-  if (maxRenderW && w > maxRenderW) {
-    const s = maxRenderW / w;
-    w = Math.round(maxRenderW);
-    h = Math.round(h * s);
-  }
+  if (maxRenderW && w > maxRenderW) { const s = maxRenderW / w; w = Math.round(maxRenderW); h = Math.round(h * s); }
   canvas.width = w; canvas.height = h;
   const ctx = canvas.getContext("2d");
   const layout = cfg.layout || "classic";
 
   const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
-  bgGrad.addColorStop(0, cfg.bgStart || "#153d21");
-  bgGrad.addColorStop(1, cfg.bgEnd || "#000000");
-  ctx.fillStyle = bgGrad;
-  ctx.fillRect(0, 0, w, h);
+  bgGrad.addColorStop(0, cfg.bgStart || "#153d21"); bgGrad.addColorStop(1, cfg.bgEnd || "#000000");
+  ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, w, h);
 
-  const photoSrc = cfg.photoDataUrl || cfg.photoUrl;
-  const photoImg = getLoadedImage(photoSrc, { canvas, cfg, maxW: maxRenderW });
-  if (photoImg) {
-    ctx.save();
-    const baseScale = Math.max(w / photoImg.naturalWidth, h / photoImg.naturalHeight);
-    const scale = baseScale * (cfg.photoScale || 1);
-    const dw = photoImg.naturalWidth * scale, dh = photoImg.naturalHeight * scale;
-    const dx = (w - dw) * 0.5 + (cfg.photoOffsetX || 0) * w * 0.5;
-    const dy = (h - dh) * 0.5 + (cfg.photoOffsetY || 0) * h * 0.5;
-    const br = cfg.photoBrightness ?? 1;
-    if (Math.abs(br - 1) > 0.02 && !maxRenderW) {
-      ctx.filter = `brightness(${br})`;
+  const count = cfg.photoCount || 1;
+  if (count > 1) {
+    const slots = ensurePhotoSlots(cfg);
+    const rects = getCollageRects(cfg, w, h);
+    const isPreviewCanvas = canvas.id === "previewCanvas";
+    rects.forEach((rect, i) => {
+      drawSlotIntoRect(ctx, slots[i], rect, canvas, cfg, maxRenderW, isPreviewCanvas, i === state.activePhotoSlot);
+    });
+  } else {
+    const photoSrc = cfg.photoDataUrl || cfg.photoUrl;
+    const photoImg = getLoadedImage(photoSrc, { canvas, cfg, maxW: maxRenderW });
+    if (photoImg) {
+      ctx.save();
+      const baseScale = Math.max(w / photoImg.naturalWidth, h / photoImg.naturalHeight);
+      const scale = baseScale * (cfg.photoScale || 1);
+      const dw = photoImg.naturalWidth * scale, dh = photoImg.naturalHeight * scale;
+      const dx = (w - dw) * 0.5 + (cfg.photoOffsetX || 0) * w * 0.5;
+      const dy = (h - dh) * 0.5 + (cfg.photoOffsetY || 0) * h * 0.5;
+      const br = cfg.photoBrightness ?? 1;
+      if (Math.abs(br - 1) > 0.02 && !maxRenderW) ctx.filter = `brightness(${br})`;
+      ctx.drawImage(photoImg, dx, dy, dw, dh);
+      if (maxRenderW && Math.abs(br - 1) > 0.02) {
+        ctx.fillStyle = br < 1 ? `rgba(0,0,0,${Math.min(0.55, (1 - br) * 0.8)})` : `rgba(255,255,255,${Math.min(0.35, (br - 1) * 0.7)})`;
+        ctx.fillRect(0, 0, w, h);
+      }
+      ctx.restore();
     }
-    ctx.drawImage(photoImg, dx, dy, dw, dh);
-    if (maxRenderW && Math.abs(br - 1) > 0.02) {
-      ctx.fillStyle = br < 1 ? `rgba(0,0,0,${Math.min(0.55, (1 - br) * 0.8)})` : `rgba(255,255,255,${Math.min(0.35, (br - 1) * 0.7)})`;
-      ctx.fillRect(0, 0, w, h);
-    }
-    ctx.restore();
   }
 
   if (cfg.showGradient) {
@@ -1523,73 +1211,51 @@ function drawCard(canvas, cfg, maxRenderW = null) {
     grad.addColorStop(0.45, `rgba(${r},${g},${b},${(op * 0.80).toFixed(3)})`);
     grad.addColorStop(0.78, `rgba(${r},${g},${b},${op.toFixed(3)})`);
     grad.addColorStop(1, `rgba(${r},${g},${b},${op.toFixed(3)})`);
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, startY, w, h - startY);
+    ctx.fillStyle = grad; ctx.fillRect(0, startY, w, h - startY);
   }
 
   if (layout === "framed") {
     const inset = w * 0.042;
-    ctx.save();
-    ctx.strokeStyle = cfg.frameColor || "#ffb800";
-    ctx.lineWidth = w * 0.008;
-    ctx.strokeRect(inset, inset, w - inset * 2, h - inset * 2);
-    ctx.restore();
+    ctx.save(); ctx.strokeStyle = cfg.frameColor || "#ffb800"; ctx.lineWidth = w * 0.008;
+    ctx.strokeRect(inset, inset, w - inset * 2, h - inset * 2); ctx.restore();
   }
-
   if (layout === "top_bar") {
     const barH = h * 0.082;
-    ctx.fillStyle = cfg.accentBarColor || "#e52236";
-    ctx.fillRect(0, 0, w, barH);
-    ctx.fillStyle = "#ffffff";
-    ctx.font = `800 ${w * 0.036}px "${cfg.font}", "Noto Sans Devanagari", sans-serif`;
+    ctx.fillStyle = cfg.accentBarColor || "#e52236"; ctx.fillRect(0, 0, w, barH);
+    ctx.fillStyle = "#ffffff"; ctx.font = `800 ${w * 0.036}px "${cfg.font}", "Noto Sans Devanagari", sans-serif`;
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText(cfg.bannerText || "मुख्य समाचार", w * 0.5, barH * 0.52);
   }
 
-  const hPad = (layout === "framed" ? w * 0.105 : layout === "side_stripe" ? w * 0.10 : layout === "glass" ? w * 0.11 : w * 0.08);
-  const maxContentW = w - hPad * 2;
-  const bottomMargin = h * (cfg.bottomPad || 0.055);
+  const hPad = layout === "framed" ? w * 0.105 : layout === "side_stripe" ? w * 0.10 : layout === "glass" ? w * 0.11 : w * 0.08;
+  const maxContentW = w - hPad * 2, bottomMargin = h * (cfg.bottomPad || 0.055);
   const headFontPx = w * (cfg.showQuoteMark ? 0.068 : 0.062) * (cfg.headSize || 1);
   const lineH = headFontPx * (cfg.lineHeight || 1.24);
 
   ctx.font = `800 ${headFontPx}px "${cfg.font}", "Noto Sans Devanagari", sans-serif`;
-  const lines = wrapText(ctx, cfg.headline || " ", maxContentW);
-  const headBlockH = lines.length * lineH;
-
-  const quoteH = cfg.showQuoteMark ? w * 0.088 * (cfg.quoteSize || 1) : 0;
-  const quoteGap = cfg.showQuoteMark ? w * 0.030 : 0;
+  const lines = wrapText(ctx, cfg.headline || " ", maxContentW), headBlockH = lines.length * lineH;
+  const quoteH = cfg.showQuoteMark ? w * 0.088 * (cfg.quoteSize || 1) : 0, quoteGap = cfg.showQuoteMark ? w * 0.030 : 0;
   const hasTag = cfg.showTag && (cfg.tagText || "").trim().length > 0;
-  const tagH = hasTag ? w * 0.060 : 0;
-  const tagGap = hasTag ? w * 0.026 : 0;
-  const divGap = cfg.showDivider ? w * 0.036 : 0;
-  const divH = cfg.showDivider ? w * 0.0085 * (cfg.divThick || 1) : 0;
+  const tagH = hasTag ? w * 0.060 : 0, tagGap = hasTag ? w * 0.026 : 0;
+  const divGap = cfg.showDivider ? w * 0.036 : 0, divH = cfg.showDivider ? w * 0.0085 * (cfg.divThick || 1) : 0;
   const hasAuthor = cfg.showAuthor && ((cfg.authorName || "").trim() || (cfg.authorRole || "").trim());
   const hasFooter = cfg.showFooter && ((cfg.footerLeft || "").trim() || (cfg.footerRight || "").trim());
   const divToMetaGap = cfg.showDivider && (hasAuthor || hasFooter) ? w * 0.032 : 0;
-
   const nameFontPx = w * 0.041, roleFontPx = w * 0.030;
   const authorH = hasAuthor ? ((cfg.authorName||"").trim() ? nameFontPx*1.25 : 0) + ((cfg.authorRole||"").trim() ? roleFontPx*1.35+w*0.004 : 0) : 0;
-  const footerFontPx = w * 0.034;
-  const footerH = hasFooter ? footerFontPx * 1.3 : 0;
+  const footerFontPx = w * 0.034, footerH = hasFooter ? footerFontPx * 1.3 : 0;
   const authorFooterGap = hasAuthor && hasFooter ? w * 0.022 : 0;
-  const tickerH = layout === "ticker" ? w * 0.068 : 0;
-  const tickerGap = layout === "ticker" ? w * 0.026 : 0;
+  const tickerH = layout === "ticker" ? w * 0.068 : 0, tickerGap = layout === "ticker" ? w * 0.026 : 0;
 
   const totalH = tickerH + tickerGap + quoteH + quoteGap + tagH + tagGap + headBlockH + divGap + divH + divToMetaGap + authorH + authorFooterGap + footerH;
   const topStartY = Math.max(h * 0.14, h - bottomMargin - totalH);
 
   if (layout === "glass") {
     const padX = w * 0.06, padY = w * 0.05;
-    ctx.save();
-    drawRoundedRect(ctx, padX, topStartY - padY, w - padX * 2, totalH + padY * 1.8, w * 0.032);
-    ctx.fillStyle = cfg.glassColor || "rgba(12,14,20,0.75)";
-    ctx.fill();
-    ctx.strokeStyle = "rgba(255,255,255,0.22)";
-    ctx.lineWidth = w * 0.003;
-    ctx.stroke();
-    ctx.restore();
+    ctx.save(); drawRoundedRect(ctx, padX, topStartY - padY, w - padX * 2, totalH + padY * 1.8, w * 0.032);
+    ctx.fillStyle = cfg.glassColor || "rgba(12,14,20,0.75)"; ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = w * 0.003; ctx.stroke(); ctx.restore();
   }
-
   if (layout === "side_stripe") {
     ctx.fillStyle = cfg.accentBarColor || "#e52236";
     ctx.fillRect(w * 0.058, topStartY, w * 0.015, totalH - footerH * 0.15);
@@ -1597,33 +1263,20 @@ function drawCard(canvas, cfg, maxRenderW = null) {
 
   let y = topStartY;
   if (layout === "ticker") {
-    const barW = w;
-    ctx.fillStyle = cfg.accentBarColor || "#e52236";
-    ctx.fillRect(0, y, barW * 0.48, tickerH);
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(barW * 0.48, y, barW * 0.52, tickerH * 0.14);
-    ctx.fillStyle = "#ffffff";
-    ctx.font = `800 ${w * 0.034}px "${cfg.font}", "Noto Sans Devanagari", sans-serif`;
+    ctx.fillStyle = cfg.accentBarColor || "#e52236"; ctx.fillRect(0, y, w * 0.48, tickerH);
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(w * 0.48, y, w * 0.52, tickerH * 0.14);
+    ctx.fillStyle = "#ffffff"; ctx.font = `800 ${w * 0.034}px "${cfg.font}", "Noto Sans Devanagari", sans-serif`;
     ctx.textAlign = "left"; ctx.textBaseline = "middle";
     ctx.fillText(cfg.bannerText || "ब्रेकिङ न्युज", hPad, y + tickerH * 0.52);
     y += tickerH + tickerGap;
   }
-
-  if (cfg.showQuoteMark) {
-    drawQuoteMarks(ctx, cfg, w, y, quoteH, hPad);
-    y += quoteH + quoteGap;
-  }
-
+  if (cfg.showQuoteMark) { drawQuoteMarks(ctx, cfg, w, y, quoteH, hPad); y += quoteH + quoteGap; }
   if (hasTag) {
     ctx.font = `700 ${w * 0.031}px "${cfg.font}", "Noto Sans Devanagari", sans-serif`;
-    const tw = ctx.measureText(cfg.tagText).width;
-    const pw = tw + w * 0.06;
-    let px = (w - pw) * 0.5;
-    if (cfg.align === "left") px = hPad;
-    if (cfg.align === "right") px = w - hPad - pw;
+    const tw = ctx.measureText(cfg.tagText).width, pw = tw + w * 0.06;
+    let px = cfg.align === "left" ? hPad : cfg.align === "right" ? w - hPad - pw : (w - pw) * 0.5;
     drawRoundedRect(ctx, px, y, pw, tagH, tagH * 0.18);
-    ctx.fillStyle = cfg.tagBg; ctx.fill();
-    ctx.fillStyle = cfg.tagTextColor;
+    ctx.fillStyle = cfg.tagBg; ctx.fill(); ctx.fillStyle = cfg.tagTextColor;
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText(cfg.tagText, px + pw * 0.5, y + tagH * 0.52);
     y += tagH + tagGap;
@@ -1632,166 +1285,132 @@ function drawCard(canvas, cfg, maxRenderW = null) {
   ctx.save();
   ctx.font = `800 ${headFontPx}px "${cfg.font}", "Noto Sans Devanagari", sans-serif`;
   ctx.textBaseline = "top";
-  if (cfg.shadow) {
-    ctx.shadowColor = "rgba(0,0,0,0.65)"; ctx.shadowBlur = w * 0.014; ctx.shadowOffsetY = w * 0.005;
-  }
+  if (cfg.shadow) { ctx.shadowColor = "rgba(0,0,0,0.65)"; ctx.shadowBlur = w * 0.014; ctx.shadowOffsetY = w * 0.005; }
   const textX = cfg.align === "left" ? hPad : cfg.align === "right" ? w - hPad : w * 0.5;
-  lines.forEach(line => {
-    drawRichLine(ctx, line, textX, y, cfg.align, cfg.headColor, cfg.wordColors, headFontPx);
-    y += lineH;
-  });
+  lines.forEach(line => { drawRichLine(ctx, line, textX, y, cfg.align, cfg.headColor, cfg.wordColors, headFontPx); y += lineH; });
   ctx.restore();
 
   if (cfg.showDivider) {
     y += divGap;
     const bw = w * (cfg.divWidth || 0.5);
-    let bx = (w - bw) * 0.5;
-    if (cfg.align === "left") bx = hPad;
-    if (cfg.align === "right") bx = w - hPad - bw;
+    let bx = cfg.align === "left" ? hPad : cfg.align === "right" ? w - hPad - bw : (w - bw) * 0.5;
     const leftW = bw * (cfg.divSplit || 0.3);
     ctx.fillStyle = cfg.divLeft; ctx.fillRect(bx, y, leftW, divH);
     ctx.fillStyle = cfg.divRight; ctx.fillRect(bx + leftW, y, bw - leftW, divH);
     y += divH + divToMetaGap;
   }
-
   if (hasAuthor) {
     ctx.textAlign = cfg.align; ctx.textBaseline = "top";
     if ((cfg.authorName || "").trim()) {
       ctx.font = `800 ${nameFontPx}px "${cfg.font}", "Noto Sans Devanagari", sans-serif`;
-      ctx.fillStyle = cfg.authorNameColor || cfg.headColor;
-      ctx.fillText(cfg.authorName, textX, y);
-      y += nameFontPx * 1.25;
+      ctx.fillStyle = cfg.authorNameColor || cfg.headColor; ctx.fillText(cfg.authorName, textX, y); y += nameFontPx * 1.25;
     }
     if ((cfg.authorRole || "").trim()) {
       ctx.font = `500 ${roleFontPx}px "${cfg.font}", "Noto Sans Devanagari", sans-serif`;
-      ctx.fillStyle = cfg.authorRoleColor || cfg.headColor;
-      ctx.fillText(cfg.authorRole, textX, y);
-      y += roleFontPx * 1.35 + w * 0.004;
+      ctx.fillStyle = cfg.authorRoleColor || cfg.headColor; ctx.fillText(cfg.authorRole, textX, y); y += roleFontPx * 1.35 + w * 0.004;
     }
     y += authorFooterGap;
   }
-
   if (hasFooter) {
     ctx.font = `600 ${footerFontPx}px "${cfg.font}", "Noto Sans Devanagari", sans-serif`;
-    ctx.fillStyle = cfg.footerColor || cfg.headColor;
-    ctx.textAlign = "left"; ctx.textBaseline = "top";
+    ctx.fillStyle = cfg.footerColor || cfg.headColor; ctx.textAlign = "left"; ctx.textBaseline = "top";
     const lt = (cfg.footerLeft || "").trim(), rt = (cfg.footerRight || "").trim();
-    const lw = lt ? ctx.measureText(lt).width : 0;
-    const rw = rt ? ctx.measureText(rt).width : 0;
-    const showArr = cfg.showFooterArrow && lt && rt;
-    const gap = showArr ? w * 0.022 : 0;
-    const arrW = showArr ? w * 0.075 : w * 0.015;
+    const lw = lt ? ctx.measureText(lt).width : 0, rw = rt ? ctx.measureText(rt).width : 0;
+    const showArr = cfg.showFooterArrow && lt && rt, gap = showArr ? w * 0.022 : 0, arrW = showArr ? w * 0.075 : w * 0.015;
     const totalW = lw + gap + arrW + gap + rw;
-    let fx = (w - totalW) * 0.5;
-    if (cfg.align === "left") fx = hPad;
-    if (cfg.align === "right") fx = w - hPad - totalW;
+    let fx = cfg.align === "left" ? hPad : cfg.align === "right" ? w - hPad - totalW : (w - totalW) * 0.5;
     if (lt) { ctx.fillText(lt, fx, y); fx += lw + gap; }
-    if (showArr) {
-      drawSquigglyArrow(ctx, fx, fx + arrW, y + footerFontPx * 0.56, cfg.footerColor || cfg.headColor, w * 0.0046);
-      fx += arrW + gap;
-    } else fx += arrW;
+    if (showArr) { drawSquigglyArrow(ctx, fx, fx + arrW, y + footerFontPx * 0.56, cfg.footerColor || cfg.headColor, w * 0.0046); fx += arrW + gap; } else fx += arrW;
     if (rt) ctx.fillText(rt, fx, y);
   }
-
   if (cfg.showBadge) {
-    const bSize = w * 0.086 * (cfg.badgeSize || 1);
-    const margin = layout === "framed" ? w * 0.072 : w * 0.062;
+    const bSize = w * 0.086 * (cfg.badgeSize || 1), margin = layout === "framed" ? w * 0.072 : w * 0.062;
     const topExtra = layout === "top_bar" ? h * 0.082 : 0;
     const bx = cfg.badgePos.includes("right") ? w - margin - bSize : margin;
     const by = cfg.badgePos.includes("bottom") ? h - margin - bSize : margin + topExtra * 0.45;
     const radius = cfg.badgeShape === "circle" ? bSize * 0.5 : cfg.badgeShape === "rounded" ? bSize * 0.22 : 0;
-
-    ctx.save();
-    drawRoundedRect(ctx, bx, by, bSize, bSize, radius);
-    ctx.fillStyle = cfg.badgeBg; ctx.fill(); ctx.clip();
+    ctx.save(); drawRoundedRect(ctx, bx, by, bSize, bSize, radius); ctx.fillStyle = cfg.badgeBg; ctx.fill(); ctx.clip();
     const logoImg = getLoadedImage(cfg.badgeImageDataUrl, { canvas, cfg, maxW: maxRenderW });
-    if (logoImg) {
-      ctx.drawImage(logoImg, bx, by, bSize, bSize);
-    } else if ((cfg.badgeText || "").trim()) {
-      const txt = cfg.badgeText.trim().slice(0, 3);
-      const tf = txt.length === 1 ? 0.60 : txt.length === 2 ? 0.44 : 0.34;
+    if (logoImg) ctx.drawImage(logoImg, bx, by, bSize, bSize);
+    else if ((cfg.badgeText || "").trim()) {
+      const txt = cfg.badgeText.trim().slice(0, 3), tf = txt.length === 1 ? 0.60 : txt.length === 2 ? 0.44 : 0.34;
       ctx.fillStyle = cfg.badgeTextColor;
       ctx.font = `800 ${bSize * tf}px "${cfg.font}", "Noto Sans Devanagari", sans-serif`;
-      ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText(txt, bx + bSize * 0.5, by + bSize * 0.53);
+      ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(txt, bx + bSize * 0.5, by + bSize * 0.53);
     }
     ctx.restore();
   }
 }
 
-/* ======== HOME & DRAFTS ======== */
+function createGridAdCard(slotId) {
+  const L = t();
+  const wrap = document.createElement("div");
+  wrap.className = "grid-ad-card";
+  wrap.innerHTML = `<div class="grid-ad-label">${escHtml(L.adLabel)}</div><div class="grid-ad-box" id="${slotId}"></div>`;
+  return wrap;
+}
+
 function renderHome() {
   canvasRenderTargets.clear();
   const L = t();
   document.getElementById("tplCountPill").textContent = L.tplCount(TEMPLATES.length);
-  const chips = document.getElementById("categoryChips");
-  chips.innerHTML = CATEGORIES.map(c =>
-    `<button class="chip ${state.category === c.key ? "active" : ""}" onclick="setCategory('${c.key}')">${state.lang === "en" ? c.en : c.ne}</button>`
-  ).join("");
+  document.getElementById("categoryChips").innerHTML = CATEGORIES.map(c => {
+    const base = state.lang === "en" ? c.en : c.ne;
+    const label = c.key === "all" ? `${base} (${TEMPLATES.length})` : base;
+    return `<button class="chip ${state.category === c.key ? "active" : ""}" onclick="setCategory('${c.key}')">${label}</button>`;
+  }).join("");
 
   const list = state.category === "all" ? TEMPLATES : TEMPLATES.filter(x => x.category === state.category);
   const grid = document.getElementById("templateGrid");
   grid.innerHTML = "";
-  list.forEach(tpl => {
-    const tile = document.createElement("div");
-    tile.className = "card-tile";
-    const c = document.createElement("canvas");
-    tile.appendChild(c);
-    tile.insertAdjacentHTML("beforeend", `
-      <div class="card-tile-footer">
-        <div style="min-width:0;">
-          <div class="card-tile-title">${escHtml(getTplTitle(tpl))}</div>
-          <div class="card-tile-meta">${tpl.ratio} • ${L.layouts[tpl.layout] || tpl.layout}</div>
-        </div>
-        <span style="color:var(--crimson);font-weight:800;">✎</span>
-      </div>
-    `);
+  const adSlotsToMount = [];
+
+  list.forEach((tpl, idx) => {
+    const tile = document.createElement("div"); tile.className = "card-tile";
+    const c = document.createElement("canvas"); tile.appendChild(c);
+    tile.insertAdjacentHTML("beforeend", `<div class="card-tile-footer"><div style="min-width:0;"><div class="card-tile-title">${escHtml(getTplTitle(tpl))}</div><div class="card-tile-meta">${tpl.ratio} • ${L.layouts[tpl.layout] || tpl.layout}</div></div><span style="color:var(--crimson);font-weight:800;">✎</span></div>`);
     const initial = deepClone({ ...tpl, templateId: tpl.id, id: "draft_" + Date.now() });
     if (state.lang === "en") convertConfigLanguage(initial, "en");
     tile.onclick = () => openEditor(initial, tpl);
     grid.appendChild(tile);
+
     const previewCfg = deepClone(tpl);
     if (state.lang === "en") convertConfigLanguage(previewCfg, "en");
     drawCard(c, previewCfg, 360);
+
+    if ((idx + 1) % AD_EVERY_N_TEMPLATES === 0 && idx < list.length - 1) {
+      const slotId = `gridAdSlot_${state.category}_${idx}`;
+      grid.appendChild(createGridAdCard(slotId));
+      adSlotsToMount.push(slotId);
+    }
   });
+
+  adSlotsToMount.forEach(id => mountBannerAd(id));
   renderDrafts();
-  mountBannerAd("homeAdSlot");
 }
 
 function renderDrafts() {
-  const L = t();
-  const box = document.getElementById("draftsContainer");
+  const L = t(), box = document.getElementById("draftsContainer");
   if (!state.drafts.length) {
-    box.innerHTML = `
-      <div class="empty-state">
-        <div class="empty-icon">🗂️</div>
-        <h3>${L.emptyTitle}</h3>
-        <p>${L.emptyDesc}</p>
-        <button class="btn btn-primary" onclick="switchHomeTab('templates')">${L.emptyBtn}</button>
-      </div>`;
+    box.innerHTML = `<div class="empty-state"><div class="empty-icon">🗂️</div><h3>${L.emptyTitle}</h3><p>${L.emptyDesc}</p><button class="btn btn-primary" onclick="switchHomeTab('templates')">${L.emptyBtn}</button></div>`;
     return;
   }
-  const grid = document.createElement("div");
-  grid.className = "grid";
-  box.innerHTML = "";
+  const grid = document.createElement("div"); grid.className = "grid"; box.innerHTML = "";
+  const adSlotsToMount = [];
   state.drafts.forEach((d, idx) => {
-    const tile = document.createElement("div");
-    tile.className = "card-tile";
-    const c = document.createElement("canvas");
-    c.onclick = () => openEditor(deepClone(d), deepClone(d));
-    tile.appendChild(c);
+    const tile = document.createElement("div"); tile.className = "card-tile";
+    const c = document.createElement("canvas"); c.onclick = () => openEditor(deepClone(d), deepClone(d)); tile.appendChild(c);
     const title = (d.headline || d.title || "Card").replace(/\n/g, " ");
-    tile.insertAdjacentHTML("beforeend", `
-      <div class="card-tile-footer"><div class="card-tile-title" style="flex:1;">${escHtml(title)}</div></div>
-      <div class="tile-actions">
-        <button class="btn btn-outline" onclick="event.stopPropagation(); duplicateDraft(${idx})">${L.copy}</button>
-        <button class="btn btn-primary" onclick="event.stopPropagation(); downloadDraft(${idx})">${L.save}</button>
-        <button class="btn btn-danger" onclick="event.stopPropagation(); deleteDraft(${idx})">✕</button>
-      </div>`);
-    grid.appendChild(tile);
-    drawCard(c, d, 360);
+    tile.insertAdjacentHTML("beforeend", `<div class="card-tile-footer"><div class="card-tile-title" style="flex:1;">${escHtml(title)}</div></div><div class="tile-actions"><button class="btn btn-outline" onclick="event.stopPropagation(); duplicateDraft(${idx})">${L.copy}</button><button class="btn btn-primary" onclick="event.stopPropagation(); downloadDraft(${idx})">${L.save}</button><button class="btn btn-danger" onclick="event.stopPropagation(); deleteDraft(${idx})">✕</button></div>`);
+    grid.appendChild(tile); drawCard(c, d, 360);
+    if ((idx + 1) % AD_EVERY_N_TEMPLATES === 0 && idx < state.drafts.length - 1) {
+      const slotId = `draftAdSlot_${idx}`;
+      grid.appendChild(createGridAdCard(slotId));
+      adSlotsToMount.push(slotId);
+    }
   });
   box.appendChild(grid);
+  adSlotsToMount.forEach(id => mountBannerAd(id));
 }
 
 function setCategory(cat) { state.category = cat; renderHome(); }
@@ -1803,27 +1422,16 @@ function switchHomeTab(tab) {
   document.getElementById("navDraftsBtn").classList.toggle("active", tab === "drafts");
   if (tab === "drafts") renderDrafts();
 }
-function duplicateDraft(idx) {
-  const copy = deepClone(state.drafts[idx]); copy.id = "draft_" + Date.now();
-  state.drafts.unshift(copy); persistDrafts(); renderDrafts(); showToast("Copied");
-}
-function deleteDraft(idx) {
-  state.drafts.splice(idx, 1); persistDrafts(); renderDrafts(); showToast("Deleted");
-}
-function downloadDraft(idx) {
-  const c = document.createElement("canvas"); drawCard(c, state.drafts[idx]); triggerDownload(c);
-}
+function duplicateDraft(idx) { const copy = deepClone(state.drafts[idx]); copy.id = "draft_" + Date.now(); state.drafts.unshift(copy); persistDrafts(); renderDrafts(); showToast("Copied"); }
+function deleteDraft(idx) { state.drafts.splice(idx, 1); persistDrafts(); renderDrafts(); showToast("Deleted"); }
+function downloadDraft(idx) { const c = document.createElement("canvas"); drawCard(c, state.drafts[idx]); triggerDownload(c); }
 
-/* ======== EDITOR TEMPLATE SWITCHER ======== */
 function renderEditorTemplateSwitcher() {
-  const box = document.getElementById("editorTplGrid");
-  if (!box) return;
-  box.innerHTML = "";
+  const box = document.getElementById("editorTplGrid"); if (!box) return; box.innerHTML = "";
   TEMPLATES.forEach(tpl => {
     const btn = document.createElement("button");
     btn.className = "tpl-mini" + (state.config && state.config.templateId === tpl.id ? " active" : "");
-    const c = document.createElement("canvas");
-    btn.appendChild(c);
+    const c = document.createElement("canvas"); btn.appendChild(c);
     btn.insertAdjacentHTML("beforeend", `<div class="tpl-mini-label">${escHtml(getTplTitle(tpl))}</div>`);
     btn.onclick = () => switchTemplateInEditor(tpl.id);
     box.appendChild(btn);
@@ -1834,44 +1442,44 @@ function renderEditorTemplateSwitcher() {
 }
 
 function switchTemplateInEditor(tplId) {
-  const tpl = TEMPLATES.find(x => x.id === tplId);
-  if (!tpl || !state.config) return;
-  const keep = document.getElementById("chkKeepContent").checked;
-  const prev = state.config;
+  const tpl = TEMPLATES.find(x => x.id === tplId); if (!tpl || !state.config) return;
+  const keep = document.getElementById("chkKeepContent").checked, prev = state.config;
   pushUndo();
-
-  const next = deepClone(tpl);
-  next.id = prev.id;
-  next.templateId = tpl.id;
+  const next = deepClone(tpl); next.id = prev.id; next.templateId = tpl.id;
   if (keep) {
-    next.headline = prev.headline;
-    next.wordColors = deepClone(prev.wordColors || {});
-    next.badgeImageDataUrl = prev.badgeImageDataUrl;
-    next.badgeText = prev.badgeText;
-    next.authorName = prev.authorName || next.authorName;
-    next.authorRole = prev.authorRole || next.authorRole;
-    next.footerLeft = prev.footerLeft || next.footerLeft;
-    next.footerRight = prev.footerRight || next.footerRight;
-    next.showFooter = prev.showFooter;
-    next.showFooterArrow = prev.showFooterArrow;
+    next.headline = prev.headline; next.wordColors = deepClone(prev.wordColors || {});
+    next.badgeImageDataUrl = prev.badgeImageDataUrl; next.badgeText = prev.badgeText;
+    next.authorName = prev.authorName || next.authorName; next.authorRole = prev.authorRole || next.authorRole;
+    next.footerLeft = prev.footerLeft || next.footerLeft; next.footerRight = prev.footerRight || next.footerRight;
+    next.showFooter = prev.showFooter; next.showFooterArrow = prev.showFooterArrow;
   }
   if (state.lang === "en") convertConfigLanguage(next, "en");
-  state.config = next;
-  syncControlsFromConfig();
-  renderEditorTemplateSwitcher();
-  renderPreview();
+  state.activePhotoSlot = 0;
+  state.config = next; syncControlsFromConfig(); renderEditorTemplateSwitcher(); renderPreview();
   showToast(t().toastTplChanged);
+}
+
+function getActiveSlot(cfg) {
+  const count = cfg.photoCount || 1;
+  if (count > 1) {
+    const slots = ensurePhotoSlots(cfg);
+    const idx = Math.max(0, Math.min(slots.length - 1, state.activePhotoSlot || 0));
+    return slots[idx];
+  }
+  return cfg;
 }
 
 function cycleSamplePhoto() {
   state.samplePhotoIdx = (state.samplePhotoIdx + 1) % REAL_PEOPLE_PHOTOS.length;
   const nextUrl = REAL_PEOPLE_PHOTOS[state.samplePhotoIdx];
   updateCfg(c => {
-    c.photoUrl = nextUrl;
-    c.photoDataUrl = nextUrl;
-    c.photoScale = 1.05;
-    c.photoOffsetX = 0;
-    c.photoOffsetY = -0.06;
+    if ((c.photoCount || 1) > 1) {
+      const slots = ensurePhotoSlots(c);
+      const idx = Math.max(0, Math.min(slots.length - 1, state.activePhotoSlot || 0));
+      slots[idx] = mkSlot(nextUrl, 1.05, 0, -0.05, 0.96);
+    } else {
+      c.photoUrl = nextUrl; c.photoDataUrl = nextUrl; c.photoScale = 1.05; c.photoOffsetX = 0; c.photoOffsetY = -0.06;
+    }
   });
   showToast(t().toastPhotoSwapped);
 }
@@ -1881,168 +1489,108 @@ function compressUploadedImage(dataUrl, maxSide, quality, cb) {
   img.onload = () => {
     const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
     const c = document.createElement("canvas");
-    c.width = Math.max(1, Math.round(img.naturalWidth * scale));
-    c.height = Math.max(1, Math.round(img.naturalHeight * scale));
-    const ctx = c.getContext("2d");
-    ctx.drawImage(img, 0, 0, c.width, c.height);
+    c.width = Math.max(1, Math.round(img.naturalWidth * scale)); c.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
     cb(c.toDataURL("image/jpeg", quality));
   };
   img.src = dataUrl;
 }
 
-/* ======== WORD COLOR SYSTEM ======== */
 function renderWordColorTools() {
-  buildSwatchRow("activeWordColorSwatches", TEXT_COLORS, state.activeWordColor, v => {
-    state.activeWordColor = v;
-    renderWordColorTools();
-  });
-
+  buildSwatchRow("activeWordColorSwatches", TEXT_COLORS, state.activeWordColor, v => { state.activeWordColor = v; renderWordColorTools(); });
   const btnBg = document.getElementById("btnHighlightMode");
   btnBg.textContent = state.wordHighlightBgMode ? t().bgOn : t().bgOff;
   btnBg.classList.toggle("btn-primary", state.wordHighlightBgMode);
   btnBg.classList.toggle("btn-outline", !state.wordHighlightBgMode);
-
-  const c = state.config;
-  const wc = c.wordColors || {};
+  const c = state.config, wc = c.wordColors || {};
   const words = [...new Set((c.headline || "").split(/\s+/).map(w => w.trim()).filter(Boolean))];
-  const box = document.getElementById("wordChips");
-  box.innerHTML = "";
+  const box = document.getElementById("wordChips"); box.innerHTML = "";
   words.forEach(word => {
-    const info = wc[word];
-    const b = document.createElement("button");
-    b.className = "word-chip";
-    b.textContent = word;
-    if (info) {
-      b.style.borderColor = info.bg ? (info.bgColor || "#e52236") : info.color;
-      b.style.color = info.color;
-      if (info.bg) b.style.background = info.bgColor || "#e52236";
-    }
-    b.onclick = () => toggleWordColor(word);
-    box.appendChild(b);
+    const info = wc[word], b = document.createElement("button");
+    b.className = "word-chip"; b.textContent = word;
+    if (info) { b.style.borderColor = info.bg ? (info.bgColor || "#e52236") : info.color; b.style.color = info.color; if (info.bg) b.style.background = info.bgColor || "#e52236"; }
+    b.onclick = () => toggleWordColor(word); box.appendChild(b);
   });
 }
 
 function toggleWordColor(word) {
   updateCfg(c => {
     if (!c.wordColors) c.wordColors = {};
-    const existing = c.wordColors[word];
-    const targetBg = state.wordHighlightBgMode;
-    const targetColor = targetBg ? "#ffffff" : state.activeWordColor;
-    const targetBgColor = targetBg ? state.activeWordColor : null;
-    if (existing && existing.color === targetColor && Boolean(existing.bg) === targetBg && (!targetBg || existing.bgColor === targetBgColor)) {
-      delete c.wordColors[word];
-    } else {
-      c.wordColors[word] = targetBg
-        ? { color: "#ffffff", bg: true, bgColor: state.activeWordColor }
-        : { color: state.activeWordColor, bg: false };
-    }
+    const existing = c.wordColors[word], targetBg = state.wordHighlightBgMode;
+    const targetColor = targetBg ? "#ffffff" : state.activeWordColor, targetBgColor = targetBg ? state.activeWordColor : null;
+    if (existing && existing.color === targetColor && Boolean(existing.bg) === targetBg && (!targetBg || existing.bgColor === targetBgColor)) delete c.wordColors[word];
+    else c.wordColors[word] = targetBg ? { color: "#ffffff", bg: true, bgColor: state.activeWordColor } : { color: state.activeWordColor, bg: false };
   });
 }
 
 function applyColorToSelection() {
-  const ta = document.getElementById("inpHeadline");
-  const sel = ta.value.slice(ta.selectionStart, ta.selectionEnd).trim();
+  const ta = document.getElementById("inpHeadline"), sel = ta.value.slice(ta.selectionStart, ta.selectionEnd).trim();
   if (!sel) { showToast("Select text first"); return; }
   const parts = sel.split(/\s+/).filter(Boolean);
   updateCfg(c => {
     if (!c.wordColors) c.wordColors = {};
-    parts.forEach(w => {
-      c.wordColors[w] = state.wordHighlightBgMode
-        ? { color: "#ffffff", bg: true, bgColor: state.activeWordColor }
-        : { color: state.activeWordColor, bg: false };
-    });
+    parts.forEach(w => { c.wordColors[w] = state.wordHighlightBgMode ? { color: "#ffffff", bg: true, bgColor: state.activeWordColor } : { color: state.activeWordColor, bg: false }; });
   });
 }
-
 function toggleHighlightBgMode() { state.wordHighlightBgMode = !state.wordHighlightBgMode; renderWordColorTools(); }
 function clearAllWordColors() { updateCfg(c => c.wordColors = {}); }
 
-/* ======== EDITOR ======== */
 function openEditor(cfg, original) {
   state.config = cfg;
+  state.activePhotoSlot = 0;
   if (!state.config.wordColors) state.config.wordColors = {};
   if (!state.config.templateId && original && original.id) state.config.templateId = original.id;
-  state.original = deepClone(original || cfg);
-  state.undoStack = [];
+  state.original = deepClone(original || cfg); state.undoStack = [];
   document.getElementById("homeView").classList.remove("active");
   document.getElementById("editorView").classList.add("active");
-  applyStaticTranslations();
-  selectEditorTab("templates");
-  renderEditorTemplateSwitcher();
-  syncControlsFromConfig();
-  renderPreview();
-  mountBannerAd("editorAdSlot");
+  applyStaticTranslations(); selectEditorTab("templates"); renderEditorTemplateSwitcher();
+  syncControlsFromConfig(); renderPreview(); mountBannerAd("editorAdSlot");
 }
-
-function closeEditor() {
-  document.getElementById("editorView").classList.remove("active");
-  document.getElementById("homeView").classList.add("active");
-  renderHome();
-}
-
+function closeEditor() { document.getElementById("editorView").classList.remove("active"); document.getElementById("homeView").classList.add("active"); renderHome(); }
 function selectEditorTab(tab) {
   state.activeEditorTab = tab;
   document.querySelectorAll(".ptab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === "tab-" + tab));
   if (tab === "templates") renderEditorTemplateSwitcher();
 }
-
-function pushUndo() {
-  if (!state.config) return;
-  if (state.undoStack.length >= 25) state.undoStack.shift();
-  state.undoStack.push(deepClone(state.config));
-  document.getElementById("undoBtn").disabled = false;
-}
-
-function updateCfg(mutator, recordUndo = true) {
-  if (recordUndo) pushUndo();
-  mutator(state.config);
-  syncControlsFromConfig();
-  renderPreview();
-}
-
+function pushUndo() { if (!state.config) return; if (state.undoStack.length >= 25) state.undoStack.shift(); state.undoStack.push(deepClone(state.config)); document.getElementById("undoBtn").disabled = false; }
+function updateCfg(mutator, recordUndo = true) { if (recordUndo) pushUndo(); mutator(state.config); syncControlsFromConfig(); renderPreview(); }
 function undo() {
   if (!state.undoStack.length) return;
-  state.config = state.undoStack.pop();
-  document.getElementById("undoBtn").disabled = state.undoStack.length === 0;
+  state.config = state.undoStack.pop(); document.getElementById("undoBtn").disabled = state.undoStack.length === 0;
   syncControlsFromConfig(); renderEditorTemplateSwitcher(); renderPreview();
 }
-
 function resetToOriginal() {
-  pushUndo();
-  const id = state.config.id;
-  state.config = deepClone(state.original);
-  state.config.id = id;
+  pushUndo(); const id = state.config.id; state.config = deepClone(state.original); state.config.id = id;
   if (state.lang === "en") convertConfigLanguage(state.config, "en");
+  state.activePhotoSlot = 0;
   syncControlsFromConfig(); renderEditorTemplateSwitcher(); renderPreview();
 }
-
-function cycleRatio() {
-  const i = RATIOS.findIndex(r => r.key === state.config.ratio);
-  updateCfg(c => c.ratio = RATIOS[(i + 1) % RATIOS.length].key);
-}
-
+function cycleRatio() { const i = RATIOS.findIndex(r => r.key === state.config.ratio); updateCfg(c => c.ratio = RATIOS[(i + 1) % RATIOS.length].key); }
 function setLayout(l) { updateCfg(c => c.layout = l); }
 function setAlign(a) { updateCfg(c => c.align = a); }
 function setBadgePos(p) { updateCfg(c => c.badgePos = p); }
 function setBadgeShape(s) { updateCfg(c => c.badgeShape = s); }
-function resetPhotoTransform() { updateCfg(c => { c.photoScale = 1.05; c.photoOffsetX = 0; c.photoOffsetY = -0.06; c.photoBrightness = 0.96; }); }
+function resetPhotoTransform() {
+  updateCfg(c => {
+    if ((c.photoCount || 1) > 1) {
+      const slot = getActiveSlot(c);
+      slot.scale = 1.05; slot.offsetX = 0; slot.offsetY = -0.05; slot.brightness = 0.96;
+    } else {
+      c.photoScale = 1.05; c.photoOffsetX = 0; c.photoOffsetY = -0.06; c.photoBrightness = 0.96;
+    }
+  });
+}
 function removeCustomLogo() { updateCfg(c => c.badgeImageDataUrl = null); }
 
 function applyThemePreset(mode) {
   updateCfg(c => {
     if (mode === "dark") {
-      c.isDark = true; c.gradientColor = "#000000"; c.headColor = "#ffffff";
-      c.shadow = true; c.divRight = c.showQuoteMark ? "#ffb800" : "#ffffff";
-      c.authorNameColor = "#ffffff"; c.authorRoleColor = "#dadce2"; c.footerColor = "#ffffff";
-      c.glassColor = "rgba(12,14,20,0.78)";
-      if (!c.photoDataUrl && !c.photoUrl) { c.bgStart = "#153d21"; c.bgEnd = "#040805"; }
+      c.isDark = true; c.gradientColor = "#000000"; c.headColor = "#ffffff"; c.shadow = true;
+      c.divRight = c.showQuoteMark ? "#ffb800" : "#ffffff"; c.authorNameColor = "#ffffff"; c.authorRoleColor = "#dadce2"; c.footerColor = "#ffffff"; c.glassColor = "rgba(12,14,20,0.78)";
     } else {
-      c.isDark = false; c.gradientColor = "#ffffff"; c.headColor = "#0a0a0c";
-      c.shadow = false; c.divRight = "#111111";
-      c.authorNameColor = "#0a0a0c"; c.authorRoleColor = "#525660"; c.footerColor = "#141518";
-      c.glassColor = "rgba(255,255,255,0.88)";
-      if (!c.photoDataUrl && !c.photoUrl) { c.bgStart = "#d5d8dc"; c.bgEnd = "#f4f5f6"; }
+      c.isDark = false; c.gradientColor = "#ffffff"; c.headColor = "#0a0a0c"; c.shadow = false;
+      c.divRight = "#111111"; c.authorNameColor = "#0a0a0c"; c.authorRoleColor = "#525660"; c.footerColor = "#141518"; c.glassColor = "rgba(255,255,255,0.88)";
     }
   });
 }
@@ -2056,259 +1604,222 @@ function renderPreview() {
 }
 
 function buildSwatchRow(containerId, colors, current, onPick) {
-  const el = document.getElementById(containerId);
-  el.innerHTML = "";
+  const el = document.getElementById(containerId); el.innerHTML = "";
   colors.forEach(hex => {
     const b = document.createElement("button");
     b.className = "swatch" + ((current || "").toLowerCase() === hex.toLowerCase() ? " active" : "");
-    b.style.background = hex;
-    b.onclick = () => onPick(hex);
-    el.appendChild(b);
+    b.style.background = hex; b.onclick = () => onPick(hex); el.appendChild(b);
   });
-  const picker = document.createElement("input");
-  picker.type = "color"; picker.className = "color-input";
+  const picker = document.createElement("input"); picker.type = "color"; picker.className = "color-input";
   picker.value = (current && current.length === 7) ? current : "#ffffff";
-  picker.oninput = e => onPick(e.target.value);
-  el.appendChild(picker);
+  picker.oninput = e => onPick(e.target.value); el.appendChild(picker);
+}
+
+function renderPhotoSlotPicker(c) {
+  const count = c.photoCount || 1;
+  const box = document.getElementById("multiSlotBox");
+  if (count <= 1) { box.style.display = "none"; return; }
+  box.style.display = "flex";
+  if (state.activePhotoSlot >= count) state.activePhotoSlot = 0;
+  const picker = document.getElementById("photoSlotPicker");
+  picker.style.gridTemplateColumns = `repeat(${count}, 1fr)`;
+  picker.innerHTML = "";
+  for (let i = 0; i < count; i++) {
+    const btn = document.createElement("button");
+    btn.className = "slot-btn" + (i === state.activePhotoSlot ? " active" : "");
+    btn.textContent = t().slotLabel(i);
+    btn.onclick = () => { state.activePhotoSlot = i; syncControlsFromConfig(); renderPreview(); };
+    picker.appendChild(btn);
+  }
 }
 
 function syncControlsFromConfig() {
-  const c = state.config;
-  if (!c) return;
+  const c = state.config; if (!c) return;
   document.getElementById("undoBtn").disabled = state.undoStack.length === 0;
-  document.getElementById("inpHeadline").value = c.headline;
-  renderWordColorTools();
-
-  document.getElementById("chkTag").checked = c.showTag;
-  document.getElementById("tagFields").style.display = c.showTag ? "flex" : "none";
-  document.getElementById("inpTagText").value = c.tagText;
-  buildSwatchRow("tagColorSwatches", ACCENT_COLORS, c.tagBg, v => updateCfg(x => x.tagBg = v));
-
-  document.getElementById("chkQuoteMark").checked = c.showQuoteMark;
-  document.getElementById("quoteFields").style.display = c.showQuoteMark ? "flex" : "none";
-  document.getElementById("rngQuoteSize").value = c.quoteSize;
-  document.getElementById("valQuoteSize").textContent = Math.round(c.quoteSize * 100) + "%";
+  document.getElementById("inpHeadline").value = c.headline; renderWordColorTools();
+  document.getElementById("chkTag").checked = c.showTag; document.getElementById("tagFields").style.display = c.showTag ? "flex" : "none";
+  document.getElementById("inpTagText").value = c.tagText; buildSwatchRow("tagColorSwatches", ACCENT_COLORS, c.tagBg, v => updateCfg(x => x.tagBg = v));
+  document.getElementById("chkQuoteMark").checked = c.showQuoteMark; document.getElementById("quoteFields").style.display = c.showQuoteMark ? "flex" : "none";
+  document.getElementById("rngQuoteSize").value = c.quoteSize; document.getElementById("valQuoteSize").textContent = Math.round(c.quoteSize * 100) + "%";
   buildSwatchRow("quoteColorSwatches", ACCENT_COLORS, c.quoteColor, v => updateCfg(x => x.quoteColor = v));
+  document.getElementById("chkAuthor").checked = c.showAuthor; document.getElementById("authorFields").style.display = c.showAuthor ? "grid" : "none";
+  document.getElementById("inpAuthorName").value = c.authorName; document.getElementById("inpAuthorRole").value = c.authorRole;
+  document.getElementById("chkFooter").checked = c.showFooter; document.getElementById("footerFields").style.display = c.showFooter ? "flex" : "none";
+  document.getElementById("inpFooterLeft").value = c.footerLeft; document.getElementById("inpFooterRight").value = c.footerRight; document.getElementById("chkFooterArrow").checked = c.showFooterArrow;
 
-  document.getElementById("chkAuthor").checked = c.showAuthor;
-  document.getElementById("authorFields").style.display = c.showAuthor ? "grid" : "none";
-  document.getElementById("inpAuthorName").value = c.authorName;
-  document.getElementById("inpAuthorRole").value = c.authorRole;
-
-  document.getElementById("chkFooter").checked = c.showFooter;
-  document.getElementById("footerFields").style.display = c.showFooter ? "flex" : "none";
-  document.getElementById("inpFooterLeft").value = c.footerLeft;
-  document.getElementById("inpFooterRight").value = c.footerRight;
-  document.getElementById("chkFooterArrow").checked = c.showFooterArrow;
-
-  const hasPhoto = Boolean(c.photoDataUrl || c.photoUrl);
-  const solidEl = document.getElementById("solidBgSwatches");
-  solidEl.innerHTML = "";
+  renderPhotoSlotPicker(c);
+  const activeSlot = getActiveSlot(c);
+  const hasPhoto = Boolean(activeSlot && (activeSlot.dataUrl || activeSlot.url));
+  const solidEl = document.getElementById("solidBgSwatches"); solidEl.innerHTML = "";
   SOLID_BACKGROUNDS.forEach(([s, e]) => {
-    const b = document.createElement("button");
-    b.className = "swatch" + (!hasPhoto && c.bgStart === s ? " active" : "");
+    const b = document.createElement("button"); b.className = "swatch" + (!hasPhoto && c.bgStart === s ? " active" : "");
     b.style.background = `linear-gradient(${s}, ${e})`;
-    b.onclick = () => updateCfg(x => { x.photoDataUrl = null; x.photoUrl = null; x.bgStart = s; x.bgEnd = e; });
-    solidEl.appendChild(b);
+    b.onclick = () => updateCfg(x => { x.photoCount = 1; x.photoSlots = null; x.photoDataUrl = null; x.photoUrl = null; x.bgStart = s; x.bgEnd = e; }); solidEl.appendChild(b);
   });
   document.getElementById("photoAdjustFields").style.display = hasPhoto ? "flex" : "none";
-  document.getElementById("rngPhotoScale").value = c.photoScale;
-  document.getElementById("valPhotoScale").textContent = Math.round(c.photoScale * 100) + "%";
-  document.getElementById("rngBrightness").value = c.photoBrightness;
-  document.getElementById("valBrightness").textContent = Math.round(c.photoBrightness * 100) + "%";
-
-  document.getElementById("chkGradient").checked = c.showGradient;
-  document.getElementById("gradientFields").style.display = c.showGradient ? "flex" : "none";
+  const pScale = activeSlot.scale ?? 1.05;
+  const pBright = activeSlot.brightness ?? 0.96;
+  document.getElementById("rngPhotoScale").value = pScale; document.getElementById("valPhotoScale").textContent = Math.round(pScale * 100) + "%";
+  document.getElementById("rngBrightness").value = pBright; document.getElementById("valBrightness").textContent = Math.round(pBright * 100) + "%";
+  document.getElementById("chkGradient").checked = c.showGradient; document.getElementById("gradientFields").style.display = c.showGradient ? "flex" : "none";
   buildSwatchRow("gradColorSwatches", GRAD_COLORS, c.gradientColor, v => updateCfg(x => x.gradientColor = v));
-  document.getElementById("rngGradHeight").value = 1 - c.gradientStart;
-  document.getElementById("valGradHeight").textContent = Math.round((1 - c.gradientStart) * 100) + "%";
-  document.getElementById("rngGradOpacity").value = c.gradientOpacity;
-  document.getElementById("valGradOpacity").textContent = Math.round(c.gradientOpacity * 100) + "%";
+  document.getElementById("rngGradHeight").value = 1 - c.gradientStart; document.getElementById("valGradHeight").textContent = Math.round((1 - c.gradientStart) * 100) + "%";
+  document.getElementById("rngGradOpacity").value = c.gradientOpacity; document.getElementById("valGradOpacity").textContent = Math.round(c.gradientOpacity * 100) + "%";
 
   document.querySelectorAll("[data-layout]").forEach(b => b.classList.toggle("active", b.dataset.layout === (c.layout || "classic")));
-  document.getElementById("btnDarkPreset").classList.toggle("active", c.isDark);
-  document.getElementById("btnLightPreset").classList.toggle("active", !c.isDark);
-
-  const fontGrid = document.getElementById("fontGrid");
-  fontGrid.innerHTML = "";
+  document.getElementById("btnDarkPreset").classList.toggle("active", c.isDark); document.getElementById("btnLightPreset").classList.toggle("active", !c.isDark);
+  const fontGrid = document.getElementById("fontGrid"); fontGrid.innerHTML = "";
   FONTS.forEach(f => {
-    const b = document.createElement("button");
-    b.className = "font-btn" + (c.font === f.key ? " active" : "");
+    const b = document.createElement("button"); b.className = "font-btn" + (c.font === f.key ? " active" : "");
     b.innerHTML = `<div class="sample" style="font-family:'${f.key}',sans-serif">${f.sample}</div><div class="name">${f.label}</div>`;
-    b.onclick = () => updateCfg(x => x.font = f.key);
-    fontGrid.appendChild(b);
+    b.onclick = () => updateCfg(x => x.font = f.key); fontGrid.appendChild(b);
   });
-
   document.querySelectorAll("[data-align]").forEach(b => b.classList.toggle("active", b.dataset.align === c.align));
-  document.getElementById("rngHeadSize").value = c.headSize;
-  document.getElementById("valHeadSize").textContent = Math.round(c.headSize * 100) + "%";
-  document.getElementById("rngLineHeight").value = c.lineHeight;
-  document.getElementById("valLineHeight").textContent = c.lineHeight.toFixed(2) + "x";
-  document.getElementById("rngBottomPad").value = c.bottomPad;
-  document.getElementById("valBottomPad").textContent = Math.round(c.bottomPad * 100) + "%";
+  document.getElementById("rngHeadSize").value = c.headSize; document.getElementById("valHeadSize").textContent = Math.round(c.headSize * 100) + "%";
+  document.getElementById("rngLineHeight").value = c.lineHeight; document.getElementById("valLineHeight").textContent = c.lineHeight.toFixed(2) + "x";
+  document.getElementById("rngBottomPad").value = c.bottomPad; document.getElementById("valBottomPad").textContent = Math.round(c.bottomPad * 100) + "%";
   buildSwatchRow("headColorSwatches", TEXT_COLORS, c.headColor, v => updateCfg(x => { x.headColor = v; x.authorNameColor = v; x.footerColor = v; }));
   document.getElementById("chkShadow").checked = c.shadow;
-
-  document.getElementById("chkDivider").checked = c.showDivider;
-  document.getElementById("dividerFields").style.display = c.showDivider ? "flex" : "none";
+  document.getElementById("chkDivider").checked = c.showDivider; document.getElementById("dividerFields").style.display = c.showDivider ? "flex" : "none";
   buildSwatchRow("divLeftSwatches", ACCENT_COLORS, c.divLeft, v => updateCfg(x => x.divLeft = v));
   buildSwatchRow("divRightSwatches", ACCENT_COLORS, c.divRight, v => updateCfg(x => x.divRight = v));
-  document.getElementById("rngDivWidth").value = c.divWidth;
-  document.getElementById("valDivWidth").textContent = Math.round(c.divWidth * 100) + "%";
-  document.getElementById("rngDivSplit").value = c.divSplit;
-  document.getElementById("valDivSplit").textContent = Math.round(c.divSplit * 100) + "%";
-  document.getElementById("rngDivThick").value = c.divThick;
-  document.getElementById("valDivThick").textContent = Math.round(c.divThick * 100) + "%";
+  document.getElementById("rngDivWidth").value = c.divWidth; document.getElementById("valDivWidth").textContent = Math.round(c.divWidth * 100) + "%";
+  document.getElementById("rngDivSplit").value = c.divSplit; document.getElementById("valDivSplit").textContent = Math.round(c.divSplit * 100) + "%";
+  document.getElementById("rngDivThick").value = c.divThick; document.getElementById("valDivThick").textContent = Math.round(c.divThick * 100) + "%";
 
-  document.getElementById("chkBadge").checked = c.showBadge;
-  document.getElementById("logoFields").style.display = c.showBadge ? "flex" : "none";
-  document.getElementById("inpBadgeText").value = c.badgeText;
-  document.getElementById("btnRemoveLogo").style.display = c.badgeImageDataUrl ? "inline-flex" : "none";
+  document.getElementById("chkBadge").checked = c.showBadge; document.getElementById("logoFields").style.display = c.showBadge ? "flex" : "none";
+  document.getElementById("inpBadgeText").value = c.badgeText; document.getElementById("btnRemoveLogo").style.display = c.badgeImageDataUrl ? "inline-flex" : "none";
   document.querySelectorAll("[data-pos]").forEach(b => b.classList.toggle("active", b.dataset.pos === c.badgePos));
   document.querySelectorAll("[data-shape]").forEach(b => b.classList.toggle("active", b.dataset.shape === c.badgeShape));
   buildSwatchRow("badgeBgSwatches", ACCENT_COLORS, c.badgeBg, v => updateCfg(x => x.badgeBg = v));
   buildSwatchRow("badgeTextSwatches", TEXT_COLORS, c.badgeTextColor, v => updateCfg(x => x.badgeTextColor = v));
-  document.getElementById("rngBadgeSize").value = c.badgeSize;
-  document.getElementById("valBadgeSize").textContent = Math.round(c.badgeSize * 100) + "%";
+  document.getElementById("rngBadgeSize").value = c.badgeSize; document.getElementById("valBadgeSize").textContent = Math.round(c.badgeSize * 100) + "%";
 }
 
 function bindInputs() {
-  document.getElementById("inpHeadline").addEventListener("input", e => {
-    state.config.headline = e.target.value;
-    renderWordColorTools();
-    renderPreview();
-  });
-
+  document.getElementById("inpHeadline").addEventListener("input", e => { state.config.headline = e.target.value; renderWordColorTools(); renderPreview(); });
   const onText = (id, fn) => document.getElementById(id).addEventListener("input", e => { fn(state.config, e.target.value); renderPreview(); });
   const onCheck = (id, fn) => document.getElementById(id).addEventListener("change", e => updateCfg(c => fn(c, e.target.checked)));
   const onRange = (id, valId, fmt, fn) => document.getElementById(id).addEventListener("input", e => {
-    const v = parseFloat(e.target.value);
-    fn(state.config, v);
-    document.getElementById(valId).textContent = fmt(v);
-    renderPreview();
+    const v = parseFloat(e.target.value); fn(state.config, v); document.getElementById(valId).textContent = fmt(v); renderPreview();
   });
 
-  onCheck("chkTag", (c, v) => c.showTag = v);
-  onText("inpTagText", (c, v) => c.tagText = v);
-  onCheck("chkQuoteMark", (c, v) => c.showQuoteMark = v);
-  onRange("rngQuoteSize", "valQuoteSize", v => Math.round(v * 100) + "%", (c, v) => c.quoteSize = v);
-  onCheck("chkAuthor", (c, v) => c.showAuthor = v);
-  onText("inpAuthorName", (c, v) => c.authorName = v);
-  onText("inpAuthorRole", (c, v) => c.authorRole = v);
-  onCheck("chkFooter", (c, v) => c.showFooter = v);
-  onText("inpFooterLeft", (c, v) => c.footerLeft = v);
-  onText("inpFooterRight", (c, v) => c.footerRight = v);
-  onCheck("chkFooterArrow", (c, v) => c.showFooterArrow = v);
-
-  onRange("rngPhotoScale", "valPhotoScale", v => Math.round(v * 100) + "%", (c, v) => c.photoScale = v);
-  onRange("rngBrightness", "valBrightness", v => Math.round(v * 100) + "%", (c, v) => c.photoBrightness = v);
+  onCheck("chkTag", (c, v) => c.showTag = v); onText("inpTagText", (c, v) => c.tagText = v);
+  onCheck("chkQuoteMark", (c, v) => c.showQuoteMark = v); onRange("rngQuoteSize", "valQuoteSize", v => Math.round(v * 100) + "%", (c, v) => c.quoteSize = v);
+  onCheck("chkAuthor", (c, v) => c.showAuthor = v); onText("inpAuthorName", (c, v) => c.authorName = v); onText("inpAuthorRole", (c, v) => c.authorRole = v);
+  onCheck("chkFooter", (c, v) => c.showFooter = v); onText("inpFooterLeft", (c, v) => c.footerLeft = v); onText("inpFooterRight", (c, v) => c.footerRight = v); onCheck("chkFooterArrow", (c, v) => c.showFooterArrow = v);
+  onRange("rngPhotoScale", "valPhotoScale", v => Math.round(v * 100) + "%", (c, v) => { getActiveSlot(c).scale = v; });
+  onRange("rngBrightness", "valBrightness", v => Math.round(v * 100) + "%", (c, v) => { getActiveSlot(c).brightness = v; });
   onCheck("chkGradient", (c, v) => c.showGradient = v);
   onRange("rngGradHeight", "valGradHeight", v => Math.round(v * 100) + "%", (c, v) => c.gradientStart = 1 - v);
   onRange("rngGradOpacity", "valGradOpacity", v => Math.round(v * 100) + "%", (c, v) => c.gradientOpacity = v);
-
   onRange("rngHeadSize", "valHeadSize", v => Math.round(v * 100) + "%", (c, v) => c.headSize = v);
   onRange("rngLineHeight", "valLineHeight", v => v.toFixed(2) + "x", (c, v) => c.lineHeight = v);
   onRange("rngBottomPad", "valBottomPad", v => Math.round(v * 100) + "%", (c, v) => c.bottomPad = v);
-  onCheck("chkShadow", (c, v) => c.shadow = v);
-  onCheck("chkDivider", (c, v) => c.showDivider = v);
+  onCheck("chkShadow", (c, v) => c.shadow = v); onCheck("chkDivider", (c, v) => c.showDivider = v);
   onRange("rngDivWidth", "valDivWidth", v => Math.round(v * 100) + "%", (c, v) => c.divWidth = v);
   onRange("rngDivSplit", "valDivSplit", v => Math.round(v * 100) + "%", (c, v) => c.divSplit = v);
   onRange("rngDivThick", "valDivThick", v => Math.round(v * 100) + "%", (c, v) => c.divThick = v);
-
-  onCheck("chkBadge", (c, v) => c.showBadge = v);
-  onText("inpBadgeText", (c, v) => c.badgeText = v.slice(0, 3));
+  onCheck("chkBadge", (c, v) => c.showBadge = v); onText("inpBadgeText", (c, v) => c.badgeText = v.slice(0, 3));
   onRange("rngBadgeSize", "valBadgeSize", v => Math.round(v * 100) + "%", (c, v) => c.badgeSize = v);
 
   document.getElementById("photoFile").addEventListener("change", e => {
     const file = e.target.files[0]; if (!file) return;
     const reader = new FileReader();
-    reader.onload = ev => {
-      compressUploadedImage(ev.target.result, 1080, 0.82, compressed => {
-        updateCfg(c => { c.photoDataUrl = compressed; c.photoUrl = compressed; c.photoScale = 1.05; c.photoOffsetX = 0; c.photoOffsetY = -0.06; });
-      });
-    };
+    reader.onload = ev => compressUploadedImage(ev.target.result, 1080, 0.82, compressed => updateCfg(c => {
+      if ((c.photoCount || 1) > 1) {
+        const slots = ensurePhotoSlots(c);
+        const idx = Math.max(0, Math.min(slots.length - 1, state.activePhotoSlot || 0));
+        slots[idx] = mkSlot(compressed, 1.05, 0, -0.05, 0.96);
+      } else {
+        c.photoDataUrl = compressed; c.photoUrl = compressed; c.photoScale = 1.05; c.photoOffsetX = 0; c.photoOffsetY = -0.06;
+      }
+    }));
     reader.readAsDataURL(file); e.target.value = "";
   });
-
   document.getElementById("logoFile").addEventListener("change", e => {
     const file = e.target.files[0]; if (!file) return;
     const reader = new FileReader();
-    reader.onload = ev => {
-      compressUploadedImage(ev.target.result, 320, 0.85, compressed => {
-        updateCfg(c => { c.showBadge = true; c.badgeImageDataUrl = compressed; });
-      });
-    };
+    reader.onload = ev => compressUploadedImage(ev.target.result, 320, 0.85, compressed => updateCfg(c => { c.showBadge = true; c.badgeImageDataUrl = compressed; }));
     reader.readAsDataURL(file); e.target.value = "";
   });
 
   const canvas = document.getElementById("previewCanvas");
   let dragging = false, startX = 0, startY = 0;
+  function hitTestSlot(e) {
+    const c = state.config;
+    if (!c || (c.photoCount || 1) <= 1) return 0;
+    const rect = canvas.getBoundingClientRect();
+    const px = ((e.clientX - rect.left) / rect.width) * canvas.width;
+    const py = ((e.clientY - rect.top) / rect.height) * canvas.height;
+    const rects = getCollageRects(c, canvas.width, canvas.height);
+    for (let i = rects.length - 1; i >= 0; i--) {
+      const r = rects[i];
+      if (px >= r.x && px <= r.x + r.w && py >= r.y && py <= r.y + r.h) return i;
+    }
+    return state.activePhotoSlot || 0;
+  }
+
   canvas.addEventListener("pointerdown", e => {
-    if (!state.config || !(state.config.photoDataUrl || state.config.photoUrl)) return;
-    dragging = true; startX = e.clientX; startY = e.clientY;
-    canvas.setPointerCapture(e.pointerId);
+    if (!state.config) return;
+    if ((state.config.photoCount || 1) > 1) {
+      const hit = hitTestSlot(e);
+      if (hit !== state.activePhotoSlot) {
+        state.activePhotoSlot = hit;
+        syncControlsFromConfig();
+        renderPreview();
+      }
+    }
+    const slot = getActiveSlot(state.config);
+    if (!slot || !(slot.dataUrl || slot.url)) return;
+    dragging = true; startX = e.clientX; startY = e.clientY; canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener("pointermove", e => {
     if (!dragging || !state.config) return;
+    const slot = getActiveSlot(state.config);
+    if (!slot) return;
     const rect = canvas.getBoundingClientRect();
-    state.config.photoOffsetX = Math.max(-1.2, Math.min(1.2, state.config.photoOffsetX + (e.clientX - startX) / (rect.width * 0.5)));
-    state.config.photoOffsetY = Math.max(-1.2, Math.min(1.2, state.config.photoOffsetY + (e.clientY - startY) / (rect.height * 0.5)));
-    startX = e.clientX; startY = e.clientY;
-    renderPreview();
+    slot.offsetX = Math.max(-1.2, Math.min(1.2, (slot.offsetX || 0) + (e.clientX - startX) / (rect.width * 0.5)));
+    slot.offsetY = Math.max(-1.2, Math.min(1.2, (slot.offsetY || 0) + (e.clientY - startY) / (rect.height * 0.5)));
+    startX = e.clientX; startY = e.clientY; renderPreview();
   });
   canvas.addEventListener("pointerup", () => dragging = false);
   canvas.addEventListener("pointercancel", () => dragging = false);
   canvas.addEventListener("wheel", e => {
-    if (!state.config || !(state.config.photoDataUrl || state.config.photoUrl)) return;
+    if (!state.config) return;
+    const slot = getActiveSlot(state.config);
+    if (!slot || !(slot.dataUrl || slot.url)) return;
     e.preventDefault();
-    state.config.photoScale = Math.max(0.7, Math.min(2.6, state.config.photoScale - e.deltaY * 0.001));
-    document.getElementById("rngPhotoScale").value = state.config.photoScale;
-    document.getElementById("valPhotoScale").textContent = Math.round(state.config.photoScale * 100) + "%";
-    renderPreview();
+    slot.scale = Math.max(0.7, Math.min(2.6, (slot.scale || 1.05) - e.deltaY * 0.001));
+    document.getElementById("rngPhotoScale").value = slot.scale;
+    document.getElementById("valPhotoScale").textContent = Math.round(slot.scale * 100) + "%"; renderPreview();
   }, { passive: false });
 }
 
 function saveCurrentDraft() {
   if (!state.config) return;
-  const copy = deepClone(state.config);
-  const idx = state.drafts.findIndex(d => d.id === copy.id);
+  const copy = deepClone(state.config), idx = state.drafts.findIndex(d => d.id === copy.id);
   if (idx >= 0) state.drafts[idx] = copy; else state.drafts.unshift(copy);
   persistDrafts(); showToast("Saved");
 }
 function openExportModal() { document.getElementById("exportModal").classList.add("show"); }
 function closeExportModal() { document.getElementById("exportModal").classList.remove("show"); }
-function triggerDownload(canvas) {
-  const link = document.createElement("a");
-  link.download = `samachar_card_${Date.now()}.png`;
-  link.href = canvas.toDataURL("image/png");
-  link.click(); showToast("PNG Downloaded");
-}
-function downloadPNG() {
-  const c = document.getElementById("previewCanvas"); drawCard(c, state.config);
-  triggerDownload(c); saveCurrentDraft(); closeExportModal();
-}
+function triggerDownload(canvas) { const link = document.createElement("a"); link.download = `samachar_card_${Date.now()}.png`; link.href = canvas.toDataURL("image/png"); link.click(); showToast("PNG Downloaded"); }
+function downloadPNG() { const c = document.getElementById("previewCanvas"); drawCard(c, state.config); triggerDownload(c); saveCurrentDraft(); closeExportModal(); }
 async function sharePNG() {
   const c = document.getElementById("previewCanvas"); drawCard(c, state.config);
   c.toBlob(async blob => {
     if (!blob) return downloadPNG();
     const file = new File([blob], `samachar_card_${Date.now()}.png`, { type: "image/png" });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: t().brandTitle }); closeExportModal(); return; } catch {}
-    }
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: t().brandTitle }); closeExportModal(); return; } catch {} }
     triggerDownload(c); closeExportModal();
   }, "image/png");
 }
 
-loadDrafts();
-bindInputs();
-applyStaticTranslations();
-renderHome();
+loadDrafts(); bindInputs(); applyStaticTranslations(); renderHome();
 if (document.fonts && document.fonts.ready) {
   document.fonts.ready.then(() => {
-    if (document.getElementById("editorView").classList.contains("active")) {
-      renderEditorTemplateSwitcher();
-      renderPreview();
-    }
+    if (document.getElementById("editorView").classList.contains("active")) { renderEditorTemplateSwitcher(); renderPreview(); }
   });
 }
 </script>
