@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title id="page-title">पढ्दै — डेलि सेलिब्रेटी</title>
-  <meta name="description" content="Read articles on DAILY SELIBETI (dailyselibeti.com)." />
+  <meta name="description" content="Read articles on DAILY SELIBRETI (dailyselibreti.com)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Mukta:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
@@ -158,7 +158,7 @@
       getDatabase, ref, get, runTransaction
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
 
-    var PUBLIC_ORIGIN = 'https://dailyselibeti.com';
+    var PUBLIC_ORIGIN = 'https://www.dailyselibreti.com';
     var CACHE_KEY_PREFIX = 'ds_articles_cache_v2';
     var VIEWED_KEY = 'ds_viewed_articles_v1';
 
@@ -191,7 +191,7 @@
 
     var UI_LABELS = {
       NP: { edition: 'डेलि सेलिब्रेटी संस्करण', backHome: '← गृहपृष्ठमा फर्कनुहोस्', related: 'थप समाचार', by: 'लेखक', views: 'पटक पढिएको', share: 'सेयर', copy: 'लिङ्क कपी', copied: 'लिङ्क कपी भयो!', notFoundTitle: 'समाचार भेटिएन', notFoundDesc: 'कृपया index.html बाट कुनै समाचारमा क्लिक गर्नुहोस्।', cats: { 'World News': 'विश्व समाचार', 'Cricket': 'क्रिकेट', 'Hollywood': 'हलिउड', 'Technology': 'टेकनेट', 'Bollywood': 'बलिउड', 'Business': 'व्यापार', 'Celebrity': 'सेलिब्रेटी', 'Politics': 'राजनीति', 'Lifestyle': 'जीवनशैली', 'Viral News': 'भाइरल समाचार', 'Sports': 'खेलकुद' } },
-      EN: { edition: 'DAILY SELIBETI EDITION', backHome: '← Back to Home', related: 'More Stories', by: 'By', views: 'reads', share: 'Share', copy: 'Copy Link', copied: 'Link copied!', notFoundTitle: 'Article Not Found', notFoundDesc: 'Please open an article from index.html.', cats: {} },
+      EN: { edition: 'DAILY SELIBRETI EDITION', backHome: '← Back to Home', related: 'More Stories', by: 'By', views: 'reads', share: 'Share', copy: 'Copy Link', copied: 'Link copied!', notFoundTitle: 'Article Not Found', notFoundDesc: 'Please open an article from index.html.', cats: {} },
       HI: { edition: 'डेली सेलिब्रेटी संस्करण', backHome: '← होम पर जाएं', related: 'अन्य खबरें', by: 'लेखक', views: 'बार पढ़ा गया', share: 'शेयर', copy: 'लिंक कॉपी', copied: 'लिंक कॉपी हो गया!', notFoundTitle: 'समाचार नहीं मिला', notFoundDesc: 'कृपया index.html से किसी समाचार पर क्लिक करें।', cats: { 'World News': 'विश्व समाचार', 'Cricket': 'क्रिकेट', 'Hollywood': 'हॉलीवुड', 'Technology': 'टेकनेट', 'Bollywood': 'बॉलीवुड', 'Business': 'व्यापार', 'Celebrity': 'सेलिब्रेटी', 'Politics': 'राजनीति', 'Lifestyle': 'जीवनशैली', 'Viral News': 'वायरल न्यूज़', 'Sports': 'खेल' } }
     };
 
@@ -229,7 +229,7 @@
       return {
         id: String(d.id || docId),
         category: d.category || 'Home',
-        author: d.author || 'DAILY SELIBETI',
+        author: d.author || 'DAILY SELIBRETI',
         date: d.date || '',
         views: Number(d.views || 0),
         image: d.image || '',
@@ -302,7 +302,7 @@
     }
 
     function getPostLink(articleId, currentLang) {
-      var targetId = articleId || id || '1';
+      var targetId = articleId || (currentArticle && currentArticle.id) || id || '1';
       var targetLang = (currentLang || lang || 'NP').toUpperCase();
       var base = new URL(PUBLIC_ORIGIN);
       var baseDir = base.pathname.endsWith('/') ? base.pathname : base.pathname + '/';
@@ -335,7 +335,7 @@
       var article = currentArticle;
 
       if (!article) {
-        document.getElementById('page-title').textContent = ui.notFoundTitle + ' — DAILY SELIBETI';
+        document.getElementById('page-title').textContent = ui.notFoundTitle + ' — DAILY SELIBRETI';
         document.getElementById('related-sec').style.display = 'none';
         document.getElementById('article-content').innerHTML =
           '<div class="empty-state">' +
@@ -348,7 +348,7 @@
 
       var content = getArticleContent(article, lang);
       var catLabel = (ui.cats && ui.cats[article.category]) || article.category;
-      document.getElementById('page-title').textContent = (content.title || 'Article') + ' — DAILY SELIBETI';
+      document.getElementById('page-title').textContent = (content.title || 'Article') + ' — DAILY SELIBRETI';
 
       var bodyText = content.body || content.summary || '';
       var paragraphs = bodyText.split('\n\n').map(function(p){
@@ -367,7 +367,7 @@
           '<span>' + escapeHtml(ui.by) + ' <strong>' + escapeHtml(article.author) + '</strong> &bull; ' + escapeHtml(article.date) + ' &bull; ' + Number(article.views || 0).toLocaleString() + ' ' + escapeHtml(ui.views) + '</span>' +
           '<div class="share-row">' +
             '<button class="share-btn primary" onclick="shareArticle()">' + ICONS.share + ' ' + escapeHtml(ui.share) + '</button>' +
-            '<button class="share-btn" onclick="copyLink()">' + ICONS.copy + ' ' + escapeHtml(ui.copy) + '</button>' +
+            '<button class="share-btn" id="copy-link-btn" onclick="copyLink()">' + ICONS.copy + ' ' + escapeHtml(ui.copy) + '</button>' +
             '<a class="share-btn fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + shareUrl + '">' + ICONS.fb + ' Facebook</a>' +
             '<a class="share-btn x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=' + shareUrl + '&text=' + shareText + '">' + ICONS.x + ' X</a>' +
           '</div>' +
@@ -473,7 +473,8 @@
     window.addEventListener('resize', syncOffset);
 
     function shareArticle() {
-      var postLink = getPostLink(id, lang);
+      var activeId = (currentArticle && currentArticle.id) || id;
+      var postLink = getPostLink(activeId, lang);
       if (navigator.share) {
         navigator.share({ title: document.title, url: postLink }).catch(function(){});
       } else {
@@ -481,7 +482,18 @@
       }
     }
 
-    function fallbackCopy(text, msg) {
+    function showCopiedFeedback() {
+      var btn = document.getElementById('copy-link-btn');
+      if (!btn) return;
+      var msg = (UI_LABELS[lang] && UI_LABELS[lang].copied) || 'Link copied!';
+      var orig = (UI_LABELS[lang] && UI_LABELS[lang].copy) || 'Copy Link';
+      btn.innerHTML = ICONS.copy + ' ' + escapeHtml(msg);
+      setTimeout(function() {
+        btn.innerHTML = ICONS.copy + ' ' + escapeHtml(orig);
+      }, 2000);
+    }
+
+    function fallbackCopy(text) {
       var ta = document.createElement('textarea');
       ta.value = text;
       ta.setAttribute('readonly', '');
@@ -491,20 +503,20 @@
       ta.select();
       try { document.execCommand('copy'); } catch (e) {}
       document.body.removeChild(ta);
-      alert(msg + '\n' + text);
+      showCopiedFeedback();
     }
 
     function copyLink() {
-      var postLink = getPostLink(id, lang);
-      var msg = (UI_LABELS[lang] && UI_LABELS[lang].copied) || 'Link copied!';
+      var activeId = (currentArticle && currentArticle.id) || id;
+      var postLink = getPostLink(activeId, lang);
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(postLink).then(function() {
-          alert(msg + '\n' + postLink);
+          showCopiedFeedback();
         }).catch(function() {
-          fallbackCopy(postLink, msg);
+          fallbackCopy(postLink);
         });
       } else {
-        fallbackCopy(postLink, msg);
+        fallbackCopy(postLink);
       }
     }
 
