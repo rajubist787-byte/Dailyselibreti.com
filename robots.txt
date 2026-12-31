@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /search
+Disallow: /p/
+
+Sitemap: https://www.dailyselibreti.com/sitemap.xml
